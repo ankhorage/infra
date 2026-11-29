@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.4.0
+
+### Minor Changes
+
+- cbfa74c: Resolve the selected HydraDB graph-database provider through the canonical service-adapter package boundary.
+
 ## 7.3.7
 
 ### Patch Changes
