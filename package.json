@@ -37,7 +37,7 @@
   "dependencies": {
     "@ankhorage/ankh": "^0.13.7",
     "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^26.15.0",
+    "@ankhorage/contracts": "^26.20.0",
     "@ankhorage/utility": "^1.10.1"
   },
   "files": [
@@ -231,7 +231,7 @@
   },
   "devDependencies": {
     "@ankhorage/infra-cerbos": "^0.2.4",
-    "@ankhorage/devtools": "^2.11.1",
+    "@ankhorage/devtools": "^2.12.8",
     "@ankhorage/infra-docker-compose": "^0.5.6",
     "@ankhorage/infra-hetzner": "^0.3.4",
     "@ankhorage/infra-k3s": "^0.4.5",
@@ -241,9 +241,9 @@
     "@ankhorage/infra-r2": "^0.3.0",
     "@ankhorage/infra-supabase": "^0.6.1",
     "@ankhorage/supabase-vault": "^0.3.12",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.7",
     "typescript": "^6.0.3"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

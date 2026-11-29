@@ -66,6 +66,37 @@ describe('selected adapter resolution', () => {
     ]);
   });
 
+  it('loads the selected HydraDB graph service through the canonical package boundary', async () => {
+    const requested: string[] = [];
+    const hydradb = {
+      deployment: { compute: { provider: 'local' }, runtime: { provider: 'docker-compose' } },
+      graphDatabase: {
+        provider: 'hydradb',
+        endpoint: 'https://hydradb.internal.example',
+        credentials: {
+          source: 'secret-store',
+          projectId: 'acquisition',
+          environment: 'local',
+          ref: 'graph/hydradb',
+          key: 'credentials',
+        },
+        cypherEngine: 'datafusion',
+        mutationAtomicity: 'statement',
+      },
+    } as const satisfies InfraEnvironmentSpec;
+
+    const result = await resolveInfraAdaptersAsync(hydradb, createResolver(requested));
+
+    expect(result.ok).toBe(true);
+    expect(requested).toEqual([
+      '@ankhorage/infra-local',
+      '@ankhorage/infra-docker-compose',
+      '@ankhorage/graph-hydradb',
+    ]);
+    if (!result.ok) throw new Error('Expected HydraDB adapter.');
+    expect(result.value.services.map(({ descriptor }) => descriptor.id)).toEqual(['hydradb']);
+  });
+
   it('fails closed for unavailable and malformed selected packages', async () => {
     const missing = await resolveInfraAdaptersAsync(local, {
       loadAsync: () => Promise.reject(new Error('missing')),
