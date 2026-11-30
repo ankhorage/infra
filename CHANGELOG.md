@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.5.0
+
+### Minor Changes
+
+- bbcf5c4: Use the Contracts provider catalog to validate canonical EC2, S3, Supabase Vault, Cerbos, and HydraDB adapter packages.
+
 ## 7.4.1
 
 ### Patch Changes
