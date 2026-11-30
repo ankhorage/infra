@@ -9,6 +9,7 @@ test('loads every published package in the required provider composition matrix'
     environment('local', 'minikube'),
     environment('local', 'k3s'),
     environment('local', 'docker-compose'),
+    ec2S3(),
     hydradb(),
     production(false),
     production(true),
@@ -35,16 +36,38 @@ test('loads every published package in the required provider composition matrix'
     new Set([
       'local',
       'hetzner',
+      'ec2',
       'minikube',
       'k3s',
       'docker-compose',
       'supabase',
       'cerbos',
       'r2',
+      's3',
       'supabase-vault',
       'hydradb',
     ]),
   );
+  const packagesById = Object.fromEntries(
+    resolved
+      .flatMap((result) =>
+        result.ok
+          ? [
+              result.value.compute.descriptor,
+              result.value.runtime.descriptor,
+              ...result.value.services.map(({ descriptor }) => descriptor),
+            ]
+          : [],
+      )
+      .map(({ id, package: packageName }) => [id, packageName]),
+  );
+  expect(packagesById).toMatchObject({
+    ec2: '@ankhorage/infra-ec2',
+    s3: '@ankhorage/infra-s3',
+    'supabase-vault': '@ankhorage/infra-supabase-vault',
+    cerbos: '@ankhorage/infra-cerbos',
+    hydradb: '@ankhorage/infra-hydradb',
+  });
 });
 
 function environment(
@@ -78,6 +101,36 @@ function hydradb(): InfraEnvironmentSpec {
       },
       cypherEngine: 'datafusion',
       mutationAtomicity: 'statement',
+    },
+  };
+}
+
+function ec2S3(): InfraEnvironmentSpec {
+  return {
+    deployment: {
+      compute: {
+        provider: 'ec2',
+        region: 'eu-central-1',
+        instanceType: 't3.small',
+        ami: 'ami-0123456789abcdef0',
+        architecture: 'x86_64',
+        vpcId: 'vpc-0123456789abcdef0',
+        subnetId: 'subnet-0123456789abcdef0',
+        securityGroupIds: ['sg-0123456789abcdef0'],
+        ssh: {
+          keyName: 'fixture',
+          credentials: { source: 'control-plane', name: 'AWS_EC2_SSH' },
+          hostKeyFingerprint: 'SHA256:fixture',
+          authorizedCidrs: ['203.0.113.0/24'],
+        },
+      },
+      runtime: { provider: 'docker-compose' },
+    },
+    objectStorage: {
+      provider: 's3',
+      bucket: 'fixture-media',
+      region: 'eu-central-1',
+      credentials: { source: 'control-plane', name: 'AWS_S3' },
     },
   };
 }
