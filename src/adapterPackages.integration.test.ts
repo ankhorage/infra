@@ -9,6 +9,7 @@ test('loads every published package in the required provider composition matrix'
     environment('local', 'minikube'),
     environment('local', 'k3s'),
     environment('local', 'docker-compose'),
+    hydradb(),
     production(false),
     production(true),
   ];
@@ -41,6 +42,7 @@ test('loads every published package in the required provider composition matrix'
       'cerbos',
       'r2',
       'supabase-vault',
+      'hydradb',
     ]),
   );
 });
@@ -58,6 +60,25 @@ function environment(
   return {
     deployment: { compute: { provider: compute }, runtime: { provider: runtime } },
     database: { provider: 'supabase' },
+  };
+}
+
+function hydradb(): InfraEnvironmentSpec {
+  return {
+    deployment: { compute: { provider: 'local' }, runtime: { provider: 'docker-compose' } },
+    graphDatabase: {
+      provider: 'hydradb',
+      endpoint: 'https://hydradb.internal.example',
+      credentials: {
+        source: 'secret-store',
+        projectId: 'acquisition',
+        environment: 'local',
+        ref: 'graph/hydradb',
+        key: 'credentials',
+      },
+      cypherEngine: 'datafusion',
+      mutationAtomicity: 'statement',
+    },
   };
 }
 
