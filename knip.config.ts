@@ -5,9 +5,11 @@ export default createKnipConfig({
   ignoreDependencies: [
     '@ankhorage/infra-cerbos',
     '@ankhorage/infra-docker-compose',
+    '@ankhorage/infra-ec2',
     '@ankhorage/infra-hydradb',
     '@ankhorage/infra-minikube',
-    '@ankhorage/supabase-vault',
+    '@ankhorage/infra-s3',
+    '@ankhorage/infra-supabase-vault',
   ],
   ignoreFiles: [
     '.prettierrc.js',
