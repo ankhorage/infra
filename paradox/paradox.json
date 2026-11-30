@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.4.0",
+      "value": "v7.4.1",
       "color": "cb3837"
     },
     {
@@ -81,7 +81,7 @@
       "security": []
     }
   ],
-  "exampleCount": 1,
+  "exampleCount": 2,
   "findings": [],
   "config": null,
   "entrypoints": [

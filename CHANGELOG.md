@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.4.1
+
+### Patch Changes
+
+- e227572: Consume the published HydraDB infrastructure adapter through the canonical provider catalog.
+
 ## 7.4.0
 
 ### Minor Changes
