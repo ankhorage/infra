@@ -241,7 +241,7 @@
     "@ankhorage/infra-minikube": "^0.4.137",
     "@ankhorage/paradox": "^0.6.1",
     "@ankhorage/infra-r2": "^0.3.0",
-    "@ankhorage/infra-s3": "^0.0.0-stage",
+    "@ankhorage/infra-s3": "^0.1.0",
     "@ankhorage/infra-supabase": "^0.6.2",
     "@ankhorage/infra-supabase-vault": "^0.2.0",
     "@types/bun": "^1.4.5",
