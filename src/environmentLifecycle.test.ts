@@ -91,7 +91,7 @@ describe('selected adapter resolution', () => {
     expect(requested).toEqual([
       '@ankhorage/infra-local',
       '@ankhorage/infra-docker-compose',
-      '@ankhorage/graph-hydradb',
+      '@ankhorage/infra-hydradb',
     ]);
     if (!result.ok) throw new Error('Expected HydraDB adapter.');
     expect(result.value.services.map(({ descriptor }) => descriptor.id)).toEqual(['hydradb']);

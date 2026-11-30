@@ -1,10 +1,11 @@
 import { createKnipConfig } from '@ankhorage/devtools/knip';
 
 export default createKnipConfig({
-  entry: ['examples/basic-usage/main.ts'],
+  entry: ['examples/basic-usage/main.ts', 'examples/hydradb-composition/main.ts'],
   ignoreDependencies: [
     '@ankhorage/infra-cerbos',
     '@ankhorage/infra-docker-compose',
+    '@ankhorage/infra-hydradb',
     '@ankhorage/infra-minikube',
     '@ankhorage/supabase-vault',
   ],
