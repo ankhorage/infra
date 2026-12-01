@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.5.2
+
+### Patch Changes
+
+- f45fb43: update packages
+
 ## 7.5.1
 
 ### Patch Changes
