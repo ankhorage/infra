@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.5.1
+
+### Patch Changes
+
+- 3e85a08: Update the Supabase Infra adapters to their released cutover versions.
+
 ## 7.5.0
 
 ### Minor Changes
