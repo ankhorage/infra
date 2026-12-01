@@ -163,7 +163,7 @@ async function waitForMinioAsync(subprocess: MinioServer['subprocess']): Promise
     if (subprocess.exitCode !== null) {
       throw new Error(`MinIO exited before becoming ready with code ${subprocess.exitCode}.`);
     }
-    const response = await fetch(`${minioHostEndpoint}/minio/health/live`).catch(() => undefined);
+    const response = await fetch(`${minioHostEndpoint}/minio/health/ready`).catch(() => undefined);
     if (response?.ok === true) return;
     await Bun.sleep(500);
   }
