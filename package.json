@@ -35,10 +35,10 @@
     "openapi"
   ],
   "dependencies": {
-    "@ankhorage/ankh": "latest",
-    "@ankhorage/capability": "latest",
-    "@ankhorage/contracts": "latest",
-    "@ankhorage/utility": "latest"
+    "@ankhorage/ankh": "^0.13.7",
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/contracts": "^27.0.1",
+    "@ankhorage/utility": "^1.11.0"
   },
   "files": [
     "dist",
@@ -230,20 +230,20 @@
     "knip:test": "bun run knip:check"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "latest",
-    "@ankhorage/infra-cerbos": "latest",
-    "@ankhorage/infra-docker-compose": "latest",
-    "@ankhorage/infra-ec2": "latest",
-    "@ankhorage/infra-hetzner": "latest",
-    "@ankhorage/infra-hydradb": "latest",
-    "@ankhorage/infra-k3s": "latest",
-    "@ankhorage/infra-local": "latest",
-    "@ankhorage/infra-minikube": "latest",
-    "@ankhorage/infra-r2": "latest",
-    "@ankhorage/infra-s3": "latest",
-    "@ankhorage/infra-supabase": "latest",
-    "@ankhorage/infra-supabase-vault": "latest",
-    "@ankhorage/paradox": "latest",
+    "@ankhorage/devtools": "^2.12.14",
+    "@ankhorage/infra-cerbos": "^1.0.1",
+    "@ankhorage/infra-docker-compose": "^0.5.7",
+    "@ankhorage/infra-ec2": "^0.3.1",
+    "@ankhorage/infra-hetzner": "^0.3.5",
+    "@ankhorage/infra-hydradb": "^0.2.1",
+    "@ankhorage/infra-k3s": "^0.4.6",
+    "@ankhorage/infra-local": "^0.3.39",
+    "@ankhorage/infra-minikube": "^0.4.139",
+    "@ankhorage/infra-r2": "^0.3.1",
+    "@ankhorage/infra-s3": "^0.1.1",
+    "@ankhorage/infra-supabase": "^0.6.4",
+    "@ankhorage/infra-supabase-vault": "^0.2.2",
+    "@ankhorage/paradox": "^0.6.1",
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.11",
     "typescript": "^6.0.3"
