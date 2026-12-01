@@ -22,8 +22,8 @@
         "@ankhorage/infra-minikube": "^0.4.137",
         "@ankhorage/infra-r2": "^0.3.0",
         "@ankhorage/infra-s3": "^0.1.0",
-        "@ankhorage/infra-supabase": "^0.6.2",
-        "@ankhorage/infra-supabase-vault": "^0.2.0",
+        "@ankhorage/infra-supabase": "^0.6.3",
+        "@ankhorage/infra-supabase-vault": "^0.2.1",
         "@ankhorage/paradox": "^0.6.1",
         "@types/bun": "^1.4.5",
         "@types/node": "^26.6.11",
@@ -64,9 +64,9 @@
 
     "@ankhorage/infra-s3": ["@ankhorage/infra-s3@0.1.0", "", { "dependencies": { "@ankhorage/contracts": "^27.0.1", "@aws-sdk/client-s3": "^3.1181.0" } }, "sha512-qqrAimYRgFz51hdj5+D6dOcwOdy5IssjOqxtEBE//8XJdr92SVoHuhCsiFAGbJH+y2aBNHoynRpOLCoyzGoWhw=="],
 
-    "@ankhorage/infra-supabase": ["@ankhorage/infra-supabase@0.6.2", "", { "dependencies": { "@ankhorage/contracts": "^26.13.0", "@ankhorage/secrets-supabase-vault": "^1.1.2" } }, "sha512-Sb8iRLlqx2c5JxVvnAySzGIqHjIvipSt8k5aigTaBICYD/5FhmX4/zRNzU8osQILYu3r04Las3i6Kxj65OlJ8A=="],
+    "@ankhorage/infra-supabase": ["@ankhorage/infra-supabase@0.6.3", "", { "dependencies": { "@ankhorage/contracts": "^26.13.0", "@ankhorage/secrets-supabase-vault": "^2.0.0" } }, "sha512-zIoOl6llN5hVPm+DuFRS7B4hEFxbX2j0IRbVDA7lDyboNkoNIlcK3UsMAqGY7aHKyipKYsyxgTkwDC/1rhMFjw=="],
 
-    "@ankhorage/infra-supabase-vault": ["@ankhorage/infra-supabase-vault@0.2.0", "", { "dependencies": { "@ankhorage/contracts": "^27.0.0", "@ankhorage/secrets-supabase-vault": "^1.1.2" } }, "sha512-eECPirwSQrPLqriNlnP1nIVgH5yh3vPZjX6jjYSqxpjnkoDglXH17swiCgj0i6eUADA4RnTfaHFEiMi6yg2upg=="],
+    "@ankhorage/infra-supabase-vault": ["@ankhorage/infra-supabase-vault@0.2.1", "", { "dependencies": { "@ankhorage/contracts": "^27.0.0", "@ankhorage/secrets-supabase-vault": "^2.0.0" } }, "sha512-idr7TkaCfPa38SJL1DHsw8zfpRBZLIiHq+IDQrLDbPulR3cueP/9KV7ziAgK8qzyMp8/wsjV4yXl7EBP4QRt8Q=="],
 
     "@ankhorage/kubernetes": ["@ankhorage/kubernetes@0.9.1", "", { "dependencies": { "@ankhorage/contracts": "^26.2.1" } }, "sha512-vIidxUqd+hRj1dhiSg3Y4xp/47mN4QB1u8H9xHkyMJJ6ZRP8WUZVnPCEd7rHuejNXL7Glvt9Th5d71Qi9ZgQ2A=="],
 
@@ -82,7 +82,7 @@
 
     "@ankhorage/secrets": ["@ankhorage/secrets@0.3.2", "", { "dependencies": { "@ankhorage/capability": "^0.2.2", "@ankhorage/contracts": "^26.0.0" } }, "sha512-W6+LozWv47Qqiv4nZLlHHNLfvwbpGpshTLSR0a6YzwiTQc3kOpnQln0MuNAPcEWtuHMxdMleUm0U78nc49X6FQ=="],
 
-    "@ankhorage/secrets-supabase-vault": ["@ankhorage/secrets-supabase-vault@1.1.2", "", { "dependencies": { "@ankhorage/contracts": "^26.17.1", "@ankhorage/secrets": "^0.3.2" } }, "sha512-8lRa/fklpAh7EYhj/3OLqh/3ii3Qau8CFCc6ldiiFaMfrCLrwAZvXn4IJgtuMm+Wh+4S6yCYV63jLm1SMwTnpA=="],
+    "@ankhorage/secrets-supabase-vault": ["@ankhorage/secrets-supabase-vault@2.0.0", "", { "dependencies": { "@ankhorage/secrets": "^0.3.2" } }, "sha512-Qfq3PWZcgjaZ0+wcnmiKZy9ci3IyPA71/luNGy4GkwPvPNxPiwiEGgPmGI1Z5jBGAhT8kBkGOHhhfpffB8ZOgg=="],
 
     "@ankhorage/utility": ["@ankhorage/utility@1.11.0", "", { "peerDependencies": { "fastify": "^5.12.5" }, "optionalPeers": ["fastify"] }, "sha512-SskvBXAdU1SNmyi4mWn0Dcv1ljzAVlTE3vcdHQaYiPBCONtLjCgfUFUHooBfKZBPvoM+o9848Yk+EJVTSy5vfA=="],
 
@@ -985,8 +985,6 @@
     "@ankhorage/rules-repository/@ankhorage/rules": ["@ankhorage/rules@0.6.0", "", { "dependencies": { "@ankhorage/ankh": "^0.13.1", "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.0.0", "@ankhorage/utility": "^1.9.0" }, "bin": { "ankhorage-rules": "dist/cli/standalone.js" } }, "sha512-wb8mqMW1EB7cPV40bu5B8T1KOHXzhnfi153ztj8OUTEb25jzhDTrsY/rgztLZiZMn7qnmWjckgRof/mY7SPvbQ=="],
 
     "@ankhorage/secrets/@ankhorage/contracts": ["@ankhorage/contracts@26.20.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-CfEQFqpsxk0FM9zkL8sP40E96tJRpIsAVk+NcHt4y2Y8KWjdxVrrhp38ZjMVwcCi6Wt112FqsCvA61Op6W5hdw=="],
-
-    "@ankhorage/secrets-supabase-vault/@ankhorage/contracts": ["@ankhorage/contracts@26.20.1", "", { "dependencies": { "@ankhorage/color-theory": "^0.3.4", "@ankhorage/utility": "^1.11.0" } }, "sha512-CfEQFqpsxk0FM9zkL8sP40E96tJRpIsAVk+NcHt4y2Y8KWjdxVrrhp38ZjMVwcCi6Wt112FqsCvA61Op6W5hdw=="],
 
     "@babel/core/json5": ["json5@2.2.3", "", { "bin": { "json5": "lib/cli.js" } }, "sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg=="],
 
