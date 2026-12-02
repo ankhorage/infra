@@ -6,7 +6,9 @@ import type {
   InfraPlanOperationResult,
 } from '../../../../types/infraOrchestration.js';
 import { orderInfraPlanActions } from '../../domain/orderInfraPlanActions.js';
+import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
+import { planInfraServerlessAsync } from './infraServerlessReadOperations.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
 
 /*** Aggregate a side-effect-free dependency-ordered plan from all selected adapters. */
@@ -14,6 +16,14 @@ export async function planInfraEnvironmentAsync(
   request: InfraOperationRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraPlanOperationResult> {
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'plan',
+    })
+  )
+    return planInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'plan', dependencies);
   if (!prepared.ok) return prepared;
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];

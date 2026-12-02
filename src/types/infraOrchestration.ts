@@ -1,6 +1,7 @@
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import type {
   InfraComputeAdapter,
+  InfraComputeDeploymentSpec,
   InfraComputeSnapshot,
   InfraComputeTarget,
   InfraDestroyRequest,
@@ -15,15 +16,30 @@ import type {
   InfraResult,
   InfraRuntimeAdapter,
   InfraRuntimeDesiredState,
+  InfraServerlessAdapter,
+  InfraServerlessDeploymentSpec,
+  InfraServerlessDesiredState,
   InfraServiceAdapter,
   InfraStatus,
 } from '@ankhorage/contracts/infra';
 
 import type { InfraAdapterPackageResolver } from '../features/environment-lifecycle/application/ports/outbound/infraAdapterPackage.js';
 
-export interface ResolvedInfraEnvironment {
+/** Environment selecting a compute provider paired with a compute-bound runtime. */
+export type ComputeInfraEnvironmentSpec = InfraEnvironmentSpec & {
+  readonly deployment: InfraComputeDeploymentSpec;
+};
+
+/** Environment selecting a compute-free serverless provider that owns its hosting. */
+export type ServerlessInfraEnvironmentSpec = InfraEnvironmentSpec & {
+  readonly deployment: InfraServerlessDeploymentSpec;
+};
+
+export interface ResolvedInfraEnvironment<
+  Desired extends InfraEnvironmentSpec = InfraEnvironmentSpec,
+> {
   readonly id: AppEnvironmentId;
-  readonly desired: InfraEnvironmentSpec;
+  readonly desired: Desired;
   readonly manifest: InfraManifest;
 }
 
@@ -40,6 +56,11 @@ export interface ResolvedInfraAdapters {
   readonly services: readonly InfraServiceAdapter[];
 }
 
+export interface ResolvedServerlessInfraAdapters {
+  readonly serverless: InfraServerlessAdapter;
+  readonly services: readonly InfraServiceAdapter[];
+}
+
 export interface InfraStoredState {
   readonly schemaVersion: 1;
   readonly desired: InfraEnvironmentSpec;
@@ -47,7 +68,7 @@ export interface InfraStoredState {
 }
 
 export interface PreparedInfraOperation {
-  readonly environment: ResolvedInfraEnvironment;
+  readonly environment: ResolvedInfraEnvironment<ComputeInfraEnvironmentSpec>;
   readonly context: InfraExecutionContext;
   readonly adapters: ResolvedInfraAdapters;
   readonly compute: InfraComputeSnapshot;
@@ -67,6 +88,8 @@ export interface InfraOperationRequest {
   readonly previous?: InfraLedger;
   readonly previousDesired?: InfraEnvironmentSpec;
   readonly signal?: AbortSignal;
+  /** Project-relative built Worker entry for serverless environments; defaults to the canonical build output. */
+  readonly serverlessEntry?: string;
 }
 
 export interface InfraDestroyOperationRequest extends InfraOperationRequest {
@@ -124,3 +147,10 @@ export interface InfraDestroyResult {
 }
 
 export type InfraDestroyOperationResult = InfraResult<InfraDestroyResult>;
+
+export interface PreparedServerlessInfraOperation {
+  readonly environment: ResolvedInfraEnvironment<ServerlessInfraEnvironmentSpec>;
+  readonly context: InfraExecutionContext;
+  readonly adapters: ResolvedServerlessInfraAdapters;
+  readonly desired: InfraServerlessDesiredState;
+}

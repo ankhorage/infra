@@ -5,11 +5,12 @@ import type {
   InfraOrchestrationDependencies,
   PreparedInfraOperation,
 } from '../../../../types/infraOrchestration.js';
-import { resolveInfraEnvironment } from '../../domain/resolveInfraEnvironment.js';
+import { resolveInfraComputeEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
 import { resolveInfraWorkloadApiComposition } from '../../domain/resolveInfraWorkloadApiComposition.js';
 import { validateInfraWorkloadGraph } from '../../domain/validateInfraWorkloadGraph.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
+import { hasSameInfraProviderSelection } from '../../utils/hasSameInfraProviderSelection.js';
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
 import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
@@ -21,7 +22,7 @@ export async function prepareInfraOperationAsync(
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraResult<PreparedInfraOperation>> {
   const diagnostics: InfraDiagnostic[] = [];
-  const environment = resolveInfraEnvironment({
+  const environment = resolveInfraComputeEnvironment({
     manifest: request.manifest,
     environment: request.environment,
     operation,
@@ -31,7 +32,7 @@ export async function prepareInfraOperationAsync(
   if (
     request.previous !== undefined &&
     request.previousDesired !== undefined &&
-    !hasSameProviderSelection(request.previousDesired, environment.value.desired)
+    !hasSameInfraProviderSelection(request.previousDesired, environment.value.desired)
   ) {
     return {
       ok: false,
@@ -53,7 +54,11 @@ export async function prepareInfraOperationAsync(
   if (!adapters.ok) return appendInfraFailure(diagnostics, adapters);
   diagnostics.push(...adapters.diagnostics);
   const context = createInfraExecutionContext(request, environment.value, dependencies);
-  const validation = await validateInfraAdaptersAsync(context, adapters.value);
+  const validation = await validateInfraAdaptersAsync(
+    context,
+    adapters.value,
+    environment.value.desired.deployment.compute,
+  );
   if (!validation.ok) return appendInfraFailure(diagnostics, validation);
   diagnostics.push(...validation.diagnostics);
   const workloads = await collectInfraWorkloadsAsync(context, adapters.value.services);
@@ -107,29 +112,6 @@ export async function prepareInfraOperationAsync(
     },
     diagnostics,
   };
-}
-
-/*** Compare provider identity only; configuration changes remain normal in-place reconciliation. */
-function hasSameProviderSelection(
-  previous: PreparedInfraOperation['environment']['desired'],
-  current: PreparedInfraOperation['environment']['desired'],
-): boolean {
-  return providerSelection(previous).join('\0') === providerSelection(current).join('\0');
-}
-
-/*** Read the closed provider slots in stable capability order. */
-function providerSelection(
-  desired: PreparedInfraOperation['environment']['desired'],
-): readonly (string | undefined)[] {
-  return [
-    desired.deployment.compute.provider,
-    desired.deployment.runtime.provider,
-    desired.database?.provider,
-    desired.objectStorage?.provider,
-    desired.auth?.provider,
-    desired.authz?.provider,
-    desired.secretStore?.provider,
-  ];
 }
 
 /*** Prefer freshly inspected outputs while preserving unrelated safe prior values. */

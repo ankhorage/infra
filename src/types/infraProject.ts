@@ -35,6 +35,8 @@ export interface ProjectInfraOperationRequest {
   readonly environment: AppEnvironmentId;
   readonly executionEnvironment?: Readonly<Record<string, string | undefined>>;
   readonly signal?: AbortSignal;
+  /** Project-relative built Worker entry for serverless environments. */
+  readonly serverlessEntry?: string;
 }
 
 export interface ProjectInfraDestroyRequest extends ProjectInfraOperationRequest {

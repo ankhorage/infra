@@ -3,7 +3,6 @@ import type {
   InfraDiagnostic,
   InfraOutput,
   InfraOwnedResource,
-  InfraResult,
 } from '@ankhorage/contracts/infra';
 
 import type {
@@ -11,11 +10,13 @@ import type {
   InfraDestroyOperationResult,
   InfraOrchestrationDependencies,
 } from '../../../../types/infraOrchestration.js';
+import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
+import { validateInfraDestroyRequest } from '../../domain/validateInfraDestroyRequest.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
-import { infraIdentityKey } from '../../utils/infraIdentityKey.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
+import { destroyInfraServerlessAsync } from './destroyInfraServerlessAsync.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
 
 /*** Destroy exact owned resources in reverse dependency order behind explicit scope confirmation. */
@@ -23,6 +24,14 @@ export async function destroyInfraEnvironmentAsync(
   request: InfraDestroyOperationRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraDestroyOperationResult> {
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'destroy',
+    })
+  )
+    return destroyInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'destroy', dependencies);
   if (!prepared.ok) return prepared;
   const destroyRequest: InfraDestroyRequest = {
@@ -31,7 +40,7 @@ export async function destroyInfraEnvironmentAsync(
     confirmation: request.confirmation,
     persistence: request.persistence,
   };
-  const safety = validateDestroyRequest(destroyRequest, request.previous?.resources ?? []);
+  const safety = validateInfraDestroyRequest(destroyRequest, request.previous?.resources ?? []);
   if (!safety.ok) return safety;
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];
   const resources: InfraOwnedResource[] = [];
@@ -91,41 +100,4 @@ export async function destroyInfraEnvironmentAsync(
     value: { environment: prepared.value.environment.id, ledger },
     diagnostics,
   };
-}
-
-/*** Refuse cross-project confirmation and unowned persistent deletion before any mutation. */
-function validateDestroyRequest(
-  request: InfraDestroyRequest,
-  previous: readonly InfraOwnedResource[],
-): InfraResult<null> {
-  if (
-    request.confirmation.projectId !== request.projectId ||
-    request.confirmation.environment !== request.environment
-  ) {
-    return destroyFailure(
-      'infra-destroy-confirmation-mismatch',
-      'Infra destroy confirmation must exactly match the selected project and environment.',
-    );
-  }
-  if (request.persistence.policy === 'retain') {
-    return { ok: true, value: null, diagnostics: [] };
-  }
-  const owned = new Set(previous.map(({ identity }) => infraIdentityKey(identity)));
-  const invalid = request.persistence.confirmedResources.some(
-    (identity) =>
-      identity.projectId !== request.projectId ||
-      identity.environment !== request.environment ||
-      !owned.has(infraIdentityKey(identity)),
-  );
-  return invalid
-    ? destroyFailure(
-        'infra-destroy-resource-unowned',
-        'Persistent deletion confirmation contains a resource outside the stored Infra scope.',
-      )
-    : { ok: true, value: null, diagnostics: [] };
-}
-
-/*** Create one stable non-provider-specific destroy safety failure. */
-function destroyFailure(code: string, message: string): InfraResult<never> {
-  return { ok: false, diagnostics: [{ severity: 'error', code, message }] };
 }
