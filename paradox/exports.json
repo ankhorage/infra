@@ -113,7 +113,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts",
-      "line": 22,
+      "line": 23,
       "column": 1
     },
     "exportPaths": [
@@ -159,7 +159,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -205,7 +205,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/generateInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/generateInfraEnvironmentAsync.ts",
-      "line": 15,
+      "line": 17,
       "column": 1
     },
     "exportPaths": [
@@ -357,7 +357,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 72,
+      "line": 95,
       "column": 1
     },
     "exportPaths": [
@@ -416,6 +416,13 @@
         "description": null
       },
       {
+        "name": "serverlessEntry",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "signal",
         "kind": "property",
         "type": "AbortSignal | undefined",
@@ -436,7 +443,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 126,
+      "line": 149,
       "column": 1
     },
     "exportPaths": [
@@ -458,7 +465,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 121,
+      "line": 144,
       "column": 1
     },
     "exportPaths": [
@@ -495,7 +502,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 119,
+      "line": 142,
       "column": 1
     },
     "exportPaths": [
@@ -517,7 +524,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 114,
+      "line": 137,
       "column": 1
     },
     "exportPaths": [
@@ -554,7 +561,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 103,
+      "line": 126,
       "column": 1
     },
     "exportPaths": [
@@ -576,7 +583,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 97,
+      "line": 120,
       "column": 1
     },
     "exportPaths": [
@@ -620,7 +627,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 63,
+      "line": 84,
       "column": 1
     },
     "exportPaths": [
@@ -665,6 +672,13 @@
         "description": null
       },
       {
+        "name": "serverlessEntry",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
         "name": "signal",
         "kind": "property",
         "type": "AbortSignal | undefined",
@@ -685,7 +699,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 57,
+      "line": 78,
       "column": 1
     },
     "exportPaths": [
@@ -731,7 +745,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 112,
+      "line": 135,
       "column": 1
     },
     "exportPaths": [
@@ -753,7 +767,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 107,
+      "line": 130,
       "column": 1
     },
     "exportPaths": [
@@ -790,7 +804,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 95,
+      "line": 118,
       "column": 1
     },
     "exportPaths": [
@@ -812,7 +826,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 105,
+      "line": 128,
       "column": 1
     },
     "exportPaths": [
@@ -834,7 +848,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 43,
+      "line": 64,
       "column": 1
     },
     "exportPaths": [
@@ -878,7 +892,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 93,
+      "line": 116,
       "column": 1
     },
     "exportPaths": [
@@ -900,7 +914,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 83,
+      "line": 106,
       "column": 1
     },
     "exportPaths": [
@@ -922,7 +936,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 85,
+      "line": 108,
       "column": 1
     },
     "exportPaths": [
@@ -980,7 +994,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 81,
+      "line": 104,
       "column": 1
     },
     "exportPaths": [
@@ -1002,7 +1016,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 77,
+      "line": 100,
       "column": 1
     },
     "exportPaths": [
@@ -1105,7 +1119,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts",
-      "line": 13,
+      "line": 15,
       "column": 1
     },
     "exportPaths": [
@@ -1151,7 +1165,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 49,
+      "line": 70,
       "column": 1
     },
     "exportPaths": [
@@ -1187,7 +1201,7 @@
       {
         "name": "environment",
         "kind": "property",
-        "type": "ResolvedInfraEnvironment",
+        "type": "ResolvedInfraEnvironment<ComputeInfraEnvironmentSpec>",
         "required": true,
         "description": null
       },
@@ -1212,7 +1226,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 37,
+      "line": 53,
       "column": 1
     },
     "exportPaths": [
@@ -1256,7 +1270,7 @@
     "modulePath": "src/types/infraOrchestration.ts",
     "sourceLocation": {
       "filePath": "src/types/infraOrchestration.ts",
-      "line": 24,
+      "line": 38,
       "column": 1
     },
     "exportPaths": [
@@ -1268,7 +1282,7 @@
       {
         "name": "desired",
         "kind": "property",
-        "type": "InfraEnvironmentSpec",
+        "type": "Desired",
         "required": true,
         "description": null
       },
@@ -1300,7 +1314,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts",
-      "line": 21,
+      "line": 26,
       "column": 1
     },
     "exportPaths": [
@@ -1356,7 +1370,7 @@
     ],
     "signatures": [
       {
-        "label": "(request: InfraEnvironmentResolutionRequest) => InfraResult<ResolvedInfraEnvironment>",
+        "label": "(request: InfraEnvironmentResolutionRequest) => InfraResult<ResolvedInfraEnvironment<import(\"@ankhorage/contracts\").InfraEnvironmentSpec>>",
         "parameters": [
           {
             "name": "request",
@@ -1365,7 +1379,7 @@
             "description": null
           }
         ],
-        "returnType": "InfraResult<ResolvedInfraEnvironment>",
+        "returnType": "InfraResult<ResolvedInfraEnvironment<import(\"@ankhorage/contracts\").InfraEnvironmentSpec>>",
         "returnDescription": null
       }
     ],
@@ -1427,7 +1441,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts",
-      "line": 12,
+      "line": 14,
       "column": 1
     },
     "exportPaths": [
@@ -1473,7 +1487,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
-      "line": 28,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -1519,7 +1533,7 @@
     "modulePath": "src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts",
-      "line": 9,
+      "line": 11,
       "column": 1
     },
     "exportPaths": [

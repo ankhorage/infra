@@ -45,7 +45,7 @@ Load only a catalog-selected package through the host module resolver.
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts:22:1`
+Source: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts:23:1`
 
 Destroy exact owned resources in reverse dependency order behind explicit scope confirmation.
 
@@ -60,7 +60,7 @@ Destroy exact owned resources in reverse dependency order behind explicit scope 
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.ts:15:1`
+Source: `src/features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.ts:17:1`
 
 Reversibly suspend services and runtime while retaining compute and persistent data.
 
@@ -75,7 +75,7 @@ Reversibly suspend services and runtime while retaining compute and persistent d
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/generateInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/generateInfraEnvironmentAsync.ts:15:1`
+Source: `src/features/environment-lifecycle/application/use-cases/generateInfraEnvironmentAsync.ts:17:1`
 
 Generate deterministic review artifacts without mutating local or remote infrastructure.
 
@@ -129,7 +129,7 @@ Source: `src/features/environment-lifecycle/application/ports/outbound/infraAdap
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:72:1`
+Source: `src/types/infraOrchestration.ts:95:1`
 
 ### Members
 
@@ -142,19 +142,20 @@ Source: `src/types/infraOrchestration.ts:72:1`
 | previous | property | `InfraLedger \| undefined` | no |  |
 | previousDesired | property | `InfraEnvironmentSpec \| undefined` | no |  |
 | projectId | property | `string` | yes |  |
+| serverlessEntry | property | `string \| undefined` | no |  |
 | signal | property | `AbortSignal \| undefined` | no |  |
 
 ## InfraDestroyOperationResult
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:126:1`
+Source: `src/types/infraOrchestration.ts:149:1`
 
 ## InfraDestroyResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:121:1`
+Source: `src/types/infraOrchestration.ts:144:1`
 
 ### Members
 
@@ -167,13 +168,13 @@ Source: `src/types/infraOrchestration.ts:121:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:119:1`
+Source: `src/types/infraOrchestration.ts:142:1`
 
 ## InfraDownResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:114:1`
+Source: `src/types/infraOrchestration.ts:137:1`
 
 ### Members
 
@@ -186,13 +187,13 @@ Source: `src/types/infraOrchestration.ts:114:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:103:1`
+Source: `src/types/infraOrchestration.ts:126:1`
 
 ## InfraGenerateResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:97:1`
+Source: `src/types/infraOrchestration.ts:120:1`
 
 ### Members
 
@@ -206,7 +207,7 @@ Source: `src/types/infraOrchestration.ts:97:1`
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:63:1`
+Source: `src/types/infraOrchestration.ts:84:1`
 
 ### Members
 
@@ -217,13 +218,14 @@ Source: `src/types/infraOrchestration.ts:63:1`
 | previous | property | `InfraLedger \| undefined` | no |  |
 | previousDesired | property | `InfraEnvironmentSpec \| undefined` | no |  |
 | projectId | property | `string` | yes |  |
+| serverlessEntry | property | `string \| undefined` | no |  |
 | signal | property | `AbortSignal \| undefined` | no |  |
 
 ## InfraOrchestrationDependencies
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:57:1`
+Source: `src/types/infraOrchestration.ts:78:1`
 
 ### Members
 
@@ -237,13 +239,13 @@ Source: `src/types/infraOrchestration.ts:57:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:112:1`
+Source: `src/types/infraOrchestration.ts:135:1`
 
 ## InfraOutputsResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:107:1`
+Source: `src/types/infraOrchestration.ts:130:1`
 
 ### Members
 
@@ -256,19 +258,19 @@ Source: `src/types/infraOrchestration.ts:107:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:95:1`
+Source: `src/types/infraOrchestration.ts:118:1`
 
 ## InfraStatusOperationResult
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:105:1`
+Source: `src/types/infraOrchestration.ts:128:1`
 
 ## InfraStoredState
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:43:1`
+Source: `src/types/infraOrchestration.ts:64:1`
 
 ### Members
 
@@ -282,19 +284,19 @@ Source: `src/types/infraOrchestration.ts:43:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:93:1`
+Source: `src/types/infraOrchestration.ts:116:1`
 
 ## InfraUpRequest
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:83:1`
+Source: `src/types/infraOrchestration.ts:106:1`
 
 ## InfraUpResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:85:1`
+Source: `src/types/infraOrchestration.ts:108:1`
 
 ### Members
 
@@ -310,13 +312,13 @@ Source: `src/types/infraOrchestration.ts:85:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:81:1`
+Source: `src/types/infraOrchestration.ts:104:1`
 
 ## InfraValidateResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:77:1`
+Source: `src/types/infraOrchestration.ts:100:1`
 
 ### Members
 
@@ -355,7 +357,7 @@ Order plan actions dependency-first and reject duplicate owners or dependency cy
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts:13:1`
+Source: `src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts:15:1`
 
 Aggregate a side-effect-free dependency-ordered plan from all selected adapters.
 
@@ -370,7 +372,7 @@ Aggregate a side-effect-free dependency-ordered plan from all selected adapters.
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:49:1`
+Source: `src/types/infraOrchestration.ts:70:1`
 
 ### Members
 
@@ -379,14 +381,14 @@ Source: `src/types/infraOrchestration.ts:49:1`
 | adapters | property | `ResolvedInfraAdapters` | yes |  |
 | compute | property | `InfraComputeSnapshot` | yes |  |
 | context | property | `InfraExecutionContext` | yes |  |
-| environment | property | `ResolvedInfraEnvironment` | yes |  |
+| environment | property | `ResolvedInfraEnvironment<ComputeInfraEnvironmentSpec>` | yes |  |
 | runtimeDesired | property | `InfraRuntimeDesiredState<"minikube" \| "k3s" \| "docker-compose">` | yes |  |
 
 ## ResolvedInfraAdapters
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:37:1`
+Source: `src/types/infraOrchestration.ts:53:1`
 
 ### Members
 
@@ -400,13 +402,13 @@ Source: `src/types/infraOrchestration.ts:37:1`
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:24:1`
+Source: `src/types/infraOrchestration.ts:38:1`
 
 ### Members
 
 | Name | Kind | Type | Required | Description |
 | --- | --- | --- | --- | --- |
-| desired | property | `InfraEnvironmentSpec` | yes |  |
+| desired | property | `Desired` | yes |  |
 | id | property | `"local" \| "preview" \| "production"` | yes |  |
 | manifest | property | `InfraManifest` | yes |  |
 
@@ -414,7 +416,7 @@ Source: `src/types/infraOrchestration.ts:24:1`
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts:21:1`
+Source: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts:26:1`
 
 Resolve exactly the selected provider packages and validate their public adapter boundaries.
 
@@ -435,9 +437,9 @@ Resolve one explicitly configured environment while keeping local as the only sa
 
 ### Signatures
 
-- `(request: InfraEnvironmentResolutionRequest) => InfraResult<ResolvedInfraEnvironment>`
+- `(request: InfraEnvironmentResolutionRequest) => InfraResult<ResolvedInfraEnvironment<import("@ankhorage/contracts").InfraEnvironmentSpec>>`
   - request: `InfraEnvironmentResolutionRequest`
-  - returns: `InfraResult<ResolvedInfraEnvironment>`
+  - returns: `InfraResult<ResolvedInfraEnvironment<import("@ankhorage/contracts").InfraEnvironmentSpec>>`
 
 ## resolveInfraWorkloadApiComposition
 
@@ -458,7 +460,7 @@ Resolve internal API declarations to exactly one declared workload without selec
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts:12:1`
+Source: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts:14:1`
 
 Aggregate provider-neutral compute, runtime and service status.
 
@@ -473,7 +475,7 @@ Aggregate provider-neutral compute, runtime and service status.
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:28:1`
+Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:32:1`
 
 Validate and reconcile compute, service preparation, workloads, runtime and services in order.
 
@@ -488,7 +490,7 @@ Validate and reconcile compute, service preparation, workloads, runtime and serv
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts:9:1`
+Source: `src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts:11:1`
 
 Validate one environment and every selected adapter without mutating infrastructure.
 
