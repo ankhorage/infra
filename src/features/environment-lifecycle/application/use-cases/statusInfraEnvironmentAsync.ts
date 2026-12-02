@@ -5,7 +5,9 @@ import type {
   InfraOrchestrationDependencies,
   InfraStatusOperationResult,
 } from '../../../../types/infraOrchestration.js';
+import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
+import { statusInfraServerlessAsync } from './infraServerlessReadOperations.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
 
 /*** Aggregate provider-neutral compute, runtime and service status. */
@@ -13,6 +15,14 @@ export async function statusInfraEnvironmentAsync(
   request: InfraOperationRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraStatusOperationResult> {
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'status',
+    })
+  )
+    return statusInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'status', dependencies);
   if (!prepared.ok) return prepared;
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];

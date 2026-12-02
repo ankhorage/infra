@@ -12,7 +12,10 @@ import type {
   InfraUpOperationResult,
   InfraUpRequest,
 } from '../../../../types/infraOrchestration.js';
-import { resolveInfraEnvironment } from '../../domain/resolveInfraEnvironment.js';
+import {
+  resolveInfraComputeEnvironment,
+  selectsServerlessInfraEnvironment,
+} from '../../domain/resolveInfraEnvironmentKind.js';
 import { resolveInfraWorkloadApiComposition } from '../../domain/resolveInfraWorkloadApiComposition.js';
 import { validateInfraWorkloadGraph } from '../../domain/validateInfraWorkloadGraph.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
@@ -22,6 +25,7 @@ import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { prepareInfraServicesAsync } from './prepareInfraServicesAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
+import { upInfraServerlessAsync } from './upInfraServerlessAsync.js';
 import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
 
 /*** Validate and reconcile compute, service preparation, workloads, runtime and services in order. */
@@ -29,7 +33,15 @@ export async function upInfraEnvironmentAsync(
   request: InfraUpRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraUpOperationResult> {
-  const environment = resolveInfraEnvironment({
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'up',
+    })
+  )
+    return upInfraServerlessAsync(request, dependencies);
+  const environment = resolveInfraComputeEnvironment({
     manifest: request.manifest,
     environment: request.environment,
     operation: 'up',
@@ -43,7 +55,11 @@ export async function upInfraEnvironmentAsync(
   if (!adapters.ok) return appendInfraFailure(diagnostics, adapters);
   diagnostics.push(...adapters.diagnostics);
   const context = createInfraExecutionContext(request, environment.value, dependencies);
-  const validation = await validateInfraAdaptersAsync(context, adapters.value);
+  const validation = await validateInfraAdaptersAsync(
+    context,
+    adapters.value,
+    environment.value.desired.deployment.compute,
+  );
   if (!validation.ok) return appendInfraFailure(diagnostics, validation);
   diagnostics.push(...validation.diagnostics);
   const workloads = await collectInfraWorkloadsAsync(context, adapters.value.services);

@@ -5,10 +5,12 @@ import type {
   InfraOperationRequest,
   InfraOrchestrationDependencies,
 } from '../../../../types/infraOrchestration.js';
+import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { retainUnchangedAdapterOutputs } from '../../utils/retainUnchangedAdapterOutputs.js';
 import { retainUnchangedAdapterResources } from '../../utils/retainUnchangedAdapterResources.js';
+import { downInfraServerlessAsync } from './destroyInfraServerlessAsync.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
 
 /*** Reversibly suspend services and runtime while retaining compute and persistent data. */
@@ -16,6 +18,14 @@ export async function downInfraEnvironmentAsync(
   request: InfraOperationRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraDownOperationResult> {
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'down',
+    })
+  )
+    return downInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'down', dependencies);
   if (!prepared.ok) return prepared;
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];

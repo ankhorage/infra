@@ -5,10 +5,12 @@ import type {
   InfraOperationRequest,
   InfraOrchestrationDependencies,
 } from '../../../../types/infraOrchestration.js';
+import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
+import { generateInfraServerlessAsync } from './infraServerlessReadOperations.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
 
 /*** Generate deterministic review artifacts without mutating local or remote infrastructure. */
@@ -16,6 +18,14 @@ export async function generateInfraEnvironmentAsync(
   request: InfraOperationRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraGenerateOperationResult> {
+  if (
+    selectsServerlessInfraEnvironment({
+      manifest: request.manifest,
+      environment: request.environment,
+      operation: 'generate',
+    })
+  )
+    return generateInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'generate', dependencies);
   if (!prepared.ok) return prepared;
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];

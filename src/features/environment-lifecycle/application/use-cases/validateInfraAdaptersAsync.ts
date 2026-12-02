@@ -1,4 +1,5 @@
 import type {
+  InfraComputeSelection,
   InfraDiagnostic,
   InfraExecutionContext,
   InfraResult,
@@ -11,9 +12,10 @@ import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 export async function validateInfraAdaptersAsync(
   context: InfraExecutionContext,
   adapters: ResolvedInfraAdapters,
+  computeSelection: InfraComputeSelection,
 ): Promise<InfraResult<null>> {
   const diagnostics: InfraDiagnostic[] = [];
-  const compute = await adapters.compute.validateAsync(context, context.desired.deployment.compute);
+  const compute = await adapters.compute.validateAsync(context, computeSelection);
   if (!compute.ok) return compute;
   diagnostics.push(...compute.diagnostics);
   for (const service of adapters.services) {
