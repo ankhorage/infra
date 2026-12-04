@@ -13,6 +13,7 @@ describe('@ankhorage/infra', () => {
       'generateInfraEnvironmentAsync',
       'getInfraEnvironmentOutputs',
       'orderInfraPlanActions',
+      'planStarterInfrastructure',
       'planInfraEnvironmentAsync',
       'resolveInfraAdaptersAsync',
       'resolveInfraEnvironment',
