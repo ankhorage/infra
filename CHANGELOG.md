@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.6.1
+
+### Patch Changes
+
+- d0540d1: Update dependencies: `@ankhorage/contracts`.
+
 ## 7.6.0
 
 ### Minor Changes
