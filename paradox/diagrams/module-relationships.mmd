@@ -80,6 +80,7 @@ graph LR
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts["src/features/environment-lifecycle/utils/resolveProjectFile.ts"]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts["src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts"]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts["src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts"]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts["src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_metadata_index_ts["src/metadata/index.ts"]
   module_src_project_index_ts["src/project/index.ts"]
@@ -88,6 +89,7 @@ graph LR
   module_src_types_infraOrchestration_ts["src/types/infraOrchestration.ts"]
   module_src_types_infraProject_ts["src/types/infraProject.ts"]
   module_src_types_infraWorkloadApiComposition_ts["src/types/infraWorkloadApiComposition.ts"]
+  module_src_types_starterInfrastructure_ts["src/types/starterInfrastructure.ts"]
   module_src_cli_bin_ts --> module_src_cli_runInfraCliAsync_ts
   module_src_cli_commands_destroy_ts --> module_src_cli_utils_prepareInfraCommandOperationAsync_ts
   module_src_cli_commands_destroy_ts --> module_src_cli_utils_requireInfraSuccess_ts
@@ -315,6 +317,7 @@ graph LR
   module_src_features_environment_lifecycle_utils_resolveInfraStatePath_ts --> module_src_features_environment_lifecycle_utils_resolveInfraEnvironmentStateDirectory_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts --> module_src_features_environment_lifecycle_utils_mergeInfraOutputs_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --> module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --> module_src_types_starterInfrastructure_ts
   module_src_testSupport_ts --> module_src_types_infraCli_ts
   module_src_types_infraCli_ts --> module_src_types_infraOrchestration_ts
   module_src_types_infraCli_ts --> module_src_types_infraProject_ts

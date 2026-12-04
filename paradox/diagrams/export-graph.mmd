@@ -80,6 +80,7 @@ graph LR
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts["src/features/environment-lifecycle/utils/resolveProjectFile.ts"]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts["src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts"]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts["src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts"]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts["src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"]
   module_src_index_ts["src/index.ts"]
   module_src_metadata_index_ts["src/metadata/index.ts"]
   module_src_project_index_ts["src/project/index.ts"]
@@ -88,6 +89,7 @@ graph LR
   module_src_types_infraOrchestration_ts["src/types/infraOrchestration.ts"]
   module_src_types_infraProject_ts["src/types/infraProject.ts"]
   module_src_types_infraWorkloadApiComposition_ts["src/types/infraWorkloadApiComposition.ts"]
+  module_src_types_starterInfrastructure_ts["src/types/starterInfrastructure.ts"]
   export_createEnvironmentInfraCredentialPort["createEnvironmentInfraCredentialPort"]
   module_src_features_environment_lifecycle_adapters_outbound_createEnvironmentInfraCredentialPort_ts --> export_createEnvironmentInfraCredentialPort
   export_createEnvironmentInfraSecretPort["createEnvironmentInfraSecretPort"]
@@ -166,6 +168,10 @@ graph LR
   export_planInfraEnvironmentAsync -.-> export_InfraOperationRequest
   export_planInfraEnvironmentAsync -.-> export_InfraOrchestrationDependencies
   export_planInfraEnvironmentAsync -.-> export_InfraPlanOperationResult
+  export_planStarterInfrastructure["planStarterInfrastructure"]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --> export_planStarterInfrastructure
+  export_planStarterInfrastructure -.-> export_StarterInfrastructureInput
+  export_planStarterInfrastructure -.-> export_StarterInfrastructurePlan
   export_PreparedInfraOperation["PreparedInfraOperation"]
   module_src_types_infraOrchestration_ts --> export_PreparedInfraOperation
   export_PreparedInfraOperation -.-> export_ResolvedInfraAdapters
@@ -184,6 +190,25 @@ graph LR
   export_resolveInfraWorkloadApiComposition["resolveInfraWorkloadApiComposition"]
   module_src_features_environment_lifecycle_domain_resolveInfraWorkloadApiComposition_ts --> export_resolveInfraWorkloadApiComposition
   export_resolveInfraWorkloadApiComposition -.-> export_InfraWorkloadApiAssignment
+  export_StarterInfrastructureDiagnostic["StarterInfrastructureDiagnostic"]
+  module_src_types_starterInfrastructure_ts --> export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructureInput["StarterInfrastructureInput"]
+  module_src_types_starterInfrastructure_ts --> export_StarterInfrastructureInput
+  export_StarterInfrastructurePlan["StarterInfrastructurePlan"]
+  module_src_types_starterInfrastructure_ts --> export_StarterInfrastructurePlan
+  export_StarterInfrastructurePlan -.-> export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructurePlan -.-> export_StarterProviderCapabilityGroup
+  export_StarterInfrastructurePlan -.-> export_StarterRuntimeCompatibility
+  export_StarterPackageAvailability["StarterPackageAvailability"]
+  module_src_types_starterInfrastructure_ts --> export_StarterPackageAvailability
+  export_StarterProviderCapabilityGroup["StarterProviderCapabilityGroup"]
+  module_src_types_starterInfrastructure_ts --> export_StarterProviderCapabilityGroup
+  export_StarterProviderCapabilityGroup -.-> export_StarterProviderChoice
+  export_StarterProviderChoice["StarterProviderChoice"]
+  module_src_types_starterInfrastructure_ts --> export_StarterProviderChoice
+  export_StarterProviderChoice -.-> export_StarterPackageAvailability
+  export_StarterRuntimeCompatibility["StarterRuntimeCompatibility"]
+  module_src_types_starterInfrastructure_ts --> export_StarterRuntimeCompatibility
   export_statusInfraEnvironmentAsync["statusInfraEnvironmentAsync"]
   module_src_features_environment_lifecycle_application_use_cases_statusInfraEnvironmentAsync_ts --> export_statusInfraEnvironmentAsync
   export_statusInfraEnvironmentAsync -.-> export_InfraOperationRequest

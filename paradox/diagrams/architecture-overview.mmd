@@ -391,6 +391,9 @@ graph TD
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts["src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts"]
   package__ankhorage_infra -.-> module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --> module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts["src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"]
+  package__ankhorage_infra -.-> module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --> module_src_types_starterInfrastructure_ts
   module_src_index_ts["src/index.ts"]
   module_src_metadata_index_ts["src/metadata/index.ts"]
   package__ankhorage_infra -.-> module_src_metadata_index_ts
@@ -412,3 +415,5 @@ graph TD
   module_src_types_infraProject_ts --> module_src_types_infraOrchestration_ts
   module_src_types_infraWorkloadApiComposition_ts["src/types/infraWorkloadApiComposition.ts"]
   package__ankhorage_infra -.-> module_src_types_infraWorkloadApiComposition_ts
+  module_src_types_starterInfrastructure_ts["src/types/starterInfrastructure.ts"]
+  package__ankhorage_infra -.-> module_src_types_starterInfrastructure_ts

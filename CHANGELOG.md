@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.7.0
+
+### Minor Changes
+
+- 3f0dc36: Add catalog-backed configuration planning for standalone interactive project starters.
+
 ## 7.6.1
 
 ### Patch Changes

@@ -463,6 +463,11 @@
       <small>1 function</small>
     </button>
   </li><li>
+    <button class="nav-button" type="button" data-target="src/features/starter-infrastructure/domain/planStarterInfrastructure.ts">
+      src/features/starter-infrastructure/domain/planStarterInfrastructure.ts
+      <small>14 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/testSupport.ts">
       src/testSupport.ts
       <small>3 functions</small>
@@ -477,9 +482,9 @@
     <section class="panel">
       <h2>Package overview</h2>
       <div class="summary">
-        <div><strong>40</strong><span class="muted">public exports</span></div>
+        <div><strong>48</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>89</strong><span class="muted">modules</span></div>
+        <div><strong>91</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -913,11 +918,16 @@ an environment explicitly before destructive operations.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/features/environment-lifecycle/utils/mergeInfraResources.ts</code></p>
     <p><strong>Exports:</strong> <code>retainUnchangedAdapterResources</code></p>
-  </article><article class="item" data-search="src/index.ts createEnvironmentInfraCredentialPort createEnvironmentInfraSecretPort createNodeInfraAdapterPackageResolver destroyInfraEnvironmentAsync downInfraEnvironmentAsync generateInfraEnvironmentAsync getInfraEnvironmentOutputs InfraAdapterPackageModule InfraAdapterPackageResolver InfraDestroyOperationRequest InfraDestroyOperationResult InfraDestroyResult InfraDownOperationResult InfraDownResult InfraGenerateOperationResult InfraGenerateResult InfraOperationRequest InfraOrchestrationDependencies InfraOutputsOperationResult InfraOutputsResult InfraPlanOperationResult InfraStatusOperationResult InfraStoredState InfraUpOperationResult InfraUpRequest InfraUpResult InfraValidateOperationResult InfraValidateResult InfraWorkloadApiAssignment orderInfraPlanActions planInfraEnvironmentAsync PreparedInfraOperation ResolvedInfraAdapters ResolvedInfraEnvironment resolveInfraAdaptersAsync resolveInfraEnvironment resolveInfraWorkloadApiComposition statusInfraEnvironmentAsync upInfraEnvironmentAsync validateInfraEnvironmentAsync">
+  </article><article class="item" data-search="src/features/starter-infrastructure/domain/planStarterInfrastructure.ts src/types/starterInfrastructure.ts planStarterInfrastructure">
+    <h3>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/types/starterInfrastructure.ts</code></p>
+    <p><strong>Exports:</strong> <code>planStarterInfrastructure</code></p>
+  </article><article class="item" data-search="src/index.ts createEnvironmentInfraCredentialPort createEnvironmentInfraSecretPort createNodeInfraAdapterPackageResolver destroyInfraEnvironmentAsync downInfraEnvironmentAsync generateInfraEnvironmentAsync getInfraEnvironmentOutputs InfraAdapterPackageModule InfraAdapterPackageResolver InfraDestroyOperationRequest InfraDestroyOperationResult InfraDestroyResult InfraDownOperationResult InfraDownResult InfraGenerateOperationResult InfraGenerateResult InfraOperationRequest InfraOrchestrationDependencies InfraOutputsOperationResult InfraOutputsResult InfraPlanOperationResult InfraStatusOperationResult InfraStoredState InfraUpOperationResult InfraUpRequest InfraUpResult InfraValidateOperationResult InfraValidateResult InfraWorkloadApiAssignment orderInfraPlanActions planInfraEnvironmentAsync planStarterInfrastructure PreparedInfraOperation ResolvedInfraAdapters ResolvedInfraEnvironment resolveInfraAdaptersAsync resolveInfraEnvironment resolveInfraWorkloadApiComposition StarterInfrastructureDiagnostic StarterInfrastructureInput StarterInfrastructurePlan StarterPackageAvailability StarterProviderCapabilityGroup StarterProviderChoice StarterRuntimeCompatibility statusInfraEnvironmentAsync upInfraEnvironmentAsync validateInfraEnvironmentAsync">
     <h3>src/index.ts</h3>
     <p class="muted">Configured entrypoint</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
-    <p><strong>Exports:</strong> <code>createEnvironmentInfraCredentialPort</code>, <code>createEnvironmentInfraSecretPort</code>, <code>createNodeInfraAdapterPackageResolver</code>, <code>destroyInfraEnvironmentAsync</code>, <code>downInfraEnvironmentAsync</code>, <code>generateInfraEnvironmentAsync</code>, <code>getInfraEnvironmentOutputs</code>, <code>InfraAdapterPackageModule</code>, <code>InfraAdapterPackageResolver</code>, <code>InfraDestroyOperationRequest</code>, <code>InfraDestroyOperationResult</code>, <code>InfraDestroyResult</code>, <code>InfraDownOperationResult</code>, <code>InfraDownResult</code>, <code>InfraGenerateOperationResult</code>, <code>InfraGenerateResult</code>, <code>InfraOperationRequest</code>, <code>InfraOrchestrationDependencies</code>, <code>InfraOutputsOperationResult</code>, <code>InfraOutputsResult</code>, <code>InfraPlanOperationResult</code>, <code>InfraStatusOperationResult</code>, <code>InfraStoredState</code>, <code>InfraUpOperationResult</code>, <code>InfraUpRequest</code>, <code>InfraUpResult</code>, <code>InfraValidateOperationResult</code>, <code>InfraValidateResult</code>, <code>InfraWorkloadApiAssignment</code>, <code>orderInfraPlanActions</code>, <code>planInfraEnvironmentAsync</code>, <code>PreparedInfraOperation</code>, <code>ResolvedInfraAdapters</code>, <code>ResolvedInfraEnvironment</code>, <code>resolveInfraAdaptersAsync</code>, <code>resolveInfraEnvironment</code>, <code>resolveInfraWorkloadApiComposition</code>, <code>statusInfraEnvironmentAsync</code>, <code>upInfraEnvironmentAsync</code>, <code>validateInfraEnvironmentAsync</code></p>
+    <p><strong>Exports:</strong> <code>createEnvironmentInfraCredentialPort</code>, <code>createEnvironmentInfraSecretPort</code>, <code>createNodeInfraAdapterPackageResolver</code>, <code>destroyInfraEnvironmentAsync</code>, <code>downInfraEnvironmentAsync</code>, <code>generateInfraEnvironmentAsync</code>, <code>getInfraEnvironmentOutputs</code>, <code>InfraAdapterPackageModule</code>, <code>InfraAdapterPackageResolver</code>, <code>InfraDestroyOperationRequest</code>, <code>InfraDestroyOperationResult</code>, <code>InfraDestroyResult</code>, <code>InfraDownOperationResult</code>, <code>InfraDownResult</code>, <code>InfraGenerateOperationResult</code>, <code>InfraGenerateResult</code>, <code>InfraOperationRequest</code>, <code>InfraOrchestrationDependencies</code>, <code>InfraOutputsOperationResult</code>, <code>InfraOutputsResult</code>, <code>InfraPlanOperationResult</code>, <code>InfraStatusOperationResult</code>, <code>InfraStoredState</code>, <code>InfraUpOperationResult</code>, <code>InfraUpRequest</code>, <code>InfraUpResult</code>, <code>InfraValidateOperationResult</code>, <code>InfraValidateResult</code>, <code>InfraWorkloadApiAssignment</code>, <code>orderInfraPlanActions</code>, <code>planInfraEnvironmentAsync</code>, <code>planStarterInfrastructure</code>, <code>PreparedInfraOperation</code>, <code>ResolvedInfraAdapters</code>, <code>ResolvedInfraEnvironment</code>, <code>resolveInfraAdaptersAsync</code>, <code>resolveInfraEnvironment</code>, <code>resolveInfraWorkloadApiComposition</code>, <code>StarterInfrastructureDiagnostic</code>, <code>StarterInfrastructureInput</code>, <code>StarterInfrastructurePlan</code>, <code>StarterPackageAvailability</code>, <code>StarterProviderCapabilityGroup</code>, <code>StarterProviderChoice</code>, <code>StarterRuntimeCompatibility</code>, <code>statusInfraEnvironmentAsync</code>, <code>upInfraEnvironmentAsync</code>, <code>validateInfraEnvironmentAsync</code></p>
   </article><article class="item" data-search="src/metadata/index.ts INFRA_COMMAND_CATEGORY INFRA_PACKAGE_METADATA INFRA_PACKAGE_NAME INFRA_PACKAGE_VERSION">
     <h3>src/metadata/index.ts</h3>
     <p class="muted">Referenced module</p>
@@ -953,6 +963,11 @@ an environment explicitly before destructive operations.</p>
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>InfraWorkloadApiAssignment</code></p>
+  </article><article class="item" data-search="src/types/starterInfrastructure.ts StarterInfrastructureDiagnostic StarterInfrastructureInput StarterInfrastructurePlan StarterPackageAvailability StarterProviderCapabilityGroup StarterProviderChoice StarterRuntimeCompatibility">
+    <h3>src/types/starterInfrastructure.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>StarterInfrastructureDiagnostic</code>, <code>StarterInfrastructureInput</code>, <code>StarterInfrastructurePlan</code>, <code>StarterPackageAvailability</code>, <code>StarterProviderCapabilityGroup</code>, <code>StarterProviderChoice</code>, <code>StarterRuntimeCompatibility</code></p>
   </article>
     </section>
     <section class="panel">
@@ -1476,6 +1491,35 @@ an environment explicitly before destructive operations.</p>
                 </tbody>
               </table>
         <p><strong>Returns:</strong> <code>InfraResult&lt;readonly InfraWorkloadApiAssignment[]&gt;</code></p>
+      </div>
+    
+  </article>
+            </section>
+            <section>
+              <h3>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts</h3>
+              <article class="item" id="symbol-planstarterinfrastructure" data-search="planStarterInfrastructure  function src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Plan catalog-backed starter infrastructure without loading adapters or inferring provider values. StarterInfrastructureInput StarterInfrastructurePlan (input?: StarterInfrastructureInput) =&gt; StarterInfrastructurePlan">
+    <h4>planStarterInfrastructure</h4>
+    
+    <p class="muted">function • <code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:22:1</code></p>
+    <p>Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.</p>
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">StarterInfrastructureInput</li><li class="chip">StarterInfrastructurePlan</li></ul></div>
+    <div>
+        <h5>Signature</h5>
+        <pre>(input?: StarterInfrastructureInput) =&gt; StarterInfrastructurePlan</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>input</code></td>
+                        <td><code>StarterInfrastructureInput</code></td>
+                        <td>no</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
+        <p><strong>Returns:</strong> <code>StarterInfrastructurePlan</code></p>
       </div>
     
   </article>
@@ -2088,6 +2132,254 @@ an environment explicitly before destructive operations.</p>
   </table>
   </article>
             </section>
+            <section>
+              <h3>src/types/starterInfrastructure.ts</h3>
+              <article class="item" id="symbol-starterinfrastructurediagnostic" data-search="StarterInfrastructureDiagnostic  type src/types/starterInfrastructure.ts ">
+    <h4>StarterInfrastructureDiagnostic</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:45:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>code</code></td>
+            <td>property</td>
+            <td><code>&quot;missing-required-input&quot; | &quot;unknown-provider&quot; | &quot;invalid-infrastructure-configuration&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>message</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>path</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-starterinfrastructureinput" data-search="StarterInfrastructureInput  type src/types/starterInfrastructure.ts ">
+    <h4>StarterInfrastructureInput</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:14:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>availablePackages</code></td>
+            <td>property</td>
+            <td><code>readonly string[] | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>environment</code></td>
+            <td>property</td>
+            <td><code>{ readonly deployment?: { readonly compute?: { readonly provider?: &quot;local&quot; | undefined; readonly workingDirectory?: string | undefined; } | undefined; readonly runtime?: { readonly provider?: &quot;minikube&quot; | undefined; readonly profile?: string | undefined; readonly driver?: &quot;docker&quot; | &quot;podman&quot; | undefined; readonly cpus?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; } | { readonly compute?: { readonly provider?: &quot;local&quot; | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: &quot;hetzner&quot; | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: &quot;ec2&quot; | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: &quot;x86_64&quot; | &quot;arm64&quot; | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: &quot;gp3&quot; | &quot;gp2&quot; | &quot;io1&quot; | &quot;io2&quot; | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: &quot;k3s&quot; | undefined; readonly version?: string | undefined; readonly topology?: { readonly servers?: number | undefined; readonly agents?: number | undefined; } | undefined; } | undefined; } | { readonly compute?: { readonly provider?: &quot;local&quot; | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: &quot;hetzner&quot; | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: &quot;ec2&quot; | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: &quot;x86_64&quot; | &quot;arm64&quot; | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: &quot;gp3&quot; | &quot;gp2&quot; | &quot;io1&quot; | &quot;io2&quot; | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: &quot;docker-compose&quot; | undefined; readonly projectName?: string | undefined; } | undefined; } | { readonly compute?: undefined | undefined; readonly runtime?: { readonly provider?: &quot;workers&quot; | undefined; readonly name?: string | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly compatibilityDate?: string | undefined; readonly assets?: { readonly directory?: string | undefined; } | undefined; readonly apiRoutes?: readonly string[] | undefined; readonly vars?: { readonly [x: string]: string | undefined; } | undefined; readonly secrets?: { readonly [x: string]: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly domain?: string | undefined; readonly crons?: readonly string[] | undefined; } | undefined; } | undefined; readonly database?: { readonly provider?: &quot;supabase&quot; | undefined; readonly tier?: &quot;dev&quot; | &quot;prod&quot; | undefined; readonly backup?: { readonly mode?: &quot;scheduled&quot; | undefined; readonly target?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; readonly intervalHours?: number | undefined; } | undefined; } | { readonly provider?: &quot;neon&quot; | undefined; readonly project?: { readonly name?: string | undefined; readonly regionId?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly branch?: { readonly name?: string | undefined; } | undefined; readonly database?: { readonly name?: string | undefined; } | undefined; readonly role?: { readonly name?: string | undefined; } | undefined; } | undefined; readonly graphDatabase?: { readonly provider?: &quot;neo4j&quot; | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: &quot;neptune&quot; | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: &quot;hydradb&quot; | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; readonly cypherEngine?: &quot;datafusion&quot; | undefined; readonly mutationAtomicity?: &quot;statement&quot; | undefined; } | undefined; readonly objectStorage?: { readonly provider?: &quot;supabase&quot; | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly backend?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; } | { readonly provider?: &quot;r2&quot; | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | { readonly provider?: &quot;s3&quot; | undefined; readonly bucket?: string | undefined; readonly region?: string | undefined; readonly credentials?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly auth?: { readonly provider?: &quot;supabase&quot; | undefined; readonly scope?: import(&quot;@ankhorage/contracts&quot;).AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot;)[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;password&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;password&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(&quot;@ankhorage/contracts&quot;).AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | &quot;apple&quot; | &quot;azure&quot; | &quot;bitbucket&quot; | &quot;discord&quot; | &quot;facebook&quot; | &quot;figma&quot; | &quot;github&quot; | &quot;gitlab&quot; | &quot;google&quot; | &quot;kakao&quot; | &quot;keycloak&quot; | &quot;linkedin&quot; | &quot;notion&quot; | &quot;slack&quot; | &quot;spotify&quot; | &quot;twitch&quot; | &quot;twitter&quot; | &quot;workos&quot; | &quot;zoom&quot; | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(&quot;@ankhorage/contracts&quot;).SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | &quot;avatarUrl&quot;)[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(&quot;@ankhorage/contracts&quot;).AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(&quot;@ankhorage/contracts&quot;).AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(&quot;@ankhorage/contracts&quot;).AuthProfileUpdateStrategy | undefined; } | undefined; } | { readonly provider?: &quot;neon&quot; | undefined; readonly scope?: import(&quot;@ankhorage/contracts&quot;).AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot;)[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;password&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;password&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(&quot;@ankhorage/contracts&quot;).AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | &quot;apple&quot; | &quot;azure&quot; | &quot;bitbucket&quot; | &quot;discord&quot; | &quot;facebook&quot; | &quot;figma&quot; | &quot;github&quot; | &quot;gitlab&quot; | &quot;google&quot; | &quot;kakao&quot; | &quot;keycloak&quot; | &quot;linkedin&quot; | &quot;notion&quot; | &quot;slack&quot; | &quot;spotify&quot; | &quot;twitch&quot; | &quot;twitter&quot; | &quot;workos&quot; | &quot;zoom&quot; | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(&quot;@ankhorage/contracts&quot;).SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (&quot;email&quot; | &quot;phone&quot; | &quot;username&quot; | &quot;displayName&quot; | &quot;firstName&quot; | &quot;lastName&quot; | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | &quot;avatarUrl&quot;)[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(&quot;@ankhorage/contracts&quot;).AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(&quot;@ankhorage/contracts&quot;).AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(&quot;@ankhorage/contracts&quot;).AuthProfileUpdateStrategy | undefined; } | undefined; } | undefined; readonly authz?: { readonly provider?: &quot;cerbos&quot; | undefined; readonly kind?: &quot;RBAC&quot; | &quot;ABAC&quot; | undefined; readonly policies?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly secretStore?: { readonly provider?: &quot;supabase-vault&quot; | undefined; readonly schema?: string | undefined; } | undefined; readonly networking?: { readonly domain?: string | undefined; readonly publicBaseUrl?: string | undefined; readonly tls?: { readonly mode?: &quot;acme-http-01&quot; | undefined; readonly contactEmail?: string | undefined; } | undefined; } | undefined; readonly workloads?: { readonly [x: string]: { readonly id?: string | undefined; readonly artifact?: { readonly kind?: &quot;image&quot; | undefined; readonly image?: string | undefined; } | undefined; readonly command?: readonly string[] | undefined; readonly args?: readonly string[] | undefined; readonly ports?: { readonly [x: string]: { readonly port?: number | undefined; readonly protocol?: &quot;tcp&quot; | &quot;udp&quot; | undefined; readonly publishedPort?: number | undefined; } | undefined; } | undefined; readonly environment?: { readonly [x: string]: { readonly kind?: &quot;literal&quot; | undefined; readonly value?: string | undefined; } | { readonly kind?: &quot;secret&quot; | undefined; readonly reference?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: &quot;credential&quot; | undefined; readonly reference?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: &quot;output&quot; | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: &quot;template&quot; | undefined; readonly segments?: readonly ({ readonly kind?: &quot;literal&quot; | undefined; readonly value?: string | undefined; } | { readonly kind?: &quot;secret&quot; | undefined; readonly reference?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: &quot;credential&quot; | undefined; readonly reference?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: &quot;output&quot; | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly files?: { readonly [x: string]: { readonly kind?: &quot;literal&quot; | undefined; readonly value?: string | undefined; } | { readonly kind?: &quot;secret&quot; | undefined; readonly reference?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: &quot;credential&quot; | undefined; readonly reference?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: &quot;output&quot; | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: &quot;template&quot; | undefined; readonly segments?: readonly ({ readonly kind?: &quot;literal&quot; | undefined; readonly value?: string | undefined; } | { readonly kind?: &quot;secret&quot; | undefined; readonly reference?: { readonly source?: &quot;secret-store&quot; | undefined; readonly projectId?: string | undefined; readonly environment?: &quot;local&quot; | &quot;preview&quot; | &quot;production&quot; | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: &quot;credential&quot; | undefined; readonly reference?: { readonly source?: &quot;control-plane&quot; | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: &quot;output&quot; | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly health?: { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: &quot;http&quot; | undefined; readonly port?: number | undefined; readonly path?: string | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: &quot;tcp&quot; | undefined; readonly port?: number | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: &quot;command&quot; | undefined; readonly command?: readonly string[] | undefined; } | undefined; readonly resources?: { readonly cpuMillis?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; readonly persistence?: { readonly [x: string]: { readonly id?: string | undefined; readonly mountPath?: string | undefined; readonly sizeGiB?: number | undefined; readonly seed?: &quot;image&quot; | undefined; readonly retention?: &quot;retain&quot; | &quot;delete-on-destroy&quot; | undefined; } | undefined; } | undefined; readonly apis?: { readonly apiIds?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; readonly exposure?: &quot;internal&quot; | &quot;public&quot; | undefined; readonly replicas?: number | undefined; readonly dependsOn?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; } | undefined; } | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-starterinfrastructureplan" data-search="StarterInfrastructurePlan  type src/types/starterInfrastructure.ts  StarterInfrastructureDiagnostic StarterProviderCapabilityGroup StarterRuntimeCompatibility">
+    <h4>StarterInfrastructurePlan</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:52:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">StarterInfrastructureDiagnostic</li><li class="chip">StarterProviderCapabilityGroup</li><li class="chip">StarterRuntimeCompatibility</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>configuration</code></td>
+            <td>property</td>
+            <td><code>InfraEnvironmentSpec | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr><tr>
+            <td><code>diagnostics</code></td>
+            <td>property</td>
+            <td><code>readonly StarterInfrastructureDiagnostic[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>mode</code></td>
+            <td>property</td>
+            <td><code>&quot;none&quot; | &quot;configured&quot; | &quot;incomplete&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>packageDependencies</code></td>
+            <td>property</td>
+            <td><code>readonly string[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>providerGroups</code></td>
+            <td>property</td>
+            <td><code>readonly StarterProviderCapabilityGroup[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>runtimeCompatibility</code></td>
+            <td>property</td>
+            <td><code>StarterRuntimeCompatibility | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-starterpackageavailability" data-search="StarterPackageAvailability  unknown src/types/starterInfrastructure.ts ">
+    <h4>StarterPackageAvailability</h4>
+    
+    <p class="muted">unknown • <code>src/types/starterInfrastructure.ts:21:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    
+  </article><article class="item" id="symbol-starterprovidercapabilitygroup" data-search="StarterProviderCapabilityGroup  type src/types/starterInfrastructure.ts  StarterProviderChoice">
+    <h4>StarterProviderCapabilityGroup</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:33:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">StarterProviderChoice</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>capability</code></td>
+            <td>property</td>
+            <td><code>&quot;compute&quot; | &quot;runtime&quot; | &quot;workloads&quot; | &quot;networking&quot; | &quot;serverless&quot; | &quot;database&quot; | &quot;auth&quot; | &quot;objectStorage&quot; | &quot;graphDatabase&quot; | &quot;authz&quot; | &quot;secretStore&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>providers</code></td>
+            <td>property</td>
+            <td><code>readonly StarterProviderChoice[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-starterproviderchoice" data-search="StarterProviderChoice  type src/types/starterInfrastructure.ts  StarterPackageAvailability">
+    <h4>StarterProviderChoice</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:23:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">StarterPackageAvailability</li></ul></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>capabilities</code></td>
+            <td>property</td>
+            <td><code>readonly (&quot;compute&quot; | &quot;runtime&quot; | &quot;workloads&quot; | &quot;networking&quot; | &quot;serverless&quot; | &quot;database&quot; | &quot;auth&quot; | &quot;objectStorage&quot; | &quot;graphDatabase&quot; | &quot;authz&quot; | &quot;secretStore&quot;)[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>configVersion</code></td>
+            <td>property</td>
+            <td><code>number</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>dependencies</code></td>
+            <td>property</td>
+            <td><code>readonly (&quot;compute&quot; | &quot;runtime&quot; | &quot;workloads&quot; | &quot;networking&quot; | &quot;serverless&quot; | &quot;database&quot; | &quot;auth&quot; | &quot;objectStorage&quot; | &quot;graphDatabase&quot; | &quot;authz&quot; | &quot;secretStore&quot;)[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>id</code></td>
+            <td>property</td>
+            <td><code>&quot;local&quot; | &quot;hetzner&quot; | &quot;ec2&quot; | &quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot; | &quot;workers&quot; | &quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;hydradb&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;s3&quot; | &quot;supabase-vault&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>kind</code></td>
+            <td>property</td>
+            <td><code>&quot;compute&quot; | &quot;runtime&quot; | &quot;serverless&quot; | &quot;service&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>packageAvailability</code></td>
+            <td>property</td>
+            <td><code>StarterPackageAvailability</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>packageName</code></td>
+            <td>property</td>
+            <td><code>string</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article><article class="item" id="symbol-starterruntimecompatibility" data-search="StarterRuntimeCompatibility  type src/types/starterInfrastructure.ts ">
+    <h4>StarterRuntimeCompatibility</h4>
+    
+    <p class="muted">type • <code>src/types/starterInfrastructure.ts:38:1</code></p>
+    
+    
+    <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
+    <div><strong>Related symbols:</strong> <span class="empty">None</span></div>
+    
+    <table>
+    <thead><tr><th>Member</th><th>Kind</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr>
+            <td><code>compatible</code></td>
+            <td>property</td>
+            <td><code>boolean</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>compatibleComputeProviders</code></td>
+            <td>property</td>
+            <td><code>readonly (&quot;local&quot; | &quot;hetzner&quot; | &quot;ec2&quot; | &quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot; | &quot;workers&quot; | &quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;hydradb&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;s3&quot; | &quot;supabase-vault&quot;)[]</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>runtime</code></td>
+            <td>property</td>
+            <td><code>&quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot;</code></td>
+            <td>yes</td>
+            <td></td>
+          </tr><tr>
+            <td><code>selectedComputeProvider</code></td>
+            <td>property</td>
+            <td><code>&quot;local&quot; | &quot;hetzner&quot; | &quot;ec2&quot; | &quot;minikube&quot; | &quot;k3s&quot; | &quot;docker-compose&quot; | &quot;workers&quot; | &quot;supabase&quot; | &quot;neon&quot; | &quot;neo4j&quot; | &quot;neptune&quot; | &quot;hydradb&quot; | &quot;cerbos&quot; | &quot;r2&quot; | &quot;s3&quot; | &quot;supabase-vault&quot; | undefined</code></td>
+            <td>no</td>
+            <td></td>
+          </tr>
+    </tbody>
+  </table>
+  </article>
+            </section>
     </section>
     <section class="panel">
       <h2>Component registry</h2>
@@ -2491,6 +2783,9 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
+  package__ankhorage_infra -.-&gt; module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; module_src_types_starterInfrastructure_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_metadata_index_ts
@@ -2512,6 +2807,8 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraProject_ts --&gt; module_src_types_infraOrchestration_ts
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_types_infraWorkloadApiComposition_ts
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
+  package__ankhorage_infra -.-&gt; module_src_types_starterInfrastructure_ts
 </div>
     <details>
       <summary>View Mermaid source</summary>
@@ -2908,6 +3205,9 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
+  package__ankhorage_infra -.-&gt; module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; module_src_types_starterInfrastructure_ts
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_metadata_index_ts
@@ -2929,6 +3229,8 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraProject_ts --&gt; module_src_types_infraOrchestration_ts
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
   package__ankhorage_infra -.-&gt; module_src_types_infraWorkloadApiComposition_ts
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
+  package__ankhorage_infra -.-&gt; module_src_types_starterInfrastructure_ts
 </pre>
     </details>
   </article><article class="item" data-search="Module relationships diagrams/module-relationships.mmd">
@@ -3016,6 +3318,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts[&quot;src/features/environment-lifecycle/utils/resolveProjectFile.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   module_src_project_index_ts[&quot;src/project/index.ts&quot;]
@@ -3024,6 +3327,7 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraOrchestration_ts[&quot;src/types/infraOrchestration.ts&quot;]
   module_src_types_infraProject_ts[&quot;src/types/infraProject.ts&quot;]
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
   module_src_cli_bin_ts --&gt; module_src_cli_runInfraCliAsync_ts
   module_src_cli_commands_destroy_ts --&gt; module_src_cli_utils_prepareInfraCommandOperationAsync_ts
   module_src_cli_commands_destroy_ts --&gt; module_src_cli_utils_requireInfraSuccess_ts
@@ -3251,6 +3555,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveInfraStatePath_ts --&gt; module_src_features_environment_lifecycle_utils_resolveInfraEnvironmentStateDirectory_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraOutputs_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; module_src_types_starterInfrastructure_ts
   module_src_testSupport_ts --&gt; module_src_types_infraCli_ts
   module_src_types_infraCli_ts --&gt; module_src_types_infraOrchestration_ts
   module_src_types_infraCli_ts --&gt; module_src_types_infraProject_ts
@@ -3342,6 +3647,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts[&quot;src/features/environment-lifecycle/utils/resolveProjectFile.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   module_src_project_index_ts[&quot;src/project/index.ts&quot;]
@@ -3350,6 +3656,7 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraOrchestration_ts[&quot;src/types/infraOrchestration.ts&quot;]
   module_src_types_infraProject_ts[&quot;src/types/infraProject.ts&quot;]
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
   module_src_cli_bin_ts --&gt; module_src_cli_runInfraCliAsync_ts
   module_src_cli_commands_destroy_ts --&gt; module_src_cli_utils_prepareInfraCommandOperationAsync_ts
   module_src_cli_commands_destroy_ts --&gt; module_src_cli_utils_requireInfraSuccess_ts
@@ -3577,6 +3884,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveInfraStatePath_ts --&gt; module_src_features_environment_lifecycle_utils_resolveInfraEnvironmentStateDirectory_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraOutputs_ts
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts --&gt; module_src_features_environment_lifecycle_utils_mergeInfraResources_ts
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; module_src_types_starterInfrastructure_ts
   module_src_testSupport_ts --&gt; module_src_types_infraCli_ts
   module_src_types_infraCli_ts --&gt; module_src_types_infraOrchestration_ts
   module_src_types_infraCli_ts --&gt; module_src_types_infraProject_ts
@@ -3670,6 +3978,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts[&quot;src/features/environment-lifecycle/utils/resolveProjectFile.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   module_src_project_index_ts[&quot;src/project/index.ts&quot;]
@@ -3678,6 +3987,7 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraOrchestration_ts[&quot;src/types/infraOrchestration.ts&quot;]
   module_src_types_infraProject_ts[&quot;src/types/infraProject.ts&quot;]
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
   export_createEnvironmentInfraCredentialPort[&quot;createEnvironmentInfraCredentialPort&quot;]
   module_src_features_environment_lifecycle_adapters_outbound_createEnvironmentInfraCredentialPort_ts --&gt; export_createEnvironmentInfraCredentialPort
   export_createEnvironmentInfraSecretPort[&quot;createEnvironmentInfraSecretPort&quot;]
@@ -3756,6 +4066,10 @@ an environment explicitly before destructive operations.</p>
   export_planInfraEnvironmentAsync -.-&gt; export_InfraOperationRequest
   export_planInfraEnvironmentAsync -.-&gt; export_InfraOrchestrationDependencies
   export_planInfraEnvironmentAsync -.-&gt; export_InfraPlanOperationResult
+  export_planStarterInfrastructure[&quot;planStarterInfrastructure&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; export_planStarterInfrastructure
+  export_planStarterInfrastructure -.-&gt; export_StarterInfrastructureInput
+  export_planStarterInfrastructure -.-&gt; export_StarterInfrastructurePlan
   export_PreparedInfraOperation[&quot;PreparedInfraOperation&quot;]
   module_src_types_infraOrchestration_ts --&gt; export_PreparedInfraOperation
   export_PreparedInfraOperation -.-&gt; export_ResolvedInfraAdapters
@@ -3774,6 +4088,25 @@ an environment explicitly before destructive operations.</p>
   export_resolveInfraWorkloadApiComposition[&quot;resolveInfraWorkloadApiComposition&quot;]
   module_src_features_environment_lifecycle_domain_resolveInfraWorkloadApiComposition_ts --&gt; export_resolveInfraWorkloadApiComposition
   export_resolveInfraWorkloadApiComposition -.-&gt; export_InfraWorkloadApiAssignment
+  export_StarterInfrastructureDiagnostic[&quot;StarterInfrastructureDiagnostic&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructureInput[&quot;StarterInfrastructureInput&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructureInput
+  export_StarterInfrastructurePlan[&quot;StarterInfrastructurePlan&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructurePlan
+  export_StarterInfrastructurePlan -.-&gt; export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructurePlan -.-&gt; export_StarterProviderCapabilityGroup
+  export_StarterInfrastructurePlan -.-&gt; export_StarterRuntimeCompatibility
+  export_StarterPackageAvailability[&quot;StarterPackageAvailability&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterPackageAvailability
+  export_StarterProviderCapabilityGroup[&quot;StarterProviderCapabilityGroup&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterProviderCapabilityGroup
+  export_StarterProviderCapabilityGroup -.-&gt; export_StarterProviderChoice
+  export_StarterProviderChoice[&quot;StarterProviderChoice&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterProviderChoice
+  export_StarterProviderChoice -.-&gt; export_StarterPackageAvailability
+  export_StarterRuntimeCompatibility[&quot;StarterRuntimeCompatibility&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterRuntimeCompatibility
   export_statusInfraEnvironmentAsync[&quot;statusInfraEnvironmentAsync&quot;]
   module_src_features_environment_lifecycle_application_use_cases_statusInfraEnvironmentAsync_ts --&gt; export_statusInfraEnvironmentAsync
   export_statusInfraEnvironmentAsync -.-&gt; export_InfraOperationRequest
@@ -3874,6 +4207,7 @@ an environment explicitly before destructive operations.</p>
   module_src_features_environment_lifecycle_utils_resolveProjectFile_ts[&quot;src/features/environment-lifecycle/utils/resolveProjectFile.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterOutputs_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts&quot;]
   module_src_features_environment_lifecycle_utils_retainUnchangedAdapterResources_ts[&quot;src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts[&quot;src/features/starter-infrastructure/domain/planStarterInfrastructure.ts&quot;]
   module_src_index_ts[&quot;src/index.ts&quot;]
   module_src_metadata_index_ts[&quot;src/metadata/index.ts&quot;]
   module_src_project_index_ts[&quot;src/project/index.ts&quot;]
@@ -3882,6 +4216,7 @@ an environment explicitly before destructive operations.</p>
   module_src_types_infraOrchestration_ts[&quot;src/types/infraOrchestration.ts&quot;]
   module_src_types_infraProject_ts[&quot;src/types/infraProject.ts&quot;]
   module_src_types_infraWorkloadApiComposition_ts[&quot;src/types/infraWorkloadApiComposition.ts&quot;]
+  module_src_types_starterInfrastructure_ts[&quot;src/types/starterInfrastructure.ts&quot;]
   export_createEnvironmentInfraCredentialPort[&quot;createEnvironmentInfraCredentialPort&quot;]
   module_src_features_environment_lifecycle_adapters_outbound_createEnvironmentInfraCredentialPort_ts --&gt; export_createEnvironmentInfraCredentialPort
   export_createEnvironmentInfraSecretPort[&quot;createEnvironmentInfraSecretPort&quot;]
@@ -3960,6 +4295,10 @@ an environment explicitly before destructive operations.</p>
   export_planInfraEnvironmentAsync -.-&gt; export_InfraOperationRequest
   export_planInfraEnvironmentAsync -.-&gt; export_InfraOrchestrationDependencies
   export_planInfraEnvironmentAsync -.-&gt; export_InfraPlanOperationResult
+  export_planStarterInfrastructure[&quot;planStarterInfrastructure&quot;]
+  module_src_features_starter_infrastructure_domain_planStarterInfrastructure_ts --&gt; export_planStarterInfrastructure
+  export_planStarterInfrastructure -.-&gt; export_StarterInfrastructureInput
+  export_planStarterInfrastructure -.-&gt; export_StarterInfrastructurePlan
   export_PreparedInfraOperation[&quot;PreparedInfraOperation&quot;]
   module_src_types_infraOrchestration_ts --&gt; export_PreparedInfraOperation
   export_PreparedInfraOperation -.-&gt; export_ResolvedInfraAdapters
@@ -3978,6 +4317,25 @@ an environment explicitly before destructive operations.</p>
   export_resolveInfraWorkloadApiComposition[&quot;resolveInfraWorkloadApiComposition&quot;]
   module_src_features_environment_lifecycle_domain_resolveInfraWorkloadApiComposition_ts --&gt; export_resolveInfraWorkloadApiComposition
   export_resolveInfraWorkloadApiComposition -.-&gt; export_InfraWorkloadApiAssignment
+  export_StarterInfrastructureDiagnostic[&quot;StarterInfrastructureDiagnostic&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructureInput[&quot;StarterInfrastructureInput&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructureInput
+  export_StarterInfrastructurePlan[&quot;StarterInfrastructurePlan&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterInfrastructurePlan
+  export_StarterInfrastructurePlan -.-&gt; export_StarterInfrastructureDiagnostic
+  export_StarterInfrastructurePlan -.-&gt; export_StarterProviderCapabilityGroup
+  export_StarterInfrastructurePlan -.-&gt; export_StarterRuntimeCompatibility
+  export_StarterPackageAvailability[&quot;StarterPackageAvailability&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterPackageAvailability
+  export_StarterProviderCapabilityGroup[&quot;StarterProviderCapabilityGroup&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterProviderCapabilityGroup
+  export_StarterProviderCapabilityGroup -.-&gt; export_StarterProviderChoice
+  export_StarterProviderChoice[&quot;StarterProviderChoice&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterProviderChoice
+  export_StarterProviderChoice -.-&gt; export_StarterPackageAvailability
+  export_StarterRuntimeCompatibility[&quot;StarterRuntimeCompatibility&quot;]
+  module_src_types_starterInfrastructure_ts --&gt; export_StarterRuntimeCompatibility
   export_statusInfraEnvironmentAsync[&quot;statusInfraEnvironmentAsync&quot;]
   module_src_features_environment_lifecycle_application_use_cases_statusInfraEnvironmentAsync_ts --&gt; export_statusInfraEnvironmentAsync
   export_statusInfraEnvironmentAsync -.-&gt; export_InfraOperationRequest
@@ -5142,6 +5500,67 @@ an environment explicitly before destructive operations.</p>
     <h3>retainUnchangedAdapterResources</h3>
     <p class="muted"><code>src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts:6:1</code></p>
     <p>Keep prior resources not owned by adapters that returned a replacement snapshot.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-starter-infrastructure-domain-planstarterinfrastructure-ts" class="view" data-view="src/features/starter-infrastructure/domain/planStarterInfrastructure.ts" hidden>
+    <section class="panel">
+      <h2>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts</h2>
+      <article class="item" data-search="planStarterInfrastructure src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.">
+    <h3>planStarterInfrastructure</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:22:1</code></p>
+    <p>Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.</p>
+</article><article class="item" data-search="createProviderGroups src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Group each canonical provider under every capability it owns for interactive selection.">
+    <h3>createProviderGroups</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:65:1</code></p>
+    <p>Group each canonical provider under every capability it owns for interactive selection.</p>
+</article><article class="item" data-search="createProviderChoice src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Preserve the released catalog descriptor while reporting only caller-known package availability.">
+    <h3>createProviderChoice</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:81:1</code></p>
+    <p>Preserve the released catalog descriptor while reporting only caller-known package availability.</p>
+</article><article class="item" data-search="resolvePackageAvailability src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Do not assume a project package inventory when an interactive starter has not supplied one.">
+    <h3>resolvePackageAvailability</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:97:1</code></p>
+    <p>Do not assume a project package inventory when an interactive starter has not supplied one.</p>
+</article><article class="item" data-search="collectSelectedProviders src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Find canonical provider IDs from explicit provider selections without loading provider packages.">
+    <h3>collectSelectedProviders</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:106:1</code></p>
+    <p>Find canonical provider IDs from explicit provider selections without loading provider packages.</p>
+</article><article class="item" data-search="findMissingRequiredInputs src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Surface missing deployment selections before the canonical validator rejects an incomplete environment.">
+    <h3>findMissingRequiredInputs</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:123:1</code></p>
+    <p>Surface missing deployment selections before the canonical validator rejects an incomplete environment.</p>
+</article><article class="item" data-search="missingInput src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Create a diagnostic that makes omitted user input explicit instead of supplying a provider default.">
+    <h3>missingInput</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:135:1</code></p>
+    <p>Create a diagnostic that makes omitted user input explicit instead of supplying a provider default.</p>
+</article><article class="item" data-search="findUnknownProviders src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Reject provider IDs that are not published by the released Contracts catalog.">
+    <h3>findUnknownProviders</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:144:1</code></p>
+    <p>Reject provider IDs that are not published by the released Contracts catalog.</p>
+</article><article class="item" data-search="resolvePackageDependencies src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Resolve each selected catalog package once, even when a provider owns multiple capabilities.">
+    <h3>resolvePackageDependencies</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:161:1</code></p>
+    <p>Resolve each selected catalog package once, even when a provider owns multiple capabilities.</p>
+</article><article class="item" data-search="resolveRuntimeCompatibility src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Read compute/runtime compatibility exclusively from the released Contracts compatibility map.">
+    <h3>resolveRuntimeCompatibility</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:173:1</code></p>
+    <p>Read compute/runtime compatibility exclusively from the released Contracts compatibility map.</p>
+</article><article class="item" data-search="isCatalogProvider src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Narrow one untrusted provider ID against the released catalog keys.">
+    <h3>isCatalogProvider</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:194:1</code></p>
+    <p>Narrow one untrusted provider ID against the released catalog keys.</p>
+</article><article class="item" data-search="isRuntimeProvider src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Narrow one runtime ID against the released compatibility catalog keys.">
+    <h3>isRuntimeProvider</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:199:1</code></p>
+    <p>Narrow one runtime ID against the released compatibility catalog keys.</p>
+</article><article class="item" data-search="findCatalogProvider src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Find one published provider without indexing the catalog with untrusted input.">
+    <h3>findCatalogProvider</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:204:1</code></p>
+    <p>Find one published provider without indexing the catalog with untrusted input.</p>
+</article><article class="item" data-search="findRuntimeCompatibility src/features/starter-infrastructure/domain/planStarterInfrastructure.ts Find one published runtime compatibility list without indexing with untrusted input.">
+    <h3>findRuntimeCompatibility</h3>
+    <p class="muted"><code>src/features/starter-infrastructure/domain/planStarterInfrastructure.ts:209:1</code></p>
+    <p>Find one published runtime compatibility list without indexing with untrusted input.</p>
 </article>
     </section>
   </section><section id="view-src-testsupport-ts" class="view" data-view="src/testSupport.ts" hidden>

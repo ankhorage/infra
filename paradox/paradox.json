@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.6.1",
+      "value": "v7.7.0",
       "color": "cb3837"
     },
     {
@@ -1047,6 +1047,16 @@
       ]
     },
     {
+      "path": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/starterInfrastructure.ts"
+      ],
+      "exports": [
+        "planStarterInfrastructure"
+      ]
+    },
+    {
       "path": "src/index.ts",
       "isEntrypoint": true,
       "dependencies": [],
@@ -1082,12 +1092,20 @@
         "InfraWorkloadApiAssignment",
         "orderInfraPlanActions",
         "planInfraEnvironmentAsync",
+        "planStarterInfrastructure",
         "PreparedInfraOperation",
         "ResolvedInfraAdapters",
         "ResolvedInfraEnvironment",
         "resolveInfraAdaptersAsync",
         "resolveInfraEnvironment",
         "resolveInfraWorkloadApiComposition",
+        "StarterInfrastructureDiagnostic",
+        "StarterInfrastructureInput",
+        "StarterInfrastructurePlan",
+        "StarterPackageAvailability",
+        "StarterProviderCapabilityGroup",
+        "StarterProviderChoice",
+        "StarterRuntimeCompatibility",
         "statusInfraEnvironmentAsync",
         "upInfraEnvironmentAsync",
         "validateInfraEnvironmentAsync"
@@ -1218,6 +1236,20 @@
       "dependencies": [],
       "exports": [
         "InfraWorkloadApiAssignment"
+      ]
+    },
+    {
+      "path": "src/types/starterInfrastructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "StarterInfrastructureDiagnostic",
+        "StarterInfrastructureInput",
+        "StarterInfrastructurePlan",
+        "StarterPackageAvailability",
+        "StarterProviderCapabilityGroup",
+        "StarterProviderChoice",
+        "StarterRuntimeCompatibility"
       ]
     }
   ],
@@ -2378,6 +2410,45 @@
       "structuredRows": []
     },
     {
+      "name": "planStarterInfrastructure",
+      "title": null,
+      "description": "Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 22,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StarterInfrastructureInput",
+        "StarterInfrastructurePlan"
+      ],
+      "signatures": [
+        {
+          "label": "(input?: StarterInfrastructureInput) => StarterInfrastructurePlan",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "StarterInfrastructureInput",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "StarterInfrastructurePlan",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "PreparedInfraOperation",
       "title": null,
       "description": null,
@@ -2651,6 +2722,342 @@
         }
       ],
       "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterInfrastructureDiagnostic",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 45,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "\"missing-required-input\" | \"unknown-provider\" | \"invalid-infrastructure-configuration\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterInfrastructureInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availablePackages",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "environment",
+          "kind": "property",
+          "type": "{ readonly deployment?: { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | undefined; readonly runtime?: { readonly provider?: \"minikube\" | undefined; readonly profile?: string | undefined; readonly driver?: \"docker\" | \"podman\" | undefined; readonly cpus?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"k3s\" | undefined; readonly version?: string | undefined; readonly topology?: { readonly servers?: number | undefined; readonly agents?: number | undefined; } | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"docker-compose\" | undefined; readonly projectName?: string | undefined; } | undefined; } | { readonly compute?: undefined | undefined; readonly runtime?: { readonly provider?: \"workers\" | undefined; readonly name?: string | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly compatibilityDate?: string | undefined; readonly assets?: { readonly directory?: string | undefined; } | undefined; readonly apiRoutes?: readonly string[] | undefined; readonly vars?: { readonly [x: string]: string | undefined; } | undefined; readonly secrets?: { readonly [x: string]: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly domain?: string | undefined; readonly crons?: readonly string[] | undefined; } | undefined; } | undefined; readonly database?: { readonly provider?: \"supabase\" | undefined; readonly tier?: \"dev\" | \"prod\" | undefined; readonly backup?: { readonly mode?: \"scheduled\" | undefined; readonly target?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; readonly intervalHours?: number | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly project?: { readonly name?: string | undefined; readonly regionId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly branch?: { readonly name?: string | undefined; } | undefined; readonly database?: { readonly name?: string | undefined; } | undefined; readonly role?: { readonly name?: string | undefined; } | undefined; } | undefined; readonly graphDatabase?: { readonly provider?: \"neo4j\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"neptune\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"hydradb\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; readonly cypherEngine?: \"datafusion\" | undefined; readonly mutationAtomicity?: \"statement\" | undefined; } | undefined; readonly objectStorage?: { readonly provider?: \"supabase\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly backend?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; } | { readonly provider?: \"r2\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | { readonly provider?: \"s3\" | undefined; readonly bucket?: string | undefined; readonly region?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly auth?: { readonly provider?: \"supabase\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | undefined; readonly authz?: { readonly provider?: \"cerbos\" | undefined; readonly kind?: \"RBAC\" | \"ABAC\" | undefined; readonly policies?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly secretStore?: { readonly provider?: \"supabase-vault\" | undefined; readonly schema?: string | undefined; } | undefined; readonly networking?: { readonly domain?: string | undefined; readonly publicBaseUrl?: string | undefined; readonly tls?: { readonly mode?: \"acme-http-01\" | undefined; readonly contactEmail?: string | undefined; } | undefined; } | undefined; readonly workloads?: { readonly [x: string]: { readonly id?: string | undefined; readonly artifact?: { readonly kind?: \"image\" | undefined; readonly image?: string | undefined; } | undefined; readonly command?: readonly string[] | undefined; readonly args?: readonly string[] | undefined; readonly ports?: { readonly [x: string]: { readonly port?: number | undefined; readonly protocol?: \"tcp\" | \"udp\" | undefined; readonly publishedPort?: number | undefined; } | undefined; } | undefined; readonly environment?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly files?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly health?: { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"http\" | undefined; readonly port?: number | undefined; readonly path?: string | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"tcp\" | undefined; readonly port?: number | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"command\" | undefined; readonly command?: readonly string[] | undefined; } | undefined; readonly resources?: { readonly cpuMillis?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; readonly persistence?: { readonly [x: string]: { readonly id?: string | undefined; readonly mountPath?: string | undefined; readonly sizeGiB?: number | undefined; readonly seed?: \"image\" | undefined; readonly retention?: \"retain\" | \"delete-on-destroy\" | undefined; } | undefined; } | undefined; readonly apis?: { readonly apiIds?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; readonly exposure?: \"internal\" | \"public\" | undefined; readonly replicas?: number | undefined; readonly dependsOn?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; } | undefined; } | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterInfrastructurePlan",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StarterInfrastructureDiagnostic",
+        "StarterProviderCapabilityGroup",
+        "StarterRuntimeCompatibility"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "configuration",
+          "kind": "property",
+          "type": "InfraEnvironmentSpec | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "diagnostics",
+          "kind": "property",
+          "type": "readonly StarterInfrastructureDiagnostic[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "mode",
+          "kind": "property",
+          "type": "\"none\" | \"configured\" | \"incomplete\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageDependencies",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providerGroups",
+          "kind": "property",
+          "type": "readonly StarterProviderCapabilityGroup[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "runtimeCompatibility",
+          "kind": "property",
+          "type": "StarterRuntimeCompatibility | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterPackageAvailability",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterProviderCapabilityGroup",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 33,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StarterProviderChoice"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "capability",
+          "kind": "property",
+          "type": "\"compute\" | \"runtime\" | \"workloads\" | \"networking\" | \"serverless\" | \"database\" | \"auth\" | \"objectStorage\" | \"graphDatabase\" | \"authz\" | \"secretStore\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "providers",
+          "kind": "property",
+          "type": "readonly StarterProviderChoice[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterProviderChoice",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 23,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StarterPackageAvailability"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "capabilities",
+          "kind": "property",
+          "type": "readonly (\"compute\" | \"runtime\" | \"workloads\" | \"networking\" | \"serverless\" | \"database\" | \"auth\" | \"objectStorage\" | \"graphDatabase\" | \"authz\" | \"secretStore\")[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "configVersion",
+          "kind": "property",
+          "type": "number",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "dependencies",
+          "kind": "property",
+          "type": "readonly (\"compute\" | \"runtime\" | \"workloads\" | \"networking\" | \"serverless\" | \"database\" | \"auth\" | \"objectStorage\" | \"graphDatabase\" | \"authz\" | \"secretStore\")[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"workers\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"compute\" | \"runtime\" | \"serverless\" | \"service\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageAvailability",
+          "kind": "property",
+          "type": "StarterPackageAvailability",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageName",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterRuntimeCompatibility",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 38,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "compatible",
+          "kind": "property",
+          "type": "boolean",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "compatibleComputeProviders",
+          "kind": "property",
+          "type": "readonly (\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"workers\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\")[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "runtime",
+          "kind": "property",
+          "type": "\"minikube\" | \"k3s\" | \"docker-compose\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "selectedComputeProvider",
+          "kind": "property",
+          "type": "\"local\" | \"hetzner\" | \"ec2\" | \"minikube\" | \"k3s\" | \"docker-compose\" | \"workers\" | \"supabase\" | \"neon\" | \"neo4j\" | \"neptune\" | \"hydradb\" | \"cerbos\" | \"r2\" | \"s3\" | \"supabase-vault\" | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
       "structuredRows": []
     },
     {
@@ -4643,6 +5050,160 @@
       }
     },
     {
+      "name": "planStarterInfrastructure",
+      "description": "Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 22,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProviderGroups",
+      "description": "Group each canonical provider under every capability it owns for interactive selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProviderChoice",
+      "description": "Preserve the released catalog descriptor while reporting only caller-known package availability.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 81,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePackageAvailability",
+      "description": "Do not assume a project package inventory when an interactive starter has not supplied one.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectSelectedProviders",
+      "description": "Find canonical provider IDs from explicit provider selections without loading provider packages.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "findMissingRequiredInputs",
+      "description": "Surface missing deployment selections before the canonical validator rejects an incomplete environment.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
+      "name": "missingInput",
+      "description": "Create a diagnostic that makes omitted user input explicit instead of supplying a provider default.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 135,
+        "column": 1
+      }
+    },
+    {
+      "name": "findUnknownProviders",
+      "description": "Reject provider IDs that are not published by the released Contracts catalog.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePackageDependencies",
+      "description": "Resolve each selected catalog package once, even when a provider owns multiple capabilities.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRuntimeCompatibility",
+      "description": "Read compute/runtime compatibility exclusively from the released Contracts compatibility map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 173,
+        "column": 1
+      }
+    },
+    {
+      "name": "isCatalogProvider",
+      "description": "Narrow one untrusted provider ID against the released catalog keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 194,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRuntimeProvider",
+      "description": "Narrow one runtime ID against the released compatibility catalog keys.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 199,
+        "column": 1
+      }
+    },
+    {
+      "name": "findCatalogProvider",
+      "description": "Find one published provider without indexing the catalog with untrusted input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 204,
+        "column": 1
+      }
+    },
+    {
+      "name": "findRuntimeCompatibility",
+      "description": "Find one published runtime compatibility list without indexing with untrusted input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
       "name": "createCapturedCommandContext",
       "description": null,
       "see": [],
@@ -4747,6 +5308,14 @@
       "sourcePath": "src/features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.ts",
       "symbolName": "planInfraEnvironmentAsync",
       "description": "Aggregate a side-effect-free dependency-ordered plan from all selected adapters.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "planStarterInfrastructure",
+      "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+      "symbolName": "planStarterInfrastructure",
+      "description": "Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.",
       "isReadme": false
     },
     {
@@ -4892,12 +5461,22 @@
       },
       {
         "fromPath": "src/index.ts",
+        "toPath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
         "toPath": "src/types/infraOrchestration.ts",
         "sourcePath": "src/index.ts"
       },
       {
         "fromPath": "src/index.ts",
         "toPath": "src/types/infraWorkloadApiComposition.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/starterInfrastructure.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -5509,6 +6088,11 @@
         "fromPath": "src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts",
         "toPath": "src/features/environment-lifecycle/utils/mergeInfraResources.ts",
         "sourcePath": "src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts"
+      },
+      {
+        "fromPath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "toPath": "src/types/starterInfrastructure.ts",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
       },
       {
         "fromPath": "src/features/environment-lifecycle/adapters/outbound/createEnvironmentInfraCredentialPort.ts",
@@ -7145,6 +7729,132 @@
         "sourcePath": "src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts"
       },
       {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "createProviderGroups",
+        "callExpression": "createProviderGroups",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "collectSelectedProviders",
+        "callExpression": "collectSelectedProviders",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "findMissingRequiredInputs",
+        "callExpression": "findMissingRequiredInputs",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "findUnknownProviders",
+        "callExpression": "findUnknownProviders",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "resolveRuntimeCompatibility",
+        "callExpression": "resolveRuntimeCompatibility",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "isInfraEnvironmentSpec",
+        "callExpression": "isInfraEnvironmentSpec",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toSymbol": "resolvePackageDependencies",
+        "callExpression": "resolvePackageDependencies",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "createProviderGroups",
+        "toSymbol": "createProviderChoice",
+        "callExpression": "createProviderChoice",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "createProviderChoice",
+        "toSymbol": "resolvePackageAvailability",
+        "callExpression": "resolvePackageAvailability",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "toSymbol": "collectSelectedProviders",
+        "callExpression": "collectSelectedProviders",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "collectSelectedProviders",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "findMissingRequiredInputs",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "findMissingRequiredInputs",
+        "toSymbol": "missingInput",
+        "callExpression": "missingInput",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "toSymbol": "isCatalogProvider",
+        "callExpression": "isCatalogProvider",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "toSymbol": "findCatalogProvider",
+        "callExpression": "findCatalogProvider",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeCompatibility",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeCompatibility",
+        "toSymbol": "isRuntimeProvider",
+        "callExpression": "isRuntimeProvider",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeCompatibility",
+        "toSymbol": "findRuntimeCompatibility",
+        "callExpression": "findRuntimeCompatibility",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRuntimeCompatibility",
+        "toSymbol": "isCatalogProvider",
+        "callExpression": "isCatalogProvider",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "isCatalogProvider",
+        "toSymbol": "findCatalogProvider",
+        "callExpression": "findCatalogProvider",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "isRuntimeProvider",
+        "toSymbol": "findRuntimeCompatibility",
+        "callExpression": "findRuntimeCompatibility",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
         "fromSymbol": "findAsync",
         "toSymbol": "findCredential",
         "callExpression": "findCredential",
@@ -8507,6 +9217,16 @@
         "sourcePath": "src/features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.ts"
       },
       {
+        "fromSymbol": "planStarterInfrastructure",
+        "toType": "StarterInfrastructureInput",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "planStarterInfrastructure",
+        "toType": "StarterInfrastructurePlan",
+        "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
+      },
+      {
         "fromSymbol": "InfraDestroyOperationRequest",
         "toType": "AbortSignal",
         "sourcePath": "src/types/infraOrchestration.ts"
@@ -8690,6 +9410,81 @@
         "fromSymbol": "ResolvedInfraEnvironment",
         "toType": "InfraManifest",
         "sourcePath": "src/types/infraOrchestration.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "ABAC",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "AuthProfileCreateStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "AuthProfilePrimaryKeyStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "AuthProfileUpdateStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "AuthScope",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "AuthSignUpPolicy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "RBAC",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "SecretRef",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureInput",
+        "toType": "Symbol",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructurePlan",
+        "toType": "InfraEnvironmentSpec",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructurePlan",
+        "toType": "StarterInfrastructureDiagnostic",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructurePlan",
+        "toType": "StarterProviderCapabilityGroup",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructurePlan",
+        "toType": "StarterRuntimeCompatibility",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterProviderCapabilityGroup",
+        "toType": "StarterProviderChoice",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterProviderChoice",
+        "toType": "StarterPackageAvailability",
+        "sourcePath": "src/types/starterInfrastructure.ts"
       }
     ],
     "componentComposition": []
