@@ -17,6 +17,7 @@ export { validateInfraEnvironmentAsync } from './features/environment-lifecycle/
 export { orderInfraPlanActions } from './features/environment-lifecycle/domain/orderInfraPlanActions.js';
 export { resolveInfraEnvironment } from './features/environment-lifecycle/domain/resolveInfraEnvironment.js';
 export { resolveInfraWorkloadApiComposition } from './features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.js';
+export { materializeStarterInfrastructureAsync } from './features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.js';
 export { planStarterInfrastructure } from './features/starter-infrastructure/domain/planStarterInfrastructure.js';
 export type {
   InfraDestroyOperationRequest,
@@ -44,11 +45,15 @@ export type {
 } from './types/infraOrchestration.js';
 export type { InfraWorkloadApiAssignment } from './types/infraWorkloadApiComposition.js';
 export type {
+  MaterializeStarterInfrastructureInput,
+  ResolveStarterPackageVersionAsync,
   StarterInfrastructureDiagnostic,
   StarterInfrastructureInput,
+  StarterInfrastructureMaterialization,
   StarterInfrastructurePlan,
   StarterPackageAvailability,
   StarterProviderCapabilityGroup,
   StarterProviderChoice,
+  StarterProviderPackageIdentity,
   StarterRuntimeCompatibility,
 } from './types/starterInfrastructure.js';
