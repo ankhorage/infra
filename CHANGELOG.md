@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.8.0
+
+### Minor Changes
+
+- 61a8e7a: Add standalone validated infrastructure configuration materialization with published provider package identities.
+
 ## 7.7.1
 
 ### Patch Changes

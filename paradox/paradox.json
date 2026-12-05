@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.7.1",
+      "value": "v7.8.0",
       "color": "cb3837"
     },
     {
@@ -1047,6 +1047,27 @@
       ]
     },
     {
+      "path": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/environment-lifecycle/utils/resolveProjectFile.ts",
+        "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "src/types/starterInfrastructure.ts"
+      ],
+      "exports": [
+        "materializeStarterInfrastructureAsync"
+      ]
+    },
+    {
+      "path": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveBunPackageVersionAsync"
+      ]
+    },
+    {
       "path": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -1090,6 +1111,8 @@
         "InfraValidateOperationResult",
         "InfraValidateResult",
         "InfraWorkloadApiAssignment",
+        "materializeStarterInfrastructureAsync",
+        "MaterializeStarterInfrastructureInput",
         "orderInfraPlanActions",
         "planInfraEnvironmentAsync",
         "planStarterInfrastructure",
@@ -1099,12 +1122,15 @@
         "resolveInfraAdaptersAsync",
         "resolveInfraEnvironment",
         "resolveInfraWorkloadApiComposition",
+        "ResolveStarterPackageVersionAsync",
         "StarterInfrastructureDiagnostic",
         "StarterInfrastructureInput",
+        "StarterInfrastructureMaterialization",
         "StarterInfrastructurePlan",
         "StarterPackageAvailability",
         "StarterProviderCapabilityGroup",
         "StarterProviderChoice",
+        "StarterProviderPackageIdentity",
         "StarterRuntimeCompatibility",
         "statusInfraEnvironmentAsync",
         "upInfraEnvironmentAsync",
@@ -1243,12 +1269,16 @@
       "isEntrypoint": false,
       "dependencies": [],
       "exports": [
+        "MaterializeStarterInfrastructureInput",
+        "ResolveStarterPackageVersionAsync",
         "StarterInfrastructureDiagnostic",
         "StarterInfrastructureInput",
+        "StarterInfrastructureMaterialization",
         "StarterInfrastructurePlan",
         "StarterPackageAvailability",
         "StarterProviderCapabilityGroup",
         "StarterProviderChoice",
+        "StarterProviderPackageIdentity",
         "StarterRuntimeCompatibility"
       ]
     }
@@ -2328,6 +2358,98 @@
       "structuredRows": []
     },
     {
+      "name": "materializeStarterInfrastructureAsync",
+      "title": null,
+      "description": "Materialize one validated standalone Infra manifest without provisioning or installing providers.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "line": 16,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "MaterializeStarterInfrastructureInput",
+        "StarterInfrastructureMaterialization"
+      ],
+      "signatures": [
+        {
+          "label": "(input: MaterializeStarterInfrastructureInput) => Promise<StarterInfrastructureMaterialization>",
+          "parameters": [
+            {
+              "name": "input",
+              "type": "MaterializeStarterInfrastructureInput",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "Promise<StarterInfrastructureMaterialization>",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "MaterializeStarterInfrastructureInput",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 71,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "ResolveStarterPackageVersionAsync"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "availablePackages",
+          "kind": "property",
+          "type": "readonly string[] | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "environment",
+          "kind": "property",
+          "type": "{ readonly deployment?: { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | undefined; readonly runtime?: { readonly provider?: \"minikube\" | undefined; readonly profile?: string | undefined; readonly driver?: \"docker\" | \"podman\" | undefined; readonly cpus?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"k3s\" | undefined; readonly version?: string | undefined; readonly topology?: { readonly servers?: number | undefined; readonly agents?: number | undefined; } | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"docker-compose\" | undefined; readonly projectName?: string | undefined; } | undefined; } | { readonly compute?: undefined | undefined; readonly runtime?: { readonly provider?: \"workers\" | undefined; readonly name?: string | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly compatibilityDate?: string | undefined; readonly assets?: { readonly directory?: string | undefined; } | undefined; readonly apiRoutes?: readonly string[] | undefined; readonly vars?: { readonly [x: string]: string | undefined; } | undefined; readonly secrets?: { readonly [x: string]: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly domain?: string | undefined; readonly crons?: readonly string[] | undefined; } | undefined; } | undefined; readonly database?: { readonly provider?: \"supabase\" | undefined; readonly tier?: \"dev\" | \"prod\" | undefined; readonly backup?: { readonly mode?: \"scheduled\" | undefined; readonly target?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; readonly intervalHours?: number | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly project?: { readonly name?: string | undefined; readonly regionId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly branch?: { readonly name?: string | undefined; } | undefined; readonly database?: { readonly name?: string | undefined; } | undefined; readonly role?: { readonly name?: string | undefined; } | undefined; } | undefined; readonly graphDatabase?: { readonly provider?: \"neo4j\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"neptune\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"hydradb\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; readonly cypherEngine?: \"datafusion\" | undefined; readonly mutationAtomicity?: \"statement\" | undefined; } | undefined; readonly objectStorage?: { readonly provider?: \"supabase\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly backend?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; } | { readonly provider?: \"r2\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | { readonly provider?: \"s3\" | undefined; readonly bucket?: string | undefined; readonly region?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly auth?: { readonly provider?: \"supabase\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | undefined; readonly authz?: { readonly provider?: \"cerbos\" | undefined; readonly kind?: \"RBAC\" | \"ABAC\" | undefined; readonly policies?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly secretStore?: { readonly provider?: \"supabase-vault\" | undefined; readonly schema?: string | undefined; } | undefined; readonly networking?: { readonly domain?: string | undefined; readonly publicBaseUrl?: string | undefined; readonly tls?: { readonly mode?: \"acme-http-01\" | undefined; readonly contactEmail?: string | undefined; } | undefined; } | undefined; readonly workloads?: { readonly [x: string]: { readonly id?: string | undefined; readonly artifact?: { readonly kind?: \"image\" | undefined; readonly image?: string | undefined; } | undefined; readonly command?: readonly string[] | undefined; readonly args?: readonly string[] | undefined; readonly ports?: { readonly [x: string]: { readonly port?: number | undefined; readonly protocol?: \"tcp\" | \"udp\" | undefined; readonly publishedPort?: number | undefined; } | undefined; } | undefined; readonly environment?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly files?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly health?: { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"http\" | undefined; readonly port?: number | undefined; readonly path?: string | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"tcp\" | undefined; readonly port?: number | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"command\" | undefined; readonly command?: readonly string[] | undefined; } | undefined; readonly resources?: { readonly cpuMillis?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; readonly persistence?: { readonly [x: string]: { readonly id?: string | undefined; readonly mountPath?: string | undefined; readonly sizeGiB?: number | undefined; readonly seed?: \"image\" | undefined; readonly retention?: \"retain\" | \"delete-on-destroy\" | undefined; } | undefined; } | undefined; readonly apis?: { readonly apiIds?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; readonly exposure?: \"internal\" | \"public\" | undefined; readonly replicas?: number | undefined; readonly dependsOn?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; } | undefined; } | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "resolvePackageVersionAsync",
+          "kind": "property",
+          "type": "ResolveStarterPackageVersionAsync | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "targetDirectory",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "orderInfraPlanActions",
       "title": null,
       "description": "Order plan actions dependency-first and reject duplicate owners or dependency cycles.",
@@ -2725,6 +2847,28 @@
       "structuredRows": []
     },
     {
+      "name": "ResolveStarterPackageVersionAsync",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 68,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
       "name": "StarterInfrastructureDiagnostic",
       "title": null,
       "description": null,
@@ -2800,6 +2944,45 @@
           "kind": "property",
           "type": "{ readonly deployment?: { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | undefined; readonly runtime?: { readonly provider?: \"minikube\" | undefined; readonly profile?: string | undefined; readonly driver?: \"docker\" | \"podman\" | undefined; readonly cpus?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"k3s\" | undefined; readonly version?: string | undefined; readonly topology?: { readonly servers?: number | undefined; readonly agents?: number | undefined; } | undefined; } | undefined; } | { readonly compute?: { readonly provider?: \"local\" | undefined; readonly workingDirectory?: string | undefined; } | { readonly provider?: \"hetzner\" | undefined; readonly location?: string | undefined; readonly serverType?: string | undefined; readonly image?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly ssh?: { readonly user?: string | undefined; readonly port?: number | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; } | { readonly provider?: \"ec2\" | undefined; readonly region?: string | undefined; readonly instanceType?: string | undefined; readonly ami?: string | undefined; readonly architecture?: \"x86_64\" | \"arm64\" | undefined; readonly vpcId?: string | undefined; readonly subnetId?: string | undefined; readonly securityGroupIds?: readonly string[] | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly iamInstanceProfile?: string | undefined; readonly ssh?: { readonly keyName?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly hostKeyFingerprint?: string | undefined; readonly authorizedCidrs?: readonly string[] | undefined; readonly user?: string | undefined; readonly port?: number | undefined; } | undefined; readonly rootVolume?: { readonly sizeGiB?: number | undefined; readonly type?: \"gp3\" | \"gp2\" | \"io1\" | \"io2\" | undefined; readonly iops?: number | undefined; readonly throughputMiBps?: number | undefined; readonly deleteOnTermination?: boolean | undefined; } | undefined; readonly tags?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly runtime?: { readonly provider?: \"docker-compose\" | undefined; readonly projectName?: string | undefined; } | undefined; } | { readonly compute?: undefined | undefined; readonly runtime?: { readonly provider?: \"workers\" | undefined; readonly name?: string | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly compatibilityDate?: string | undefined; readonly assets?: { readonly directory?: string | undefined; } | undefined; readonly apiRoutes?: readonly string[] | undefined; readonly vars?: { readonly [x: string]: string | undefined; } | undefined; readonly secrets?: { readonly [x: string]: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly domain?: string | undefined; readonly crons?: readonly string[] | undefined; } | undefined; } | undefined; readonly database?: { readonly provider?: \"supabase\" | undefined; readonly tier?: \"dev\" | \"prod\" | undefined; readonly backup?: { readonly mode?: \"scheduled\" | undefined; readonly target?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; readonly intervalHours?: number | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly project?: { readonly name?: string | undefined; readonly regionId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly branch?: { readonly name?: string | undefined; } | undefined; readonly database?: { readonly name?: string | undefined; } | undefined; readonly role?: { readonly name?: string | undefined; } | undefined; } | undefined; readonly graphDatabase?: { readonly provider?: \"neo4j\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"neptune\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly provider?: \"hydradb\" | undefined; readonly endpoint?: string | undefined; readonly credentials?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; readonly cypherEngine?: \"datafusion\" | undefined; readonly mutationAtomicity?: \"statement\" | undefined; } | undefined; readonly objectStorage?: { readonly provider?: \"supabase\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly backend?: { readonly endpoint?: string | undefined; readonly region?: string | undefined; readonly bucket?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly forcePathStyle?: boolean | undefined; } | undefined; } | { readonly provider?: \"r2\" | undefined; readonly buckets?: { readonly [x: string]: true | undefined; } | undefined; readonly accountId?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | { readonly provider?: \"s3\" | undefined; readonly bucket?: string | undefined; readonly region?: string | undefined; readonly credentials?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; } | undefined; readonly auth?: { readonly provider?: \"supabase\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | { readonly provider?: \"neon\" | undefined; readonly scope?: import(\"@ankhorage/contracts\").AuthScope | undefined; readonly flow?: { readonly signInRoute?: string | undefined; readonly signUpRoute?: string | undefined; readonly signOutRoute?: string | undefined; readonly forgotPasswordRoute?: string | undefined; readonly otpRoute?: string | undefined; readonly postSignInRoute?: string | undefined; readonly unauthorizedRoute?: string | undefined; } | undefined; readonly signIn?: { readonly identifiers?: readonly (\"email\" | \"phone\" | \"username\")[] | undefined; } | undefined; readonly signUp?: { readonly requiredFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly optionalFields?: readonly (\"email\" | \"phone\" | \"username\" | \"password\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; })[] | undefined; readonly signUpPolicy?: import(\"@ankhorage/contracts\").AuthSignUpPolicy | undefined; } | undefined; readonly oauth?: { readonly enabled?: boolean | undefined; readonly callbackRoute?: string | undefined; readonly providers?: readonly { readonly id?: { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"apple\" | \"azure\" | \"bitbucket\" | \"discord\" | \"facebook\" | \"figma\" | \"github\" | \"gitlab\" | \"google\" | \"kakao\" | \"keycloak\" | \"linkedin\" | \"notion\" | \"slack\" | \"spotify\" | \"twitch\" | \"twitter\" | \"workos\" | \"zoom\" | undefined; readonly label?: string | undefined; readonly enabled?: boolean | undefined; readonly scopes?: readonly string[] | undefined; readonly queryParams?: { readonly [x: string]: string | undefined; } | undefined; readonly icon?: { readonly name?: string | undefined; readonly provider?: string | undefined; readonly source?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | { readonly source?: { readonly mediaId?: string | undefined; } | undefined; readonly name?: never | undefined; readonly provider?: never | undefined; readonly size?: number | string | undefined; readonly color?: string | undefined; } | undefined; readonly credentialsRef?: import(\"@ankhorage/contracts\").SecretRef | undefined; }[] | undefined; } | undefined; readonly profile?: { readonly fields?: readonly (\"email\" | \"phone\" | \"username\" | \"displayName\" | \"firstName\" | \"lastName\" | { readonly [x: number]: string | undefined; readonly toString?: {} | undefined; readonly charAt?: {} | undefined; readonly charCodeAt?: {} | undefined; readonly concat?: {} | undefined; readonly indexOf?: {} | undefined; readonly lastIndexOf?: {} | undefined; readonly localeCompare?: {} | undefined; readonly match?: {} | undefined; readonly replace?: {} | undefined; readonly search?: {} | undefined; readonly slice?: {} | undefined; readonly split?: {} | undefined; readonly substring?: {} | undefined; readonly toLowerCase?: {} | undefined; readonly toLocaleLowerCase?: {} | undefined; readonly toUpperCase?: {} | undefined; readonly toLocaleUpperCase?: {} | undefined; readonly trim?: {} | undefined; readonly length?: number | undefined; readonly substr?: {} | undefined; readonly valueOf?: {} | undefined; readonly codePointAt?: {} | undefined; readonly includes?: {} | undefined; readonly endsWith?: {} | undefined; readonly normalize?: {} | undefined; readonly repeat?: {} | undefined; readonly startsWith?: {} | undefined; readonly anchor?: {} | undefined; readonly big?: {} | undefined; readonly blink?: {} | undefined; readonly bold?: {} | undefined; readonly fixed?: {} | undefined; readonly fontcolor?: {} | undefined; readonly fontsize?: {} | undefined; readonly italics?: {} | undefined; readonly link?: {} | undefined; readonly small?: {} | undefined; readonly strike?: {} | undefined; readonly sub?: {} | undefined; readonly sup?: {} | undefined; readonly padStart?: {} | undefined; readonly padEnd?: {} | undefined; readonly trimEnd?: {} | undefined; readonly trimStart?: {} | undefined; readonly trimLeft?: {} | undefined; readonly trimRight?: {} | undefined; readonly matchAll?: {} | undefined; readonly replaceAll?: {} | undefined; readonly at?: {} | undefined; readonly [Symbol.iterator]?: {} | undefined; } | \"avatarUrl\")[] | undefined; readonly table?: string | undefined; readonly primaryKey?: import(\"@ankhorage/contracts\").AuthProfilePrimaryKeyStrategy | undefined; readonly createStrategy?: import(\"@ankhorage/contracts\").AuthProfileCreateStrategy | undefined; readonly updateStrategy?: import(\"@ankhorage/contracts\").AuthProfileUpdateStrategy | undefined; } | undefined; } | undefined; readonly authz?: { readonly provider?: \"cerbos\" | undefined; readonly kind?: \"RBAC\" | \"ABAC\" | undefined; readonly policies?: { readonly [x: string]: string | undefined; } | undefined; } | undefined; readonly secretStore?: { readonly provider?: \"supabase-vault\" | undefined; readonly schema?: string | undefined; } | undefined; readonly networking?: { readonly domain?: string | undefined; readonly publicBaseUrl?: string | undefined; readonly tls?: { readonly mode?: \"acme-http-01\" | undefined; readonly contactEmail?: string | undefined; } | undefined; } | undefined; readonly workloads?: { readonly [x: string]: { readonly id?: string | undefined; readonly artifact?: { readonly kind?: \"image\" | undefined; readonly image?: string | undefined; } | undefined; readonly command?: readonly string[] | undefined; readonly args?: readonly string[] | undefined; readonly ports?: { readonly [x: string]: { readonly port?: number | undefined; readonly protocol?: \"tcp\" | \"udp\" | undefined; readonly publishedPort?: number | undefined; } | undefined; } | undefined; readonly environment?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly files?: { readonly [x: string]: { readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; } | { readonly kind?: \"template\" | undefined; readonly segments?: readonly ({ readonly kind?: \"literal\" | undefined; readonly value?: string | undefined; } | { readonly kind?: \"secret\" | undefined; readonly reference?: { readonly source?: \"secret-store\" | undefined; readonly projectId?: string | undefined; readonly environment?: \"local\" | \"preview\" | \"production\" | undefined; readonly ref?: string | undefined; readonly key?: string | undefined; } | undefined; } | { readonly kind?: \"credential\" | undefined; readonly reference?: { readonly source?: \"control-plane\" | undefined; readonly name?: string | undefined; } | undefined; readonly key?: string | undefined; } | { readonly kind?: \"output\" | undefined; readonly resourceId?: string | undefined; readonly output?: string | undefined; })[] | undefined; } | undefined; } | undefined; readonly health?: { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"http\" | undefined; readonly port?: number | undefined; readonly path?: string | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"tcp\" | undefined; readonly port?: number | undefined; } | { readonly intervalSeconds?: number | undefined; readonly timeoutSeconds?: number | undefined; readonly failureThreshold?: number | undefined; readonly kind?: \"command\" | undefined; readonly command?: readonly string[] | undefined; } | undefined; readonly resources?: { readonly cpuMillis?: number | undefined; readonly memoryMiB?: number | undefined; } | undefined; readonly persistence?: { readonly [x: string]: { readonly id?: string | undefined; readonly mountPath?: string | undefined; readonly sizeGiB?: number | undefined; readonly seed?: \"image\" | undefined; readonly retention?: \"retain\" | \"delete-on-destroy\" | undefined; } | undefined; } | undefined; readonly apis?: { readonly apiIds?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; readonly exposure?: \"internal\" | \"public\" | undefined; readonly replicas?: number | undefined; readonly dependsOn?: { readonly [x: string]: true | undefined; } | undefined; } | undefined; } | undefined; } | undefined",
           "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterInfrastructureMaterialization",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 77,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StarterProviderPackageIdentity"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "files",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageDependencies",
+          "kind": "property",
+          "type": "readonly StarterProviderPackageIdentity[]",
+          "required": true,
           "description": null
         }
       ],
@@ -3001,6 +3184,43 @@
         },
         {
           "name": "packageName",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StarterProviderPackageIdentity",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/starterInfrastructure.ts",
+      "sourceLocation": {
+        "filePath": "src/types/starterInfrastructure.ts",
+        "line": 62,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "name",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "version",
           "kind": "property",
           "type": "string",
           "required": true,
@@ -5050,6 +5270,72 @@
       }
     },
     {
+      "name": "materializeStarterInfrastructureAsync",
+      "description": "Materialize one validated standalone Infra manifest without provisioning or installing providers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateManifest",
+      "description": "Assemble and revalidate the canonical manifest rather than persisting a starter-specific shape.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "renderDiagnostics",
+      "description": "Preserve validator diagnostics when rejecting incomplete standalone configuration.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "line": 46,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBunPackageVersionAsync",
+      "description": "Resolve one exact published package version with Bun's registry-backed package manager.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "line": 7,
+        "column": 1
+      }
+    },
+    {
+      "name": "runBunPackageManagerAsync",
+      "description": "Execute Bun's package manager while retaining its output for deterministic resolution failures.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "parsePublishedVersion",
+      "description": "Parse Bun's JSON package-version response without accepting registry metadata as a version.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
       "name": "planStarterInfrastructure",
       "description": "Plan catalog-backed starter infrastructure without loading adapters or inferring provider values.",
       "see": [],
@@ -5296,6 +5582,14 @@
     },
     {
       "kind": "export",
+      "name": "materializeStarterInfrastructureAsync",
+      "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+      "symbolName": "materializeStarterInfrastructureAsync",
+      "description": "Materialize one validated standalone Infra manifest without provisioning or installing providers.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
       "name": "orderInfraPlanActions",
       "sourcePath": "src/features/environment-lifecycle/domain/orderInfraPlanActions.ts",
       "symbolName": "orderInfraPlanActions",
@@ -5457,6 +5751,11 @@
       {
         "fromPath": "src/index.ts",
         "toPath": "src/features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
         "sourcePath": "src/index.ts"
       },
       {
@@ -6693,6 +6992,26 @@
         "fromPath": "src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts",
         "toPath": "src/features/environment-lifecycle/application/use-cases/prepareInfraOperationAsync.ts",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts"
+      },
+      {
+        "fromPath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "toPath": "src/types/starterInfrastructure.ts",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromPath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/resolveProjectFile.ts",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromPath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "toPath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromPath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "toPath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
       }
     ],
     "calls": [
@@ -8993,6 +9312,84 @@
         "toSymbol": "prepareInfraOperationAsync",
         "callExpression": "prepareInfraOperationAsync",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "planStarterInfrastructure",
+        "callExpression": "planStarterInfrastructure",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "renderDiagnostics",
+        "callExpression": "renderDiagnostics",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "validateManifest",
+        "callExpression": "validateManifest",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts",
+        "toSymbol": "resolveVersion",
+        "callExpression": "resolveVersion",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "resolveProjectFile",
+        "callExpression": "resolveProjectFile",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "validateManifest",
+        "toSymbol": "parseInfraManifest",
+        "callExpression": "parseInfraManifest",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "validateManifest",
+        "toSymbol": "renderDiagnostics",
+        "callExpression": "renderDiagnostics",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunPackageVersionAsync",
+        "toSymbol": "runBunPackageManagerAsync",
+        "callExpression": "runBunPackageManagerAsync",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts"
+      },
+      {
+        "fromSymbol": "resolveBunPackageVersionAsync",
+        "toSymbol": "parsePublishedVersion",
+        "callExpression": "parsePublishedVersion",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "toSymbol": "spawn",
+        "callExpression": "spawn",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts"
+      },
+      {
+        "fromSymbol": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/resolveBunPackageVersionAsync.ts"
       }
     ],
     "typeReferences": [
@@ -9217,6 +9614,16 @@
         "sourcePath": "src/features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.ts"
       },
       {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toType": "MaterializeStarterInfrastructureInput",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
+        "fromSymbol": "materializeStarterInfrastructureAsync",
+        "toType": "StarterInfrastructureMaterialization",
+        "sourcePath": "src/features/starter-infrastructure/adapters/outbound/materializeStarterInfrastructureAsync.ts"
+      },
+      {
         "fromSymbol": "planStarterInfrastructure",
         "toType": "StarterInfrastructureInput",
         "sourcePath": "src/features/starter-infrastructure/domain/planStarterInfrastructure.ts"
@@ -9412,6 +9819,56 @@
         "sourcePath": "src/types/infraOrchestration.ts"
       },
       {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "ABAC",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "AuthProfileCreateStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "AuthProfilePrimaryKeyStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "AuthProfileUpdateStrategy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "AuthScope",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "AuthSignUpPolicy",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "RBAC",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "ResolveStarterPackageVersionAsync",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "SecretRef",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "MaterializeStarterInfrastructureInput",
+        "toType": "Symbol",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
         "fromSymbol": "StarterInfrastructureInput",
         "toType": "ABAC",
         "sourcePath": "src/types/starterInfrastructure.ts"
@@ -9454,6 +9911,11 @@
       {
         "fromSymbol": "StarterInfrastructureInput",
         "toType": "Symbol",
+        "sourcePath": "src/types/starterInfrastructure.ts"
+      },
+      {
+        "fromSymbol": "StarterInfrastructureMaterialization",
+        "toType": "StarterProviderPackageIdentity",
         "sourcePath": "src/types/starterInfrastructure.ts"
       },
       {
