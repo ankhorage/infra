@@ -57,3 +57,24 @@ export interface StarterInfrastructurePlan {
   readonly configuration?: InfraEnvironmentSpec;
   readonly diagnostics: readonly StarterInfrastructureDiagnostic[];
 }
+
+/** One published provider package required by a validated standalone configuration. */
+export interface StarterProviderPackageIdentity {
+  readonly name: string;
+  readonly version: string;
+}
+
+/** Resolve an exact published provider version through the caller's package-management boundary. */
+export type ResolveStarterPackageVersionAsync = (packageName: string) => Promise<string>;
+
+/** Input for materializing an Infra-owned standalone configuration artifact. */
+export interface MaterializeStarterInfrastructureInput extends StarterInfrastructureInput {
+  readonly targetDirectory: string;
+  readonly resolvePackageVersionAsync?: ResolveStarterPackageVersionAsync;
+}
+
+/** Result of materializing one validated standalone infrastructure configuration. */
+export interface StarterInfrastructureMaterialization {
+  readonly files: readonly string[];
+  readonly packageDependencies: readonly StarterProviderPackageIdentity[];
+}
