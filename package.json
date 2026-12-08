@@ -230,7 +230,7 @@
     "knip:test": "bun run knip:check"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.16.5",
+    "@ankhorage/devtools": "^2.16.6",
     "@ankhorage/infra-cerbos": "^1.0.1",
     "@ankhorage/infra-docker-compose": "^0.5.7",
     "@ankhorage/infra-ec2": "^0.3.1",
