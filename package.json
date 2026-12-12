@@ -35,7 +35,7 @@
     "openapi"
   ],
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.8",
+    "@ankhorage/ankh": "^0.13.9",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^28.6.0",
     "@ankhorage/utility": "^1.11.0"
@@ -230,7 +230,7 @@
     "knip:test": "bun run knip:check"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.17.10",
+    "@ankhorage/devtools": "^2.17.13",
     "@ankhorage/infra-cerbos": "^1.0.1",
     "@ankhorage/infra-docker-compose": "^0.5.7",
     "@ankhorage/infra-ec2": "^0.3.1",
