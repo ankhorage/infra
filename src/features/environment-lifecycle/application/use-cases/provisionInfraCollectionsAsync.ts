@@ -18,9 +18,6 @@ import type { InfraAdapterPackageResolver } from '../ports/outbound/infraAdapter
 /** The only published package that currently verifies collection provisioning. */
 const POSTGRES_PACKAGE = '@ankhorage/db-postgres';
 
-/** Worker secret binding that carries the database connection string at runtime. */
-const DATABASE_URL_BINDING = 'DATABASE_URL';
-
 type ProvisioningAdapter = DbAdminAdapter & { readonly close: () => Promise<void> };
 
 interface CollectionDataSource {
@@ -106,7 +103,7 @@ function selectDatabaseUrlReference(
   context: InfraExecutionContext,
 ): InfraControlPlaneCredentialRef | undefined {
   const { runtime } = context.desired.deployment;
-  return runtime.provider === 'workers' ? runtime.secrets?.[DATABASE_URL_BINDING] : undefined;
+  return runtime.provider === 'workers' ? runtime.secrets?.DATABASE_URL : undefined;
 }
 
 /*** Resolve the Worker's `DATABASE_URL` reference through the control-plane credential port. */
@@ -118,7 +115,7 @@ async function resolveConnectionStringAsync(
   if (reference === undefined) {
     return createInfraFailure(
       'infra-collection-credential-missing',
-      `Data source ${source.id} declares collections but the Worker environment declares no ${DATABASE_URL_BINDING} secret.`,
+      `Data source ${source.id} declares collections but the Worker environment declares no DATABASE_URL secret.`,
     );
   }
   const bundle = await context.credentials.resolveAsync(reference);
@@ -128,7 +125,7 @@ async function resolveConnectionStringAsync(
     ? { ok: true, value, diagnostics: [] }
     : createInfraFailure(
         'infra-collection-credential-unavailable',
-        `The ${DATABASE_URL_BINDING} credential for data source ${source.id} does not contain a connection string.`,
+        `The DATABASE_URL credential for data source ${source.id} does not contain a connection string.`,
       );
 }
 
