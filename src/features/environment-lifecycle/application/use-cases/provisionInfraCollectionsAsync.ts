@@ -5,6 +5,7 @@ import type {
   DbCollectionDefinition,
 } from '@ankhorage/contracts/db';
 import type {
+  InfraControlPlaneCredentialRef,
   InfraDiagnostic,
   InfraExecutionContext,
   InfraResult,
@@ -17,19 +18,24 @@ import type { InfraAdapterPackageResolver } from '../ports/outbound/infraAdapter
 /** The only published package that currently verifies collection provisioning. */
 const POSTGRES_PACKAGE = '@ankhorage/db-postgres';
 
+/** Worker secret binding that carries the database connection string at runtime. */
+const DATABASE_URL_BINDING = 'DATABASE_URL';
+
 type ProvisioningAdapter = DbAdminAdapter & { readonly close: () => Promise<void> };
 
 interface CollectionDataSource {
   readonly collections: readonly DbCollectionDefinition[];
-  readonly credentialId: string | undefined;
   readonly id: string;
   readonly packageName: string | undefined;
 }
 
 /***
- * Provision every declared data source collection through the published database administration
- * adapter and accept only verified `created` or `compatible` outcomes. Existing incompatible
- * collections, unverified results and unsupported providers fail without any schema change.
+ * Provision the declared data source collections through the published database administration
+ * adapter and accept only verified `created` or `compatible` outcomes. The connection string comes
+ * from the `DATABASE_URL` credential reference the selected Worker environment declares, so
+ * provisioning addresses the database the activated Worker uses. Exactly one explicit PostgreSQL
+ * data source on a Neon environment is supported; every other configuration, incompatible
+ * collection or unverified result fails without any schema change.
  */
 export async function provisionInfraCollectionsAsync(
   dataSources: DataSourceRegistry | undefined,
@@ -38,19 +44,20 @@ export async function provisionInfraCollectionsAsync(
 ): Promise<InfraResult<null>> {
   const sources = selectCollectionDataSources(dataSources);
   if (sources.length === 0) return { ok: true, value: null, diagnostics: [] };
-  if (context.desired.database === undefined) {
+  if (context.desired.database?.provider !== 'neon') {
     return createInfraFailure(
-      'infra-collection-database-missing',
-      'Data source collections are declared but the selected environment has no database resource.',
+      'infra-collection-database-unsupported',
+      'Data source collections require the selected environment to declare a Neon database.',
     );
   }
-  const diagnostics: InfraDiagnostic[] = [];
-  for (const source of sources) {
-    const result = await provisionSourceAsync(source, context, resolver);
-    if (!result.ok) return { ok: false, diagnostics: [...diagnostics, ...result.diagnostics] };
-    diagnostics.push(...result.diagnostics);
+  const [source] = sources;
+  if (sources.length !== 1 || source === undefined) {
+    return createInfraFailure(
+      'infra-collection-data-source-ambiguous',
+      `Collections are declared on ${sources.length} data sources (${sources.map(({ id }) => id).join(', ')}); exactly one explicit PostgreSQL data source per Neon environment is supported.`,
+    );
   }
-  return { ok: true, value: null, diagnostics };
+  return provisionSourceAsync(source, context, resolver);
 }
 
 /*** Select database data sources that declare at least one collection, in registry order. */
@@ -65,7 +72,6 @@ function selectCollectionDataSources(
           {
             id: source.id,
             packageName: source.adapter.packageName,
-            credentialId: source.credential?.id,
             collections,
           },
         ];
@@ -95,28 +101,34 @@ async function provisionSourceAsync(
   }
 }
 
-/*** Resolve the connection string through the existing control-plane credential port. */
+/*** Read the `DATABASE_URL` credential reference the Worker environment explicitly declares. */
+function selectDatabaseUrlReference(
+  context: InfraExecutionContext,
+): InfraControlPlaneCredentialRef | undefined {
+  const { runtime } = context.desired.deployment;
+  return runtime.provider === 'workers' ? runtime.secrets?.[DATABASE_URL_BINDING] : undefined;
+}
+
+/*** Resolve the Worker's `DATABASE_URL` reference through the control-plane credential port. */
 async function resolveConnectionStringAsync(
   source: CollectionDataSource,
   context: InfraExecutionContext,
 ): Promise<InfraResult<string>> {
-  if (source.credentialId === undefined) {
+  const reference = selectDatabaseUrlReference(context);
+  if (reference === undefined) {
     return createInfraFailure(
       'infra-collection-credential-missing',
-      `Data source ${source.id} declares collections but no credential reference.`,
+      `Data source ${source.id} declares collections but the Worker environment declares no ${DATABASE_URL_BINDING} secret.`,
     );
   }
-  const bundle = await context.credentials.resolveAsync({
-    source: 'control-plane',
-    name: source.credentialId,
-  });
+  const bundle = await context.credentials.resolveAsync(reference);
   if (!bundle.ok) return bundle;
-  const value = bundle.value[source.credentialId];
+  const value = bundle.value[reference.name];
   return typeof value === 'string' && value.length > 0
     ? { ok: true, value, diagnostics: [] }
     : createInfraFailure(
         'infra-collection-credential-unavailable',
-        `Credential ${source.credentialId} for data source ${source.id} does not contain a connection string.`,
+        `The ${DATABASE_URL_BINDING} credential for data source ${source.id} does not contain a connection string.`,
       );
 }
 

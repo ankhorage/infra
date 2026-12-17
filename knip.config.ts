@@ -3,6 +3,7 @@ import { createKnipConfig } from '@ankhorage/devtools/knip';
 export default createKnipConfig({
   entry: ['examples/basic-usage/main.ts', 'examples/hydradb-composition/main.ts'],
   ignoreDependencies: [
+    '@ankhorage/db-postgres',
     '@ankhorage/infra-cerbos',
     '@ankhorage/infra-docker-compose',
     '@ankhorage/infra-ec2',

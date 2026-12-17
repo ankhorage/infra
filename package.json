@@ -38,6 +38,7 @@
     "@ankhorage/ankh": "^0.13.23",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.11.0",
+    "@ankhorage/db-postgres": "^0.3.0",
     "@ankhorage/utility": "^1.14.0"
   },
   "files": [

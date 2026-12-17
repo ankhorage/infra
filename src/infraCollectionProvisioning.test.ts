@@ -19,6 +19,7 @@ import type {
 } from './types/infraOrchestration';
 
 const credentials = { name: 'cloudflare', source: 'control-plane' } as const;
+const databaseUrl = { name: 'neon-database-url', source: 'control-plane' } as const;
 const desired = {
   deployment: {
     runtime: {
@@ -27,6 +28,7 @@ const desired = {
       compatibilityDate: '2026-11-01',
       assets: { directory: 'dist/web' },
       apiRoutes: ['/api/*'],
+      secrets: { DATABASE_URL: databaseUrl },
     },
   },
   database: {
@@ -44,7 +46,6 @@ const dataSources = {
     id: 'main',
     kind: 'database',
     adapter: { id: 'postgres', kind: 'database', packageName: '@ankhorage/db-postgres' },
-    credential: { id: 'DATABASE_URL', kind: 'custom' },
     endpoints: {},
     collections: { notes },
   },
@@ -63,6 +64,20 @@ describe('collection provisioning during serverless up', () => {
       'workers.ensure',
     ]);
     expect(harness.connectionStrings).toEqual(['postgres://resolved']);
+  });
+
+  it('resolves the same DATABASE_URL reference the Worker binds, not a data source credential', async () => {
+    const harness = createHarness(created);
+    const withCredential = {
+      main: { ...dataSources.main, credential: { id: 'other-credential', kind: 'custom' } },
+    } as unknown as DataSourceRegistry;
+    const result = await upInfraEnvironmentAsync(
+      { ...request, dataSources: withCredential },
+      harness.dependencies,
+    );
+    expect(result.ok).toBe(true);
+    expect(harness.resolved).toContain('neon-database-url');
+    expect(harness.resolved).not.toContain('other-credential');
   });
 
   it('accepts a compatible existing collection', async () => {
@@ -129,20 +144,59 @@ describe('collection provisioning during serverless up', () => {
     expect(harness.calls).not.toContain('workers.ensure');
   });
 
-  it('refuses a missing credential reference', async () => {
+  it('refuses an environment whose Worker declares no DATABASE_URL secret', async () => {
     const harness = createHarness(created);
-    const { credential: _credential, ...withoutCredential } = dataSources.main as unknown as Record<
-      string,
-      unknown
-    >;
+    const { secrets: _secrets, ...runtime } = desired.deployment.runtime;
     const result = await upInfraEnvironmentAsync(
-      { ...request, dataSources: { main: withoutCredential } as unknown as DataSourceRegistry },
+      {
+        ...request,
+        manifest: {
+          ...manifest,
+          environments: { production: { ...desired, deployment: { runtime } } },
+        },
+      },
       harness.dependencies,
     );
     expect(result).toMatchObject({
       ok: false,
       diagnostics: [{ code: 'infra-collection-credential-missing' }],
     });
+    expect(harness.calls).not.toContain('workers.ensure');
+  });
+
+  it('refuses collections on more than one data source', async () => {
+    const harness = createHarness(created);
+    const twin = { ...dataSources.main, id: 'second' };
+    const result = await upInfraEnvironmentAsync(
+      {
+        ...request,
+        dataSources: { main: dataSources.main, second: twin } as unknown as DataSourceRegistry,
+      },
+      harness.dependencies,
+    );
+    expect(result).toMatchObject({
+      ok: false,
+      diagnostics: [{ code: 'infra-collection-data-source-ambiguous' }],
+    });
+    expect(harness.calls.some((call) => call.startsWith('db.'))).toBe(false);
+    expect(harness.calls).not.toContain('workers.ensure');
+  });
+
+  it('refuses collections without a Neon database on the environment', async () => {
+    const harness = createHarness(created);
+    const { database: _database, ...withoutDatabase } = desired;
+    const result = await upInfraEnvironmentAsync(
+      {
+        ...request,
+        manifest: { ...manifest, environments: { production: withoutDatabase } },
+      },
+      harness.dependencies,
+    );
+    expect(result).toMatchObject({
+      ok: false,
+      diagnostics: [{ code: 'infra-collection-database-unsupported' }],
+    });
+    expect(harness.calls).not.toContain('workers.ensure');
   });
 
   it('does not load the provisioning package without declared collections', async () => {
@@ -202,6 +256,7 @@ function createHarness(respond: (input: DbCollectionDefinition) => DbAdminResult
   const calls: string[] = [];
   const loaded: string[] = [];
   const connectionStrings: string[] = [];
+  const resolved: string[] = [];
   const dependencies: InfraOrchestrationDependencies = {
     adapterResolver: {
       loadAsync(packageName) {
@@ -233,13 +288,16 @@ function createHarness(respond: (input: DbCollectionDefinition) => DbAdminResult
       },
     },
     credentials: {
-      resolveAsync: (reference) => ok({ [reference.name]: 'postgres://resolved' }),
+      resolveAsync: (reference) => {
+        resolved.push(reference.name);
+        return ok({ [reference.name]: 'postgres://resolved' });
+      },
       findAsync: () => ok(null),
       persistAsync: () => ok(null),
     },
     secrets: { resolveAsync: () => ok('resolved-secret') },
   };
-  return { calls, loaded, connectionStrings, dependencies };
+  return { calls, loaded, connectionStrings, resolved, dependencies };
 }
 
 function createAdapter(descriptor: InfraAdapterDescriptor, calls: string[]) {
