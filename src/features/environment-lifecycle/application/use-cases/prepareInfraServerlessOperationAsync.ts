@@ -10,12 +10,13 @@ import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
 import { hasSameInfraProviderSelection } from '../../utils/hasSameInfraProviderSelection.js';
 import { resolveInfraServerlessArtifact } from '../../utils/resolveInfraServerlessArtifact.js';
+
 import { resolveInfraServerlessAdaptersAsync } from './resolveInfraServerlessAdaptersAsync.js';
 
 /*** Resolve and validate one serverless operation without creating, updating or deleting anything. */
 export async function prepareInfraServerlessOperationAsync(
   request: InfraOperationRequest,
-  operation: 'validate' | 'plan' | 'generate' | 'up' | 'status' | 'down' | 'destroy',
+  operation: 'destroy' | 'down' | 'generate' | 'plan' | 'status' | 'up' | 'validate',
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraResult<PreparedServerlessInfraOperation>> {
   const environment = resolveInfraServerlessEnvironment({
@@ -33,10 +34,10 @@ export async function prepareInfraServerlessOperationAsync(
       ok: false,
       diagnostics: [
         {
-          severity: 'error',
           code: 'infra-provider-selection-changed',
           message:
             'Stored Infra resources use another provider selection. Destroy that environment before applying the new selection.',
+          severity: 'error',
         },
       ],
     });

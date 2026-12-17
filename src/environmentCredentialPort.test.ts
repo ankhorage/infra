@@ -1,15 +1,16 @@
-import type { InfraControlPlaneCredentialRef } from '@ankhorage/contracts/infra';
 import { expect, it } from 'bun:test';
+
+import type { InfraControlPlaneCredentialRef } from '@ankhorage/contracts/infra';
 
 import { createEnvironmentInfraCredentialPort } from './features/environment-lifecycle/adapters/outbound/createEnvironmentInfraCredentialPort';
 
 const bundleReference = {
-  source: 'control-plane',
   name: 'FIXTURE_BOOTSTRAP',
+  source: 'control-plane',
 } as const satisfies InfraControlPlaneCredentialRef;
 const tokenReference = {
-  source: 'control-plane',
   name: 'FIXTURE_TOKEN',
+  source: 'control-plane',
 } as const satisfies InfraControlPlaneCredentialRef;
 
 it('finds exact and prefixed environment credentials without mutating state', async () => {
@@ -20,12 +21,12 @@ it('finds exact and prefixed environment credentials without mutating state', as
 
   expect(await port.findAsync(bundleReference)).toEqual({
     ok: true,
-    value: { username: 'fixture', password: 'secret' },
+    value: { password: 'secret', username: 'fixture' },
     diagnostics: [],
   });
   expect(await port.findAsync(tokenReference)).toEqual({
     ok: true,
-    value: { token: 'token-value', apiToken: 'token-value' },
+    value: { apiToken: 'token-value', token: 'token-value' },
     diagnostics: [],
   });
 });

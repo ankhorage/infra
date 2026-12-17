@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import { expect, test } from 'bun:test';
+
 import type {
   InfraControlPlaneCredentialRef,
   InfraCredentialPort,
@@ -8,7 +10,6 @@ import type {
   InfraResourceIdentity,
   InfraResult,
 } from '@ankhorage/contracts/infra';
-import { expect, test } from 'bun:test';
 
 import { createNodeInfraAdapterPackageResolver } from './features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.js';
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.js';
@@ -21,7 +22,7 @@ import type { InfraOrchestrationDependencies } from './types/infraOrchestration.
 const projectId = 'infra145-compose-providers';
 const baseUrl = 'http://127.0.0.1:54322';
 const bucket = 'phase9-acceptance';
-const bootstrapCredential = { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' } as const;
+const bootstrapCredential = { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' } as const;
 const manifest = {
   environments: {
     local: {
@@ -37,9 +38,9 @@ const manifest = {
         kind: 'ABAC',
         policies: [
           {
-            path: 'phase9.yaml',
             content:
               'apiVersion: api.cerbos.dev/v1\nresourcePolicy:\n  version: default\n  resource: phase9\n  rules: []\n',
+            path: 'phase9.yaml',
           },
         ],
       },
@@ -77,7 +78,7 @@ test.skipIf(process.env.ANKH_INFRA_DOCKER_COMPOSE_PROVIDERS_E2E !== '1')(
       expect(status.state).toBe('ready');
       expect(
         status.resources
-          .filter(({ owner }) => ['docker-compose', 'supabase', 'cerbos'].includes(owner.adapter))
+          .filter(({ owner }) => ['cerbos', 'docker-compose', 'supabase'].includes(owner.adapter))
           .every(({ state }) => state === 'ready'),
       ).toBe(true);
 
@@ -139,12 +140,12 @@ function createDependencies(credentials: InfraCredentialPort): InfraOrchestratio
 }
 
 class MemoryCredentialPort implements InfraCredentialPort {
-  private values: Readonly<Record<string, string>> | null = null;
+  private values: null | Readonly<Record<string, string>> = null;
   persistCount = 0;
 
   findAsync(
     reference: InfraControlPlaneCredentialRef,
-  ): Promise<InfraResult<Readonly<Record<string, string>> | null>> {
+  ): Promise<InfraResult<null | Readonly<Record<string, string>>>> {
     if (reference.name !== bootstrapCredential.name) return Promise.resolve(success(null));
     return Promise.resolve(success(this.values === null ? null : { ...this.values }));
   }

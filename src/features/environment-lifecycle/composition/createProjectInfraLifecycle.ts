@@ -8,6 +8,7 @@ import type {
   ProjectInfraLifecycle,
   ProjectInfraOperationRequest,
 } from '../../../types/infraProject.js';
+
 import { createInfraCommandServices } from './createInfraCommandServices.js';
 
 /*** Create the typed project-facing Infra lifecycle backed by canonical use cases and ownership state. */
@@ -114,12 +115,12 @@ export function createProjectInfraLifecycle(
 }
 
 interface PreparedProjectOperation {
-  readonly operation: InfraOperationRequest;
-  readonly desired: InfraEnvironmentSpec;
-  readonly state: InfraStoredState | null;
   readonly dependencies: ReturnType<
     ReturnType<typeof createInfraCommandServices>['createDependencies']
   >;
+  readonly desired: InfraEnvironmentSpec;
+  readonly operation: InfraOperationRequest;
+  readonly state: InfraStoredState | null;
 }
 
 /*** Resolve one explicit project/environment request with its prior ownership state and dependencies. */
@@ -173,10 +174,10 @@ function validateCredentialStateDestroy(request: ProjectInfraDestroyRequest): In
       ok: false,
       diagnostics: [
         {
-          severity: 'error',
           code: 'infra-destroy-confirmation-mismatch',
           message:
             'Infra destroy confirmation must exactly match the selected project and environment.',
+          severity: 'error',
         },
       ],
     };

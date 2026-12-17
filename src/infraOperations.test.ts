@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'bun:test';
+
 import type {
   InfraAdapterDescriptor,
   InfraComputeAdapter,
@@ -12,7 +14,6 @@ import type {
   InfraWorkloadSpec,
 } from '@ankhorage/contracts/infra';
 import { INFRA_ADAPTER_CATALOG } from '@ankhorage/contracts/infra';
-import { describe, expect, it } from 'bun:test';
 
 import type { InfraAdapterPackageResolver } from './features/environment-lifecycle/application/ports/outbound/infraAdapterPackage';
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync';
@@ -156,8 +157,8 @@ describe('provider-neutral lifecycle operations', () => {
         local: desired,
         production: {
           deployment: {
-            compute: { provider: 'hetzner', location: 'nbg1' },
-            runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+            compute: { location: 'nbg1', provider: 'hetzner' },
+            runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
           },
         },
       },
@@ -212,7 +213,7 @@ describe('provider-neutral lifecycle operations', () => {
       ok: true,
       value: {
         outputs: [
-          { visibility: 'public', value: 'https://example.test' },
+          { value: 'https://example.test', visibility: 'public' },
           { visibility: 'secret', reference: { source: 'secret-store' } },
         ],
       },
@@ -245,7 +246,7 @@ describe('provider-neutral lifecycle operations', () => {
         manifest,
         environment: 'local',
         previous: ledger(),
-        confirmation: { projectId: 'other', environment: 'local' },
+        confirmation: { environment: 'local', projectId: 'other' },
         persistence: { policy: 'retain' },
       },
       createDependencies(rejectedCalls),
@@ -263,7 +264,7 @@ describe('provider-neutral lifecycle operations', () => {
         manifest,
         environment: 'local',
         previous: ledger(),
-        confirmation: { projectId: 'sample', environment: 'local' },
+        confirmation: { environment: 'local', projectId: 'sample' },
         persistence: { policy: 'retain' },
       },
       createDependencies(calls),
@@ -324,7 +325,7 @@ function createCompute(descriptor: InfraAdapterDescriptor, calls: string[]): Inf
         targets:
           descriptor.id === 'hetzner'
             ? []
-            : [{ id: 'local', kind: 'local-host', os: 'linux', architecture: 'amd64' }],
+            : [{ architecture: 'amd64', id: 'local', kind: 'local-host', os: 'linux' }],
         resources: [resource(selectedOwner)],
         outputs: [],
       }),
@@ -403,7 +404,7 @@ function ledger() {
     schemaVersion: 1,
     projectId: 'sample',
     environment: 'local',
-    targets: [{ id: 'local', kind: 'local-host', os: 'linux', architecture: 'amd64' }],
+    targets: [{ architecture: 'amd64', id: 'local', kind: 'local-host', os: 'linux' }],
     resources: [
       resource(computeOwner),
       resource(runtimeOwner),
@@ -423,11 +424,11 @@ function ledger() {
         name: 'credential',
         visibility: 'secret',
         reference: {
-          source: 'secret-store',
-          projectId: 'sample',
           environment: 'local',
-          ref: 'example',
           key: 'password',
+          projectId: 'sample',
+          ref: 'example',
+          source: 'secret-store',
         },
       },
     ],
@@ -477,12 +478,12 @@ const testOnlyImmutableImage =
 const testOnlyFlowVolume = {
   id: 'flow',
   mountPath: '/var/lib/flow',
-  sizeGiB: 1,
   retention: 'retain',
+  sizeGiB: 1,
 } as const;
 const flowDependencies = {
-  'flow-durable-store': true,
   'flow-artifact-storage': true,
+  'flow-durable-store': true,
   'flow-scheduler': true,
 } as const;
 
@@ -493,7 +494,7 @@ const completeFlowFixture = {
     command: ['flow', 'api'],
     ports: { http: { port: 4310, protocol: 'tcp' } },
     exposure: 'public',
-    health: { kind: 'http', port: 4310, path: '/health' },
+    health: { kind: 'http', path: '/health', port: 4310 },
     persistence: { flow: testOnlyFlowVolume },
     resources: { cpuMillis: 250, memoryMiB: 512 },
     replicas: 1,
@@ -525,22 +526,22 @@ const completeFlowFixture = {
   },
   'flow-durable-store': {
     id: 'flow-durable-store',
-    artifact: { kind: 'image', image: 'example.invalid/flow-fixture-store:0' },
+    artifact: { image: 'example.invalid/flow-fixture-store:0', kind: 'image' },
     exposure: 'internal',
     health: { kind: 'tcp', port: 5432 },
     ports: { postgres: { port: 5432, protocol: 'tcp' } },
-    persistence: { data: { id: 'data', mountPath: '/data', sizeGiB: 1, retention: 'retain' } },
+    persistence: { data: { id: 'data', mountPath: '/data', retention: 'retain', sizeGiB: 1 } },
   },
   'flow-artifact-storage': {
     id: 'flow-artifact-storage',
-    artifact: { kind: 'image', image: 'example.invalid/flow-fixture-artifacts:0' },
+    artifact: { image: 'example.invalid/flow-fixture-artifacts:0', kind: 'image' },
     exposure: 'internal',
-    health: { kind: 'http', port: 9000, path: '/health/live' },
+    health: { kind: 'http', path: '/health/live', port: 9000 },
     ports: { api: { port: 9000, protocol: 'tcp' } },
   },
   'flow-scheduler': {
     id: 'flow-scheduler',
-    artifact: { kind: 'image', image: 'example.invalid/flow-fixture-scheduler:0' },
+    artifact: { image: 'example.invalid/flow-fixture-scheduler:0', kind: 'image' },
     exposure: 'internal',
     health: { kind: 'command', command: ['scheduler', 'health'] },
   },

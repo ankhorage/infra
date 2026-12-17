@@ -24,14 +24,14 @@ import type {
 import type { InfraArtifactWriteResult, ResolvedInfraProject } from './infraProject.js';
 
 type InfraCommandName =
-  'validate' | 'plan' | 'generate' | 'up' | 'status' | 'outputs' | 'down' | 'destroy';
+  'destroy' | 'down' | 'generate' | 'outputs' | 'plan' | 'status' | 'up' | 'validate';
 
 export interface InfraCommandContext {
   readonly cwd: string;
   readonly env: Readonly<Record<string, string | undefined>>;
   readonly version: string;
-  writeStdout(text: string): void;
   writeStderr(text: string): void;
+  writeStdout(text: string): void;
 }
 
 export interface InfraCommandRunResult {
@@ -39,16 +39,16 @@ export interface InfraCommandRunResult {
 }
 
 export interface ParsedInfraArguments {
-  readonly projectId?: string;
-  readonly environment?: AppEnvironmentId;
-  readonly format: 'human' | 'json' | 'env';
-  readonly confirmation?: string;
   readonly deleteResources: readonly string[];
+  readonly format: 'env' | 'human' | 'json';
+  readonly confirmation?: string;
+  readonly environment?: AppEnvironmentId;
+  readonly projectId?: string;
 }
 
 export interface InfraCommandRunRequest {
-  readonly context: InfraCommandContext;
   readonly arguments: ParsedInfraArguments;
+  readonly context: InfraCommandContext;
 }
 
 type InfraCommandImplementation = (
@@ -59,9 +59,9 @@ type InfraCommandImplementation = (
 export interface InfraCommandDefinition {
   readonly capability: Capability['id'];
   readonly path: readonly [InfraCommandName];
+  readonly run: InfraCommandImplementation;
   readonly standaloneName: InfraCommandName;
   readonly summary: string;
-  readonly run: InfraCommandImplementation;
 }
 
 export interface InfraCommandInvocation {
@@ -71,54 +71,58 @@ export interface InfraCommandInvocation {
 }
 
 export interface InfraLifecycleOperations {
-  readonly validate: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraValidateOperationResult>;
-  readonly plan: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraPlanOperationResult>;
-  readonly generate: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraGenerateOperationResult>;
-  readonly up: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraUpOperationResult>;
-  readonly status: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraStatusOperationResult>;
-  readonly outputs: (request: InfraOperationRequest) => InfraOutputsOperationResult;
-  readonly down: (
-    request: InfraOperationRequest,
-    dependencies: InfraOrchestrationDependencies,
-  ) => Promise<InfraDownOperationResult>;
   readonly destroy: (
     request: InfraDestroyOperationRequest,
     dependencies: InfraOrchestrationDependencies,
   ) => Promise<InfraDestroyOperationResult>;
+  readonly down: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraDownOperationResult>;
+  readonly generate: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraGenerateOperationResult>;
+  readonly outputs: (request: InfraOperationRequest) => InfraOutputsOperationResult;
+  readonly plan: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraPlanOperationResult>;
+  readonly status: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraStatusOperationResult>;
+  readonly up: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraUpOperationResult>;
+  readonly validate: (
+    request: InfraOperationRequest,
+    dependencies: InfraOrchestrationDependencies,
+  ) => Promise<InfraValidateOperationResult>;
 }
 
 interface InfraDependencyScope {
-  readonly projectPath: string;
   readonly environment: AppEnvironmentId;
+  readonly projectPath: string;
 }
 
 export interface InfraCommandServices {
-  readonly resolveProject: (options: {
-    readonly cwd: string;
-    readonly projectId?: string;
-  }) => Promise<ResolvedInfraProject>;
+  readonly operations: InfraLifecycleOperations;
+  readonly createDependencies: (
+    context: InfraCommandContext,
+    scope: InfraDependencyScope,
+  ) => InfraOrchestrationDependencies;
   readonly readState: (
     projectPath: string,
     environment: AppEnvironmentId,
   ) => Promise<InfraStoredState | null>;
-  readonly writeState: (projectPath: string, state: InfraStoredState) => Promise<void>;
-  readonly removeState: (projectPath: string, environment: AppEnvironmentId) => Promise<void>;
   readonly removeCredentials: (projectPath: string, environment: AppEnvironmentId) => Promise<void>;
+  readonly removeState: (projectPath: string, environment: AppEnvironmentId) => Promise<void>;
+  readonly resolveProject: (options: {
+    readonly cwd: string;
+    readonly projectId?: string;
+  }) => Promise<ResolvedInfraProject>;
   readonly writeArtifacts: (
     projectPath: string,
     artifacts: readonly InfraGeneratedArtifact[],
@@ -129,11 +133,7 @@ export interface InfraCommandServices {
     environment: AppEnvironmentId,
     outputs: readonly InfraOutput[],
   ) => Promise<void>;
-  readonly operations: InfraLifecycleOperations;
-  readonly createDependencies: (
-    context: InfraCommandContext,
-    scope: InfraDependencyScope,
-  ) => InfraOrchestrationDependencies;
+  readonly writeState: (projectPath: string, state: InfraStoredState) => Promise<void>;
 }
 
 export interface RunInfraCommandOptions {
@@ -151,9 +151,9 @@ export type RunInfraCommandImpl = (
 ) => Promise<InfraCommandRunResult>;
 
 export interface PreparedInfraCommandOperation {
-  readonly project: ResolvedInfraProject;
-  readonly state: InfraStoredState | null;
+  readonly dependencies: InfraOrchestrationDependencies;
   readonly desired: InfraEnvironmentSpec;
   readonly operation: InfraOperationRequest;
-  readonly dependencies: InfraOrchestrationDependencies;
+  readonly project: ResolvedInfraProject;
+  readonly state: InfraStoredState | null;
 }

@@ -1,6 +1,7 @@
-import { afterEach, expect, test } from 'bun:test';
 import { promises as fs } from 'fs';
 import path from 'path';
+
+import { afterEach, expect, test } from 'bun:test';
 
 import { resolveInfraProjectAsync } from './features/environment-lifecycle/adapters/outbound/resolveInfraProjectAsync.js';
 import { createAppManifest, createWorkspaceFixture } from './testSupport.js';

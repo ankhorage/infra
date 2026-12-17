@@ -2,13 +2,14 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { afterEach, expect, test } from 'bun:test';
+
 import type {
   InfraEnvironmentSpec,
   InfraLedger,
   InfraOutput,
   InfraResult,
 } from '@ankhorage/contracts/infra';
-import { afterEach, expect, test } from 'bun:test';
 
 import { up } from './cli/commands/up.js';
 import { writeProjectEnvironmentOutputsAsync } from './features/environment-lifecycle/adapters/outbound/writeProjectEnvironmentOutputsAsync.js';
@@ -132,9 +133,9 @@ const desired = {
 } as const satisfies InfraEnvironmentSpec;
 
 const owner = {
-  projectId: 'sample',
-  environment: 'local',
   adapter: 'supabase',
+  environment: 'local',
+  projectId: 'sample',
   resourceId: 'runtime',
 } as const;
 
@@ -164,11 +165,11 @@ const outputs = [
     name: 'password',
     visibility: 'secret',
     reference: {
-      source: 'secret-store',
-      projectId: 'sample',
       environment: 'local',
-      ref: 'database',
       key: 'database-password',
+      projectId: 'sample',
+      ref: 'database',
+      source: 'secret-store',
     },
   },
 ] as const satisfies readonly InfraOutput[];

@@ -116,7 +116,7 @@ describe('planStarterInfrastructure', () => {
     const plan = planStarterInfrastructure({
       environment: {
         deployment: {
-          compute: { provider: 'hetzner', location: 'nbg1' },
+          compute: { location: 'nbg1', provider: 'hetzner' },
           runtime: { provider: 'minikube' },
         },
       },
@@ -217,8 +217,8 @@ describe('planStarterInfrastructure', () => {
             runtime: {
               provider: 'workers',
               credentials: {
-                source: 'control-plane',
                 name: 'CLOUDFLARE_TOKEN',
+                source: 'control-plane',
                 value: 'raw-secret',
               },
               compatibilityDate: '2026-01-01',

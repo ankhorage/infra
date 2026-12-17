@@ -1,5 +1,6 @@
-import type { InfraManifest, InfraWorkloadSpec } from '@ankhorage/contracts/infra';
 import { describe, expect, it } from 'bun:test';
+
+import type { InfraManifest, InfraWorkloadSpec } from '@ankhorage/contracts/infra';
 
 import { resolveInfraWorkloadApiComposition } from './features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.js';
 

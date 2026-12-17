@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'bun:test';
+
 import type {
   InfraAdapterDescriptor,
   InfraComputeAdapter,
@@ -7,7 +9,6 @@ import type {
   InfraServiceAdapter,
 } from '@ankhorage/contracts/infra';
 import { INFRA_ADAPTER_CATALOG } from '@ankhorage/contracts/infra';
-import { describe, expect, it } from 'bun:test';
 
 import type { InfraAdapterPackageResolver } from './features/environment-lifecycle/application/ports/outbound/infraAdapterPackage';
 import { resolveInfraAdaptersAsync } from './features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync';
@@ -17,7 +18,7 @@ const local = {
   deployment: { compute: { provider: 'local' }, runtime: { provider: 'docker-compose' } },
   database: { provider: 'supabase' },
   auth: { provider: 'supabase' },
-  authz: { provider: 'cerbos', kind: 'ABAC' },
+  authz: { kind: 'ABAC', provider: 'cerbos' },
 } as const satisfies InfraEnvironmentSpec;
 const manifest = { environments: { local, preview: local }, modules: [] } as const;
 
@@ -74,11 +75,11 @@ describe('selected adapter resolution', () => {
         provider: 'hydradb',
         endpoint: 'https://hydradb.internal.example',
         credentials: {
-          source: 'secret-store',
-          projectId: 'acquisition',
           environment: 'local',
-          ref: 'graph/hydradb',
           key: 'credentials',
+          projectId: 'acquisition',
+          ref: 'graph/hydradb',
+          source: 'secret-store',
         },
         cypherEngine: 'datafusion',
         mutationAtomicity: 'statement',

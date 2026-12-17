@@ -12,22 +12,22 @@ type DeepPartial<Value> = Value extends readonly (infer Item)[]
     : Value;
 
 export interface StarterInfrastructureInput {
-  /** Explicit, potentially incomplete canonical environment input from the interactive starter. */
-  readonly environment?: DeepPartial<InfraEnvironmentSpec>;
   /** Package names already present in the generated project, when the caller knows them. */
   readonly availablePackages?: readonly string[];
+  /** Explicit, potentially incomplete canonical environment input from the interactive starter. */
+  readonly environment?: DeepPartial<InfraEnvironmentSpec>;
 }
 
 export type StarterPackageAvailability = 'available' | 'unavailable' | 'unknown';
 
 export interface StarterProviderChoice {
-  readonly id: InfraAdapterId;
-  readonly packageName: string;
-  readonly kind: 'compute' | 'runtime' | 'serverless' | 'service';
-  readonly configVersion: number;
   readonly capabilities: readonly InfraCapability[];
+  readonly configVersion: number;
   readonly dependencies: readonly InfraCapability[];
+  readonly id: InfraAdapterId;
+  readonly kind: 'compute' | 'runtime' | 'serverless' | 'service';
   readonly packageAvailability: StarterPackageAvailability;
+  readonly packageName: string;
 }
 
 export interface StarterProviderCapabilityGroup {
@@ -36,26 +36,26 @@ export interface StarterProviderCapabilityGroup {
 }
 
 export interface StarterRuntimeCompatibility {
-  readonly runtime: InfraRuntimeProviderId;
-  readonly compatibleComputeProviders: readonly InfraAdapterId[];
-  readonly selectedComputeProvider?: InfraAdapterId;
   readonly compatible: boolean;
+  readonly compatibleComputeProviders: readonly InfraAdapterId[];
+  readonly runtime: InfraRuntimeProviderId;
+  readonly selectedComputeProvider?: InfraAdapterId;
 }
 
 export interface StarterInfrastructureDiagnostic {
   readonly code:
-    'missing-required-input' | 'unknown-provider' | 'invalid-infrastructure-configuration';
-  readonly path: string;
+    'invalid-infrastructure-configuration' | 'missing-required-input' | 'unknown-provider';
   readonly message: string;
+  readonly path: string;
 }
 
 export interface StarterInfrastructurePlan {
-  readonly mode: 'none' | 'configured' | 'incomplete';
-  readonly providerGroups: readonly StarterProviderCapabilityGroup[];
-  readonly packageDependencies: readonly string[];
-  readonly runtimeCompatibility?: StarterRuntimeCompatibility;
-  readonly configuration?: InfraEnvironmentSpec;
   readonly diagnostics: readonly StarterInfrastructureDiagnostic[];
+  readonly mode: 'configured' | 'incomplete' | 'none';
+  readonly packageDependencies: readonly string[];
+  readonly providerGroups: readonly StarterProviderCapabilityGroup[];
+  readonly configuration?: InfraEnvironmentSpec;
+  readonly runtimeCompatibility?: StarterRuntimeCompatibility;
 }
 
 /** One published provider package required by a validated standalone configuration. */

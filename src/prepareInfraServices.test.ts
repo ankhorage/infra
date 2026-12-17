@@ -1,10 +1,11 @@
+import { expect, it } from 'bun:test';
+
 import type {
   InfraExecutionContext,
   InfraResult,
   InfraServiceAdapter,
 } from '@ankhorage/contracts/infra';
 import { INFRA_ADAPTER_CATALOG } from '@ankhorage/contracts/infra';
-import { expect, it } from 'bun:test';
 
 import { prepareInfraServicesAsync } from './features/environment-lifecycle/application/use-cases/prepareInfraServicesAsync';
 

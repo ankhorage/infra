@@ -1,8 +1,10 @@
-import type { InfraGeneratedArtifact, InfraLedger } from '@ankhorage/contracts/infra';
-import { afterEach, describe, expect, test } from 'bun:test';
 import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
+
+import { afterEach, describe, expect, test } from 'bun:test';
+
+import type { InfraGeneratedArtifact, InfraLedger } from '@ankhorage/contracts/infra';
 
 import {
   readStoredInfraStateAsync,
@@ -126,9 +128,9 @@ function ledger(artifacts: readonly InfraGeneratedArtifact[]): InfraLedger {
 function artifact(artifactPath: string, content: string): InfraGeneratedArtifact {
   return {
     owner: {
-      projectId: 'sample',
-      environment: 'local',
       adapter: 'docker-compose',
+      environment: 'local',
+      projectId: 'sample',
       resourceId: 'runtime',
     },
     path: artifactPath,

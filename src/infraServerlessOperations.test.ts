@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'bun:test';
+
 import type {
   InfraAdapterDescriptor,
   InfraEnvironmentSpec,
@@ -9,7 +11,6 @@ import type {
   InfraServiceAdapter,
 } from '@ankhorage/contracts/infra';
 import { INFRA_ADAPTER_CATALOG } from '@ankhorage/contracts/infra';
-import { describe, expect, it } from 'bun:test';
 
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync';
 import { downInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync';
@@ -19,7 +20,7 @@ import { upInfraEnvironmentAsync } from './features/environment-lifecycle/applic
 import { validateInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/validateInfraEnvironmentAsync';
 import type { InfraOrchestrationDependencies } from './types/infraOrchestration';
 
-const credentials = { source: 'control-plane', name: 'cloudflare' } as const;
+const credentials = { name: 'cloudflare', source: 'control-plane' } as const;
 const desired = {
   deployment: {
     runtime: {
@@ -111,7 +112,7 @@ describe('serverless lifecycle operations', () => {
     const result = await destroyInfraEnvironmentAsync(
       {
         ...request,
-        confirmation: { projectId: 'zefix', environment: 'production' },
+        confirmation: { environment: 'production', projectId: 'zefix' },
         persistence: { policy: 'retain' },
       },
       createDependencies(calls),
@@ -128,7 +129,7 @@ describe('serverless lifecycle operations', () => {
     const result = await destroyInfraEnvironmentAsync(
       {
         ...request,
-        confirmation: { projectId: 'other', environment: 'production' },
+        confirmation: { environment: 'production', projectId: 'other' },
         persistence: { policy: 'retain' },
       },
       createDependencies(calls),

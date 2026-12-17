@@ -1,5 +1,6 @@
-import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import path from 'path';
+
+import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 
 import { resolveInfraEnvironmentStateDirectory } from './resolveInfraEnvironmentStateDirectory.js';
 

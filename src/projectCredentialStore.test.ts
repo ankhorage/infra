@@ -3,14 +3,15 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import type { InfraControlPlaneCredentialRef } from '@ankhorage/contracts/infra';
 import { expect, it } from 'bun:test';
+
+import type { InfraControlPlaneCredentialRef } from '@ankhorage/contracts/infra';
 
 import { createProjectInfraCredentialPort } from './features/environment-lifecycle/adapters/outbound/createProjectInfraCredentialPort';
 
 const bootstrap = reference('FIXTURE_BOOTSTRAP');
 const secondary = reference('SECONDARY_BOOTSTRAP');
-const generated = { username: 'fixture', password: 'generated-secret' } as const;
+const generated = { password: 'generated-secret', username: 'fixture' } as const;
 
 it('persists one opaque bundle and resolves it from a fresh host instance', async () => {
   await withTempProjectAsync(async (projectPath) => {
@@ -45,7 +46,7 @@ it('keeps exact and prefixed environment overrides ahead of persisted state', as
     });
     expect(await exact.resolveAsync(bootstrap)).toMatchObject({
       ok: true,
-      value: { username: 'exact', password: 'override' },
+      value: { password: 'override', username: 'exact' },
     });
 
     const prefixed = createPort(projectPath, {
@@ -56,7 +57,7 @@ it('keeps exact and prefixed environment overrides ahead of persisted state', as
     });
     expect(await prefixed.resolveAsync(bootstrap)).toMatchObject({
       ok: true,
-      value: { username: 'prefixed', password: 'override' },
+      value: { password: 'override', username: 'prefixed' },
     });
   });
 });

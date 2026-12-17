@@ -1,6 +1,7 @@
+import path from 'path';
+
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import { APP_ENVIRONMENT_IDS } from '@ankhorage/contracts/environments';
-import path from 'path';
 
 /*** Build the canonical project-local state directory for one closed Infra environment. */
 export function resolveInfraEnvironmentStateDirectory(

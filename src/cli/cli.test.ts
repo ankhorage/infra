@@ -1,8 +1,10 @@
-import { renderProviderHelp } from '@ankhorage/ankh';
 import { describe, expect, test } from 'bun:test';
+
+import { renderProviderHelp } from '@ankhorage/ankh';
 
 import { INFRA_PACKAGE_DESCRIPTION } from '../constants.js';
 import { createCapturedCommandContext } from '../testSupport.js';
+
 import { createInfraRuntimeProvider } from './createInfraRuntimeProvider.js';
 import { runInfraCliAsync } from './runInfraCliAsync.js';
 

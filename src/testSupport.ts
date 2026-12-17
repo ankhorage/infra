@@ -1,7 +1,8 @@
-import type { AppManifest } from '@ankhorage/contracts';
 import { promises as fs } from 'fs';
 import os from 'os';
 import path from 'path';
+
+import type { AppManifest } from '@ankhorage/contracts';
 
 import type { InfraCommandContext } from './types/infraCli.js';
 
@@ -103,8 +104,8 @@ export function createAppManifest(
       default: {
         id: 'default',
         name: 'Default',
-        light: { primaryColor: '#3366ff', harmony: 'analogous' },
-        dark: { primaryColor: '#6699ff', harmony: 'analogous' },
+        light: { harmony: 'analogous', primaryColor: '#3366ff' },
+        dark: { harmony: 'analogous', primaryColor: '#6699ff' },
       },
     },
     activeThemeId: 'default',

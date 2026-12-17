@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import type {
   InfraControlPlaneCredentialRef,
   InfraCredentialPort,
@@ -10,32 +12,31 @@ import {
   type HetznerCloudObservation,
   type HetznerDesiredCompute,
   type HetznerHostKeyProbe,
+  infraAdapterDescriptor as hetznerInfraAdapterDescriptor,
   type HetznerProjectIdentity,
   type HetznerResourceId,
-  infraAdapterDescriptor as hetznerInfraAdapterDescriptor,
 } from '@ankhorage/infra-hetzner';
 import {
   createInfraAdapter as createK3sInfraAdapter,
-  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sClusterObservation,
   type K3sClusterSpec,
   type K3sControlPlane,
+  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sNodeAccess,
 } from '@ankhorage/infra-k3s';
 import {
   createInfraAdapter as createR2InfraAdapter,
-  infraAdapterDescriptor as r2InfraAdapterDescriptor,
   type R2BucketControlPlane,
   type R2BucketObservation,
   type R2CloudRequest,
+  infraAdapterDescriptor as r2InfraAdapterDescriptor,
 } from '@ankhorage/infra-r2';
 import {
   createInfraAdapter as createSupabaseInfraAdapter,
-  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
   type SupabaseControlPlane,
   type SupabaseControlPlaneRequest,
+  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
 } from '@ankhorage/infra-supabase';
-import { expect, test } from 'bun:test';
 
 import { planInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/planInfraEnvironmentAsync.js';
 import { statusInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.js';
@@ -52,8 +53,8 @@ const manifest = {
   environments: {
     production: {
       deployment: {
-        compute: { provider: 'hetzner', location: 'fsn1', serverType: 'cx23' },
-        runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+        compute: { location: 'fsn1', provider: 'hetzner', serverType: 'cx23' },
+        runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
       },
       database: { provider: 'supabase', tier: 'prod' },
       auth: { provider: 'supabase' },
@@ -65,7 +66,7 @@ const manifest = {
       networking: {
         domain,
         publicBaseUrl,
-        tls: { mode: 'acme-http-01', contactEmail: 'infra@example.test' },
+        tls: { contactEmail: 'infra@example.test', mode: 'acme-http-01' },
       },
     },
   },
@@ -204,7 +205,7 @@ function createDependencies(fixture: ProductionR2Fixture): InfraOrchestrationDep
         Promise.resolve({
           ok: false,
           diagnostics: [
-            { severity: 'error', code: 'unexpected-secret', message: 'No secret is expected.' },
+            { code: 'unexpected-secret', message: 'No secret is expected.', severity: 'error' },
           ],
         }),
     },
@@ -231,7 +232,7 @@ function createCredentialPort(): InfraCredentialPort {
 
 function findCredential(
   reference: InfraControlPlaneCredentialRef,
-): InfraResult<Readonly<Record<string, string>> | null> {
+): InfraResult<null | Readonly<Record<string, string>>> {
   return reference.name === 'SUPABASE_BOOTSTRAP'
     ? resolveCredential(reference.name)
     : success(null);

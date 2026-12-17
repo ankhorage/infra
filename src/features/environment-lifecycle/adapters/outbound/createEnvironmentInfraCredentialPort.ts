@@ -44,7 +44,7 @@ export function createEnvironmentInfraCredentialPort(
 function findCredential(
   environment: Readonly<Record<string, string | undefined>>,
   reference: InfraControlPlaneCredentialRef,
-): InfraResult<Readonly<Record<string, string>> | null> {
+): InfraResult<null | Readonly<Record<string, string>>> {
   const prefixedName = prefixedCredentialName(reference.name);
   const rawValue =
     Reflect.get(environment, reference.name) ?? Reflect.get(environment, prefixedName);

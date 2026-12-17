@@ -2,24 +2,25 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { expect, it, mock } from 'bun:test';
+
 import type {
   InfraControlPlaneCredentialRef,
   InfraEnvironmentSpec,
   InfraLedger,
   InfraResult,
 } from '@ankhorage/contracts/infra';
-import { expect, it, mock } from 'bun:test';
 
 import { createProjectInfraCredentialPort } from './features/environment-lifecycle/adapters/outbound/createProjectInfraCredentialPort.js';
 import { createProjectInfraLifecycle } from './project/index.js';
 import type { InfraLifecycleOperations } from './types/infraCli.js';
 
 const bootstrap = {
-  source: 'control-plane',
   name: 'FIXTURE_BOOTSTRAP',
+  source: 'control-plane',
 } as const satisfies InfraControlPlaneCredentialRef;
-const generated = { username: 'fixture', password: 'generated-secret' } as const;
-const previewGenerated = { username: 'preview', password: 'preview-secret' } as const;
+const generated = { password: 'generated-secret', username: 'fixture' } as const;
+const previewGenerated = { password: 'preview-secret', username: 'preview' } as const;
 
 const desired = {
   deployment: {
@@ -77,7 +78,7 @@ it('persists provider-created credentials across up/down and removes only the de
 
     const destroyed = await secondLifecycle.destroyAsync({
       ...request,
-      confirmation: { projectId: 'sample', environment: 'local' },
+      confirmation: { environment: 'local', projectId: 'sample' },
       persistence: { policy: 'retain' },
     });
     expect(destroyed.ok).toBe(true);

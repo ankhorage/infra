@@ -1,7 +1,8 @@
+import { describe, expect, test } from 'bun:test';
+
 import { renderProviderHelp } from '@ankhorage/ankh';
 import type { AppManifest } from '@ankhorage/contracts';
 import type { InfraEnvironmentSpec, InfraLedger, InfraResult } from '@ankhorage/contracts/infra';
-import { describe, expect, test } from 'bun:test';
 
 import { CAPABILITIES } from './capabilities/index.js';
 import { INFRA_COMMANDS } from './cli/constants.js';
@@ -116,9 +117,9 @@ const ledger = {
   resources: [
     {
       identity: {
-        projectId: 'shop',
-        environment: 'local',
         adapter: 'supabase',
+        environment: 'local',
+        projectId: 'shop',
         resourceId: 'database',
       },
       persistent: true,
@@ -129,9 +130,9 @@ const ledger = {
   outputs: [
     {
       owner: {
-        projectId: 'shop',
-        environment: 'local',
         adapter: 'docker-compose',
+        environment: 'local',
+        projectId: 'shop',
         resourceId: 'runtime',
       },
       name: 'url',
@@ -141,19 +142,19 @@ const ledger = {
     },
     {
       owner: {
-        projectId: 'shop',
-        environment: 'local',
         adapter: 'supabase-vault',
+        environment: 'local',
+        projectId: 'shop',
         resourceId: 'vault',
       },
       name: 'password',
       visibility: 'secret',
       reference: {
-        source: 'secret-store',
-        projectId: 'shop',
         environment: 'local',
-        ref: 'database',
         key: 'password',
+        projectId: 'shop',
+        ref: 'database',
+        source: 'secret-store',
       },
     },
   ],

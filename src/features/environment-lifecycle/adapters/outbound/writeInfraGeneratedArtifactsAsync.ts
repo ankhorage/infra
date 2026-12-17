@@ -1,6 +1,7 @@
-import type { InfraGeneratedArtifact, InfraLedger } from '@ankhorage/contracts/infra';
 import { promises as fs } from 'fs';
 import path from 'path';
+
+import type { InfraGeneratedArtifact, InfraLedger } from '@ankhorage/contracts/infra';
 
 import type { InfraArtifactWriteResult } from '../../../../types/infraProject.js';
 import { resolveProjectFile } from '../../utils/resolveProjectFile.js';

@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import type {
   InfraComputeAdapter,
   InfraComputeSnapshot,
@@ -10,13 +12,12 @@ import type {
 import { infraAdapterDescriptor as hetznerInfraAdapterDescriptor } from '@ankhorage/infra-hetzner';
 import {
   createInfraAdapter as createK3sInfraAdapter,
-  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sClusterObservation,
   type K3sClusterSpec,
   type K3sControlPlane,
+  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sNodeAccess,
 } from '@ankhorage/infra-k3s';
-import { expect, test } from 'bun:test';
 
 import { type InfraOrchestrationDependencies, upInfraEnvironmentAsync } from './index.js';
 
@@ -33,15 +34,15 @@ const manifest = {
     },
     preview: {
       deployment: {
-        compute: { provider: 'hetzner', location: 'fsn1' },
-        runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+        compute: { location: 'fsn1', provider: 'hetzner' },
+        runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
       },
       workloads: [serverWorkload('development')],
     },
     production: {
       deployment: {
-        compute: { provider: 'hetzner', location: 'fsn1' },
-        runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+        compute: { location: 'fsn1', provider: 'hetzner' },
+        runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
       },
       workloads: [serverWorkload('production')],
     },
@@ -137,7 +138,7 @@ function createDependencies(fixture: ProductionServerFixture): InfraOrchestratio
         Promise.resolve({
           ok: false,
           diagnostics: [
-            { severity: 'error', code: 'unexpected-secret', message: 'No secret is expected.' },
+            { code: 'unexpected-secret', message: 'No secret is expected.', severity: 'error' },
           ],
         }),
     },
@@ -156,7 +157,7 @@ class FakeHetznerComputeAdapter implements InfraComputeAdapter<'hetzner'> {
         host: '203.0.113.162',
         port: 22,
         user: 'root',
-        credential: { source: 'control-plane', name: 'SERVER_SSH' },
+        credential: { name: 'SERVER_SSH', source: 'control-plane' },
         hostKeyFingerprint: 'SHA256:infra162-server',
       },
     ],

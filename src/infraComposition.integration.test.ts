@@ -1,5 +1,6 @@
-import type { InfraLedger, InfraManifest, InfraResult } from '@ankhorage/contracts/infra';
 import { expect, test } from 'bun:test';
+
+import type { InfraLedger, InfraManifest, InfraResult } from '@ankhorage/contracts/infra';
 
 import { createNodeInfraAdapterPackageResolver } from './features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.js';
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.js';
@@ -20,7 +21,7 @@ const manifest = {
       workloads: [
         {
           id: 'web',
-          artifact: { kind: 'image', image: 'nginx:alpine' },
+          artifact: { image: 'nginx:alpine', kind: 'image' },
           ports: [{ name: 'http', port: 80 }],
           exposure: 'internal',
         },
@@ -111,7 +112,7 @@ function createDependencies(): InfraOrchestrationDependencies {
         Promise.resolve({
           ok: false,
           diagnostics: [
-            { severity: 'error', code: 'unexpected-secret', message: 'No secret is expected.' },
+            { code: 'unexpected-secret', message: 'No secret is expected.', severity: 'error' },
           ],
         }),
     },

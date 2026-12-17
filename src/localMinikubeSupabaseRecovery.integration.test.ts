@@ -3,6 +3,8 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { expect, test } from 'bun:test';
+
 import type {
   InfraControlPlaneCredentialRef,
   InfraCredentialPort,
@@ -11,7 +13,6 @@ import type {
   InfraResourceIdentity,
   InfraResult,
 } from '@ankhorage/contracts/infra';
-import { expect, test } from 'bun:test';
 
 import { createNodeInfraAdapterPackageResolver } from './features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.js';
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.js';
@@ -36,7 +37,7 @@ const persistenceTarget = {
   endpoint: minioPodEndpoint,
   region: 'us-east-1',
   bucket: physicalBucket,
-  credentials: { source: 'control-plane', name: 'S3_PERSISTENCE' },
+  credentials: { name: 'S3_PERSISTENCE', source: 'control-plane' },
   forcePathStyle: true,
 } as const;
 const manifest = {
@@ -117,8 +118,8 @@ test.skipIf(process.env.ANKH_INFRA_MINIKUBE_SUPABASE_RECOVERY_E2E !== '1')(
 );
 
 interface MinioServer {
-  readonly subprocess: ReturnType<typeof Bun.spawn>;
   readonly dataDirectory: string;
+  readonly subprocess: ReturnType<typeof Bun.spawn>;
 }
 
 async function startMinioAsync(): Promise<MinioServer> {
@@ -465,7 +466,7 @@ function createCredentialPort(): InfraCredentialPort {
 
 function findCredential(
   reference: InfraControlPlaneCredentialRef,
-): InfraResult<Readonly<Record<string, string>> | null> {
+): InfraResult<null | Readonly<Record<string, string>>> {
   if (reference.name === 'SUPABASE_BOOTSTRAP') return success(supabaseCredentials());
   if (reference.name === 'S3_PERSISTENCE') {
     return success({ accessKeyId: s3AccessKey, secretAccessKey: s3SecretKey });
@@ -529,7 +530,7 @@ function createJwt(role: 'anon' | 'service_role'): string {
   return `${unsigned}.${signature}`;
 }
 
-function encodeJwtPart(value: Readonly<Record<string, string | number>>): string {
+function encodeJwtPart(value: Readonly<Record<string, number | string>>): string {
   return Buffer.from(JSON.stringify(value)).toString('base64url');
 }
 
