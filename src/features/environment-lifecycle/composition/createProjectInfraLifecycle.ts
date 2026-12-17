@@ -154,6 +154,7 @@ async function prepareProjectOperationAsync(
       ...(request.serverlessEntry === undefined
         ? {}
         : { serverlessEntry: request.serverlessEntry }),
+      ...(request.dataSources === undefined ? {} : { dataSources: request.dataSources }),
     },
     dependencies: services.createDependencies(context, {
       projectPath: request.projectPath,

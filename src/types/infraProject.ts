@@ -1,4 +1,5 @@
 import type { AppManifest } from '@ankhorage/contracts';
+import type { DataSourceRegistry } from '@ankhorage/contracts/data';
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import type { InfraDestroyRequest, InfraManifest } from '@ankhorage/contracts/infra';
 
@@ -37,6 +38,8 @@ export interface ProjectInfraOperationRequest {
   readonly signal?: AbortSignal;
   /** Project-relative built Worker entry for serverless environments. */
   readonly serverlessEntry?: string;
+  /** Declared data sources whose collections are provisioned during serverless `up`. */
+  readonly dataSources?: DataSourceRegistry;
 }
 
 export interface ProjectInfraDestroyRequest extends ProjectInfraOperationRequest {

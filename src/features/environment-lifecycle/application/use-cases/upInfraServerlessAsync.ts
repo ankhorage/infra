@@ -8,9 +8,11 @@ import type {
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
-import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
-/*** Reconcile services first, then deploy the serverless Worker with their resolved outputs. */
+import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
+import { provisionInfraCollectionsAsync } from './provisionInfraCollectionsAsync.js';
+
+/*** Reconcile services, verify declared collections, then deploy the serverless Worker. */
 export async function upInfraServerlessAsync(
   request: InfraUpRequest,
   dependencies: InfraOrchestrationDependencies,
@@ -28,6 +30,13 @@ export async function upInfraServerlessAsync(
     outputs.push(...result.value.outputs);
     diagnostics.push(...result.diagnostics);
   }
+  const collections = await provisionInfraCollectionsAsync(
+    request.dataSources,
+    context,
+    dependencies.adapterResolver,
+  );
+  if (!collections.ok) return appendInfraFailure(diagnostics, collections);
+  diagnostics.push(...collections.diagnostics);
   const hosting = await adapters.serverless.ensureAsync(context, {
     ...desired,
     availableOutputs: mergeInfraOutputs(desired.availableOutputs, outputs),

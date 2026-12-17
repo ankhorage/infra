@@ -1,3 +1,4 @@
+import type { DataSourceRegistry } from '@ankhorage/contracts/data';
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import type {
   InfraComputeAdapter,
@@ -90,6 +91,8 @@ export interface InfraOperationRequest {
   readonly signal?: AbortSignal;
   /** Project-relative built Worker entry for serverless environments; defaults to the canonical build output. */
   readonly serverlessEntry?: string;
+  /** Declared data sources whose collections are provisioned after services and before hosting. */
+  readonly dataSources?: DataSourceRegistry;
 }
 
 export interface InfraDestroyOperationRequest extends InfraOperationRequest {
