@@ -1,5 +1,6 @@
-import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import { promises as fs } from 'fs';
+
+import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 
 import { resolveInfraStatePath } from '../../utils/resolveInfraStatePath.js';
 

@@ -3,13 +3,14 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+import { expect, test } from 'bun:test';
+
 import type {
   InfraLedger,
   InfraManifest,
   InfraResourceIdentity,
   InfraResult,
 } from '@ankhorage/contracts/infra';
-import { expect, test } from 'bun:test';
 
 import { createProjectInfraCredentialPort } from './features/environment-lifecycle/adapters/outbound/createProjectInfraCredentialPort.js';
 import { createProjectInfraLifecycle } from './project/index.js';
@@ -22,8 +23,8 @@ const staleOwnedConfigMap = 'phase8-stale-owned';
 const unrelatedConfigMap = 'phase8-unrelated';
 const staleOwnedResourceId = 'stale:phase8-owned';
 const bootstrapCredential = {
-  source: 'control-plane',
   name: 'SUPABASE_BOOTSTRAP',
+  source: 'control-plane',
 } as const;
 const manifest = {
   environments: {
@@ -291,7 +292,7 @@ async function resolveBootstrapCredentialsAsync(
 
 async function findBootstrapCredentialsAsync(
   projectPath: string,
-): Promise<Readonly<Record<string, string>> | null> {
+): Promise<null | Readonly<Record<string, string>>> {
   const port = createProjectInfraCredentialPort({
     projectPath,
     environment: 'local',

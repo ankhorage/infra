@@ -1,8 +1,11 @@
-import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
 import { describe, expect, test } from 'bun:test';
 
+import type { AnkhRuntimeCommandProvider } from '@ankhorage/ankh';
+
 import { CAPABILITIES } from '../capabilities/index.js';
+
 import { createProviderCommandDescriptors } from './createProviderCommandDescriptors.js';
+
 import provider, { createInfraRuntimeProvider } from './index.js';
 
 describe('Infra Ankh provider', () => {

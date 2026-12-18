@@ -1,3 +1,5 @@
+import { expect, test } from 'bun:test';
+
 import type {
   InfraControlPlaneCredentialRef,
   InfraCredentialPort,
@@ -12,25 +14,24 @@ import {
   type HetznerCloudObservation,
   type HetznerDesiredCompute,
   type HetznerHostKeyProbe,
+  infraAdapterDescriptor as hetznerInfraAdapterDescriptor,
   type HetznerProjectIdentity,
   type HetznerResourceId,
-  infraAdapterDescriptor as hetznerInfraAdapterDescriptor,
 } from '@ankhorage/infra-hetzner';
 import {
   createInfraAdapter as createK3sInfraAdapter,
-  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sClusterObservation,
   type K3sClusterSpec,
   type K3sControlPlane,
+  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sNodeAccess,
 } from '@ankhorage/infra-k3s';
 import {
   createInfraAdapter as createSupabaseInfraAdapter,
-  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
   type SupabaseControlPlane,
   type SupabaseControlPlaneRequest,
+  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
 } from '@ankhorage/infra-supabase';
-import { expect, test } from 'bun:test';
 
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.js';
 import { downInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.js';
@@ -46,7 +47,7 @@ const persistenceTarget = {
   endpoint: 'https://s3.production.example.test',
   region: 'eu-central-1',
   bucket: 'infra145-database-backups',
-  credentials: { source: 'control-plane', name: 'S3_PERSISTENCE' },
+  credentials: { name: 'S3_PERSISTENCE', source: 'control-plane' },
   forcePathStyle: true,
 } as const;
 
@@ -60,8 +61,8 @@ const manifest = {
     },
     production: {
       deployment: {
-        compute: { provider: 'hetzner', location: 'fsn1', serverType: 'cx23' },
-        runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+        compute: { location: 'fsn1', provider: 'hetzner', serverType: 'cx23' },
+        runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
       },
       database: {
         provider: 'supabase',
@@ -77,7 +78,7 @@ const manifest = {
       networking: {
         domain,
         publicBaseUrl,
-        tls: { mode: 'acme-http-01', contactEmail: 'infra@example.test' },
+        tls: { contactEmail: 'infra@example.test', mode: 'acme-http-01' },
       },
     },
   },
@@ -109,7 +110,7 @@ test('composes Hetzner, k3s, Kubernetes and Supabase while retaining compute for
       host: '203.0.113.10',
       port: 22,
       user: 'root',
-      credential: { source: 'control-plane', name: 'HETZNER_SSH' },
+      credential: { name: 'HETZNER_SSH', source: 'control-plane' },
       hostKeyFingerprint: 'SHA256:phase10-host',
     },
   ]);
@@ -117,7 +118,7 @@ test('composes Hetzner, k3s, Kubernetes and Supabase while retaining compute for
   expect(fixture.k3s.lastSpec?.networking).toEqual({
     domain,
     publicBaseUrl,
-    tls: { mode: 'acme-http-01', contactEmail: 'infra@example.test' },
+    tls: { contactEmail: 'infra@example.test', mode: 'acme-http-01' },
   });
   const [access] = fixture.k3s.lastAccess;
   expect(access?.transport.kind).toBe('ssh');
@@ -238,7 +239,7 @@ function createDependencies(fixture: ProductionFixture): InfraOrchestrationDepen
         Promise.resolve({
           ok: false,
           diagnostics: [
-            { severity: 'error', code: 'unexpected-secret', message: 'No secret is expected.' },
+            { code: 'unexpected-secret', message: 'No secret is expected.', severity: 'error' },
           ],
         }),
     },
@@ -265,7 +266,7 @@ function createCredentialPort(): InfraCredentialPort {
 
 function findCredential(
   reference: InfraControlPlaneCredentialRef,
-): InfraResult<Readonly<Record<string, string>> | null> {
+): InfraResult<null | Readonly<Record<string, string>>> {
   return reference.name === 'SUPABASE_BOOTSTRAP'
     ? resolveCredential(reference.name)
     : success(null);

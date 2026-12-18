@@ -1,7 +1,9 @@
-import { areCapabilitiesEqual, isCapability } from '@ankhorage/capability';
 import { describe, expect, test } from 'bun:test';
 
+import { areCapabilitiesEqual, isCapability } from '@ankhorage/capability';
+
 import packageJson from '../package.json';
+
 import { CAPABILITIES } from './capabilities/index.js';
 
 describe('package metadata', () => {

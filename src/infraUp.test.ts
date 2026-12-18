@@ -1,3 +1,5 @@
+import { describe, expect, it } from 'bun:test';
+
 import type {
   InfraAdapterDescriptor,
   InfraComputeAdapter,
@@ -11,7 +13,6 @@ import type {
   InfraWorkloadSpec,
 } from '@ankhorage/contracts/infra';
 import { INFRA_ADAPTER_CATALOG } from '@ankhorage/contracts/infra';
-import { describe, expect, it } from 'bun:test';
 
 import type { InfraAdapterPackageResolver } from './features/environment-lifecycle/application/ports/outbound/infraAdapterPackage';
 import { upInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync';
@@ -21,7 +22,7 @@ const environment = {
   deployment: { compute: { provider: 'local' }, runtime: { provider: 'docker-compose' } },
   database: { provider: 'supabase' },
   auth: { provider: 'supabase' },
-  authz: { provider: 'cerbos', kind: 'ABAC' },
+  authz: { kind: 'ABAC', provider: 'cerbos' },
   workloads: [workload('app')],
 } as const satisfies InfraEnvironmentSpec;
 const manifest = { environments: { local: environment }, modules: [] } as const;
@@ -208,7 +209,7 @@ function createCompute(
       const recorded = record(calls, `${descriptor.id}.ensure`, failure, {
         resources: [],
         outputs: [publicOutput('local', 'compute', 'computeEndpoint')],
-        targets: [{ id: 'local', kind: 'local-host', os: 'linux', architecture: 'amd64' } as const],
+        targets: [{ architecture: 'amd64', id: 'local', kind: 'local-host', os: 'linux' } as const],
       });
       return Promise.resolve(
         recorded.ok ? { ...recorded, diagnostics: [diagnostic('compute-warning')] } : recorded,

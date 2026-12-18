@@ -13,6 +13,7 @@ import { isRecord, isRecordOf } from '@ankhorage/utility/object';
 import { createInfraFailure } from '../../utils/createInfraFailure.js';
 import { normalizeInfraEnvironmentKey } from '../../utils/normalizeInfraEnvironmentKey.js';
 import { resolveInfraEnvironmentStateDirectory } from '../../utils/resolveInfraEnvironmentStateDirectory.js';
+
 import { createEnvironmentInfraCredentialPort } from './createEnvironmentInfraCredentialPort.js';
 
 /*** Resolve explicit environment overrides before durable project-local bootstrap credentials. */
@@ -43,14 +44,14 @@ export function createProjectInfraCredentialPort(
 }
 
 interface ProjectInfraCredentialPortOptions {
-  readonly projectPath: string;
   readonly environment: AppEnvironmentId;
   readonly processEnvironment: Readonly<Record<string, string | undefined>>;
+  readonly projectPath: string;
 }
 
 interface StoredCredentialBundle {
-  readonly schemaVersion: 1;
   readonly name: string;
+  readonly schemaVersion: 1;
   readonly values: Readonly<Record<string, string>>;
 }
 
@@ -59,7 +60,7 @@ async function findProjectCredentialAsync(
   options: ProjectInfraCredentialPortOptions,
   environmentPort: InfraCredentialPort,
   reference: InfraControlPlaneCredentialRef,
-): Promise<InfraResult<Readonly<Record<string, string>> | null>> {
+): Promise<InfraResult<null | Readonly<Record<string, string>>>> {
   const overridden = await environmentPort.findAsync(reference);
   if (!overridden.ok || overridden.value !== null) return overridden;
   return readStoredCredentialAsync(options, reference);
@@ -69,7 +70,7 @@ async function findProjectCredentialAsync(
 async function readStoredCredentialAsync(
   options: ProjectInfraCredentialPortOptions,
   reference: InfraControlPlaneCredentialRef,
-): Promise<InfraResult<Readonly<Record<string, string>> | null>> {
+): Promise<InfraResult<null | Readonly<Record<string, string>>>> {
   const credentialPath = resolveCredentialPath(options, reference.name);
   try {
     const parsed: unknown = JSON.parse(await fs.readFile(credentialPath, 'utf8'));

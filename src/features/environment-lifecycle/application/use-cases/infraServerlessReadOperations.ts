@@ -15,6 +15,7 @@ import type {
 import { orderInfraPlanActions } from '../../domain/orderInfraPlanActions.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
+
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
 /*** Validate a serverless environment and every selected adapter without mutation. */

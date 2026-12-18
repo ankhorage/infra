@@ -22,6 +22,7 @@ import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
+
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { prepareInfraServicesAsync } from './prepareInfraServicesAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
@@ -141,8 +142,8 @@ async function reconcileServicesAsync(
   runtimeOutputs: readonly InfraOutput[],
 ): Promise<
   InfraResult<{
-    readonly resources: readonly InfraOwnedResource[];
     readonly outputs: readonly InfraOutput[];
+    readonly resources: readonly InfraOwnedResource[];
   }>
 > {
   const resources: InfraOwnedResource[] = [];

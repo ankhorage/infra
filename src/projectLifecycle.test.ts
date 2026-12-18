@@ -2,8 +2,9 @@ import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import type { InfraEnvironmentSpec, InfraLedger, InfraResult } from '@ankhorage/contracts/infra';
 import { afterEach, expect, test } from 'bun:test';
+
+import type { InfraEnvironmentSpec, InfraLedger, InfraResult } from '@ankhorage/contracts/infra';
 
 import { createProjectInfraLifecycle, readStoredInfraStateAsync } from './project/index.js';
 import type { InfraLifecycleOperations } from './types/infraCli.js';
@@ -39,7 +40,7 @@ test('destroy is idempotent without stored ownership state or provider resolutio
 
   const destroyed = await lifecycle.destroyAsync({
     ...request,
-    confirmation: { projectId: 'sample', environment: 'local' },
+    confirmation: { environment: 'local', projectId: 'sample' },
     persistence: { policy: 'retain' },
   });
 
@@ -78,7 +79,7 @@ test('runs typed project lifecycle operations with canonical state and artifact 
 
   const destroyed = await lifecycle.destroyAsync({
     ...request,
-    confirmation: { projectId: 'sample', environment: 'local' },
+    confirmation: { environment: 'local', projectId: 'sample' },
     persistence: { policy: 'retain' },
   });
   expect(destroyed.ok).toBe(true);
@@ -95,9 +96,9 @@ const desired = {
 } as const satisfies InfraEnvironmentSpec;
 
 const owner = {
-  projectId: 'sample',
-  environment: 'local',
   adapter: 'docker-compose',
+  environment: 'local',
+  projectId: 'sample',
   resourceId: 'runtime',
 } as const;
 

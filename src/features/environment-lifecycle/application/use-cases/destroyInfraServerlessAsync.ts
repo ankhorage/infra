@@ -17,6 +17,7 @@ import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
+
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
 /*** Report that serverless hosting cannot be suspended faithfully instead of destroying it. */
@@ -31,10 +32,10 @@ export async function downInfraServerlessAsync(
     diagnostics: [
       ...prepared.diagnostics,
       {
-        severity: 'error',
         code: 'infra-serverless-suspend-unsupported',
         message:
           'Serverless hosting cannot be suspended faithfully; use destroy with explicit confirmation to remove it.',
+        severity: 'error',
       },
     ],
   };

@@ -1,6 +1,7 @@
-import { type AppManifest, isAppManifest } from '@ankhorage/contracts';
 import { promises as fs } from 'fs';
 import path from 'path';
+
+import { type AppManifest, isAppManifest } from '@ankhorage/contracts';
 
 import type { ResolvedInfraProject } from '../../../../types/infraProject.js';
 
@@ -78,7 +79,7 @@ async function readProjectManifest(manifestPath: string): Promise<AppManifest> {
   return parsed;
 }
 
-async function findWorkspaceRoot(startPath: string): Promise<string | null> {
+async function findWorkspaceRoot(startPath: string): Promise<null | string> {
   let currentPath = path.resolve(startPath);
 
   for (;;) {
@@ -91,7 +92,7 @@ async function findWorkspaceRoot(startPath: string): Promise<string | null> {
   }
 }
 
-function inferProjectId(cwd: string, appsRoot: string): string | null {
+function inferProjectId(cwd: string, appsRoot: string): null | string {
   const relativePath = path.relative(path.resolve(appsRoot), path.resolve(cwd));
   if (relativePath === '' || relativePath.startsWith('..') || path.isAbsolute(relativePath)) {
     return null;

@@ -23,9 +23,9 @@ export function getInfraEnvironmentOutputs(
       ok: false,
       diagnostics: [
         {
-          severity: 'error',
           code: 'infra-ledger-scope-mismatch',
           message: 'Stored Infra state does not belong to the selected project and environment.',
+          severity: 'error',
         },
       ],
     };

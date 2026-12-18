@@ -46,7 +46,7 @@ function isComputeTarget(value: unknown): boolean {
   if (
     !isRecord(value) ||
     typeof value.id !== 'string' ||
-    !['linux', 'darwin', 'windows'].includes(String(value.os)) ||
+    !['darwin', 'linux', 'windows'].includes(String(value.os)) ||
     !['amd64', 'arm64'].includes(String(value.architecture))
   ) {
     return false;
@@ -85,7 +85,7 @@ function isOutput(value: unknown, projectId: string, environment: string): boole
   }
   if (value.visibility === 'public') {
     return (
-      ['string', 'number', 'boolean'].includes(typeof value.value) &&
+      ['boolean', 'number', 'string'].includes(typeof value.value) &&
       value.reference === undefined &&
       (value.environmentVariable === undefined || typeof value.environmentVariable === 'string')
     );

@@ -1,53 +1,43 @@
 {
   "name": "@ankhorage/infra",
-  "type": "module",
   "version": "7.8.2",
   "description": "Project-aware infrastructure generation library and executable Ankh provider for Ankhorage.",
-  "homepage": "https://github.com/ankhorage/infra#readme",
-  "bugs": {
-    "url": "https://github.com/ankhorage/infra/issues"
-  },
+  "keywords": [
+    "ankhorage",
+    "app-manifest",
+    "bun",
+    "code-generation",
+    "expo",
+    "infra",
+    "infrastructure",
+    "infrastructure-as-code",
+    "kubernetes",
+    "minikube",
+    "openapi",
+    "postgres",
+    "react-native",
+    "secret-store",
+    "supabase",
+    "typescript",
+    "vault"
+  ],
   "license": "MIT",
-  "main": "./dist/index.js",
-  "sideEffects": false,
-  "types": "./dist/index.d.ts",
+  "homepage": "https://github.com/ankhorage/infra#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ankhorage/infra.git"
   },
-  "keywords": [
-    "ankhorage",
-    "infra",
-    "infrastructure",
-    "infrastructure-as-code",
-    "code-generation",
-    "app-manifest",
-    "typescript",
-    "bun",
-    "expo",
-    "react-native",
-    "supabase",
-    "postgres",
-    "vault",
-    "secret-store",
-    "kubernetes",
-    "minikube",
-    "openapi"
-  ],
-  "dependencies": {
-    "@ankhorage/ankh": "^0.13.12",
-    "@ankhorage/capability": "^0.2.3",
-    "@ankhorage/contracts": "^29.0.0",
-    "@ankhorage/utility": "^1.14.0"
+  "bugs": {
+    "url": "https://github.com/ankhorage/infra/issues"
   },
-  "files": [
-    "dist",
-    "src",
-    "package.json",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -79,6 +69,14 @@
   "bin": {
     "ankhorage-infra": "./dist/cli/bin.js"
   },
+  "files": [
+    "dist",
+    "src",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "ankh": {
     "category": "infra",
     "provider": "./dist/cli/index.js",
@@ -205,18 +203,18 @@
       }
     ]
   },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
     "changeset": "ankhorage-changeset",
     "changeset:status": "ankhorage-changeset status --since=origin/main",
+    "check-types": "bun run typecheck",
     "docs": "paradox",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "format": "ankhorage-prettier --write .",
     "format:check": "ankhorage-prettier --check .",
+    "knip:check": "ankhorage-knip",
+    "knip:test": "bun run knip:check",
+    "lint": "ankhorage-eslint . --max-warnings=0",
+    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
     "test:e2e": "ANKH_INFRA_COMPOSITION_E2E=1 bun test src/infraComposition.integration.test.ts",
@@ -224,10 +222,14 @@
     "test:e2e:minikube-supabase": "ANKH_INFRA_MINIKUBE_SUPABASE_E2E=1 bun test src/localMinikubeSupabase.integration.test.ts",
     "test:e2e:minikube-supabase-recovery": "ANKH_INFRA_MINIKUBE_SUPABASE_RECOVERY_E2E=1 bun test src/localMinikubeSupabaseRecovery.integration.test.ts",
     "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "check-types": "bun run typecheck",
-    "version-packages": "ankhorage-changeset version",
-    "knip:check": "ankhorage-knip",
-    "knip:test": "bun run knip:check"
+    "version-packages": "ankhorage-changeset version"
+  },
+  "dependencies": {
+    "@ankhorage/ankh": "^0.13.23",
+    "@ankhorage/capability": "^0.2.3",
+    "@ankhorage/contracts": "^29.11.0",
+    "@ankhorage/db-postgres": "^0.3.0",
+    "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
     "@ankhorage/devtools": "^2.18.8",
@@ -247,6 +249,5 @@
     "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
-  },
-  "packageManager": "bun@1.4.5"
+  }
 }

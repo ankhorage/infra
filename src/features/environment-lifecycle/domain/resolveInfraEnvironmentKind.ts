@@ -6,6 +6,7 @@ import type {
   ResolvedInfraEnvironment,
   ServerlessInfraEnvironmentSpec,
 } from '../../../types/infraOrchestration.js';
+
 import { resolveInfraEnvironment } from './resolveInfraEnvironment.js';
 
 /*** Discriminate a compute-free serverless environment from a compute-bound one. */

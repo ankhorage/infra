@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 
+import { expect, test } from 'bun:test';
+
 import type {
   InfraComputeTarget,
   InfraControlPlaneCredentialRef,
@@ -11,25 +13,24 @@ import type {
 } from '@ankhorage/contracts/infra';
 import {
   createInfraAdapter as createK3sInfraAdapter,
-  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sClusterObservation,
   type K3sClusterSpec,
   type K3sControlPlane,
+  infraAdapterDescriptor as k3sInfraAdapterDescriptor,
   type K3sNodeAccess,
 } from '@ankhorage/infra-k3s';
 import {
   createInfraAdapter as createLocalInfraAdapter,
-  infraAdapterDescriptor as localInfraAdapterDescriptor,
   type LocalHostObservation,
   type LocalHostProbe,
+  infraAdapterDescriptor as localInfraAdapterDescriptor,
 } from '@ankhorage/infra-local';
 import {
   createInfraAdapter as createSupabaseInfraAdapter,
-  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
   type SupabaseControlPlane,
   type SupabaseControlPlaneRequest,
+  infraAdapterDescriptor as supabaseInfraAdapterDescriptor,
 } from '@ankhorage/infra-supabase';
-import { expect, test } from 'bun:test';
 
 import { destroyInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.js';
 import { downInfraEnvironmentAsync } from './features/environment-lifecycle/application/use-cases/downInfraEnvironmentAsync.js';
@@ -42,19 +43,19 @@ import type { InfraOrchestrationDependencies } from './types/infraOrchestration.
 const projectId = 'infra164-local-k3s-supabase';
 const publicBaseUrl = 'http://127.0.0.1:54321';
 const bucket = 'infra164-bucket';
-const bootstrapCredential = { source: 'control-plane', name: 'SUPABASE_BOOTSTRAP' } as const;
+const bootstrapCredential = { name: 'SUPABASE_BOOTSTRAP', source: 'control-plane' } as const;
 const target: Extract<InfraComputeTarget, { kind: 'local-host' }> = {
+  architecture: 'amd64',
   id: 'local',
   kind: 'local-host',
   os: 'linux',
-  architecture: 'amd64',
 };
 const manifest = {
   environments: {
     local: {
       deployment: {
         compute: { provider: 'local' },
-        runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+        runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
       },
       database: { provider: 'supabase', tier: 'dev' },
       auth: { provider: 'supabase' },
@@ -220,7 +221,7 @@ function createDependencies(fixture: LocalK3sFixture): InfraOrchestrationDepende
         Promise.resolve({
           ok: false,
           diagnostics: [
-            { severity: 'error', code: 'unexpected-secret', message: 'No secret is expected.' },
+            { code: 'unexpected-secret', message: 'No secret is expected.', severity: 'error' },
           ],
         }),
     },
@@ -228,12 +229,12 @@ function createDependencies(fixture: LocalK3sFixture): InfraOrchestrationDepende
 }
 
 class MemoryCredentialPort implements InfraCredentialPort {
-  private values: Readonly<Record<string, string>> | null = null;
+  private values: null | Readonly<Record<string, string>> = null;
   persistCount = 0;
 
   findAsync(
     reference: InfraControlPlaneCredentialRef,
-  ): Promise<InfraResult<Readonly<Record<string, string>> | null>> {
+  ): Promise<InfraResult<null | Readonly<Record<string, string>>>> {
     if (reference.name !== bootstrapCredential.name) return Promise.resolve(success(null));
     return Promise.resolve(success(this.values === null ? null : { ...this.values }));
   }

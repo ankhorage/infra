@@ -35,6 +35,9 @@ export async function prepareInfraCommandOperationAsync(
       projectId: project.projectId,
       manifest,
       ...(request.arguments.environment === undefined ? {} : { environment }),
+      ...(project.manifest.dataSources === undefined
+        ? {}
+        : { dataSources: project.manifest.dataSources }),
       ...(state === null ? {} : { previous: state.ledger, previousDesired: state.desired }),
     },
     dependencies: services.createDependencies(request.context, {

@@ -1,4 +1,5 @@
 import type { AppManifest } from '@ankhorage/contracts';
+import type { DataSourceRegistry } from '@ankhorage/contracts/data';
 import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import type { InfraDestroyRequest, InfraManifest } from '@ankhorage/contracts/infra';
 
@@ -15,8 +16,8 @@ import type {
 } from './infraOrchestration.js';
 
 export interface InfraArtifactWriteResult {
-  readonly written: number;
   readonly removed: number;
+  readonly written: number;
 }
 
 export interface ResolvedInfraProject {
@@ -29,14 +30,16 @@ export interface ResolvedInfraProject {
 }
 
 export interface ProjectInfraOperationRequest {
+  readonly environment: AppEnvironmentId;
+  readonly manifest: InfraManifest;
   readonly projectId: string;
   readonly projectPath: string;
-  readonly manifest: InfraManifest;
-  readonly environment: AppEnvironmentId;
+  /** Declared data sources whose collections are provisioned during serverless `up`. */
+  readonly dataSources?: DataSourceRegistry;
   readonly executionEnvironment?: Readonly<Record<string, string | undefined>>;
-  readonly signal?: AbortSignal;
   /** Project-relative built Worker entry for serverless environments. */
   readonly serverlessEntry?: string;
+  readonly signal?: AbortSignal;
 }
 
 export interface ProjectInfraDestroyRequest extends ProjectInfraOperationRequest {
@@ -45,14 +48,14 @@ export interface ProjectInfraDestroyRequest extends ProjectInfraOperationRequest
 }
 
 export interface ProjectInfraLifecycle {
-  validateAsync(request: ProjectInfraOperationRequest): Promise<InfraValidateOperationResult>;
-  planAsync(request: ProjectInfraOperationRequest): Promise<InfraPlanOperationResult>;
-  generateAsync(request: ProjectInfraOperationRequest): Promise<InfraGenerateOperationResult>;
-  upAsync(request: ProjectInfraOperationRequest): Promise<InfraUpOperationResult>;
-  statusAsync(request: ProjectInfraOperationRequest): Promise<InfraStatusOperationResult>;
-  outputsAsync(request: ProjectInfraOperationRequest): Promise<InfraOutputsOperationResult>;
-  downAsync(request: ProjectInfraOperationRequest): Promise<InfraDownOperationResult>;
   destroyAsync(request: ProjectInfraDestroyRequest): Promise<InfraDestroyOperationResult>;
+  downAsync(request: ProjectInfraOperationRequest): Promise<InfraDownOperationResult>;
+  generateAsync(request: ProjectInfraOperationRequest): Promise<InfraGenerateOperationResult>;
+  outputsAsync(request: ProjectInfraOperationRequest): Promise<InfraOutputsOperationResult>;
+  planAsync(request: ProjectInfraOperationRequest): Promise<InfraPlanOperationResult>;
+  statusAsync(request: ProjectInfraOperationRequest): Promise<InfraStatusOperationResult>;
+  upAsync(request: ProjectInfraOperationRequest): Promise<InfraUpOperationResult>;
+  validateAsync(request: ProjectInfraOperationRequest): Promise<InfraValidateOperationResult>;
 }
 
 export interface CreateProjectInfraLifecycleOptions {

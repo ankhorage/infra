@@ -11,6 +11,7 @@ import { validateInfraWorkloadGraph } from '../../domain/validateInfraWorkloadGr
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
 import { hasSameInfraProviderSelection } from '../../utils/hasSameInfraProviderSelection.js';
+
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
 import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
@@ -18,7 +19,7 @@ import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
 /*** Resolve and validate one operation without creating, updating or deleting infrastructure. */
 export async function prepareInfraOperationAsync(
   request: InfraOperationRequest,
-  operation: 'validate' | 'plan' | 'generate' | 'status' | 'outputs' | 'down' | 'destroy',
+  operation: 'destroy' | 'down' | 'generate' | 'outputs' | 'plan' | 'status' | 'validate',
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraResult<PreparedInfraOperation>> {
   const diagnostics: InfraDiagnostic[] = [];
@@ -39,10 +40,10 @@ export async function prepareInfraOperationAsync(
       diagnostics: [
         ...diagnostics,
         {
-          severity: 'error',
           code: 'infra-provider-selection-changed',
           message:
             'Stored Infra resources use another provider selection. Destroy that environment before applying the new selection.',
+          severity: 'error',
         },
       ],
     };

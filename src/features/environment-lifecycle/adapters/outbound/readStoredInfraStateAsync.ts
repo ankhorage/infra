@@ -1,5 +1,6 @@
-import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 import { promises as fs } from 'fs';
+
+import type { AppEnvironmentId } from '@ankhorage/contracts/environments';
 
 import type { InfraStoredState } from '../../../../types/infraOrchestration.js';
 import { isInfraStoredState } from '../../utils/isInfraStoredState.js';

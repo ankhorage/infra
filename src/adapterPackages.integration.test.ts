@@ -1,5 +1,6 @@
-import type { InfraEnvironmentSpec } from '@ankhorage/contracts/infra';
 import { expect, test } from 'bun:test';
+
+import type { InfraEnvironmentSpec } from '@ankhorage/contracts/infra';
 
 import { createNodeInfraAdapterPackageResolver } from './features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.js';
 import { resolveInfraAdaptersAsync } from './features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.js';
@@ -72,7 +73,7 @@ test('loads every published package in the required provider composition matrix'
 
 function environment(
   compute: 'local',
-  runtime: 'minikube' | 'k3s' | 'docker-compose',
+  runtime: 'docker-compose' | 'k3s' | 'minikube',
 ): InfraEnvironmentSpec {
   if (runtime === 'minikube') {
     return {
@@ -93,11 +94,11 @@ function hydradb(): InfraEnvironmentSpec {
       provider: 'hydradb',
       endpoint: 'https://hydradb.internal.example',
       credentials: {
-        source: 'secret-store',
-        projectId: 'acquisition',
         environment: 'local',
-        ref: 'graph/hydradb',
         key: 'credentials',
+        projectId: 'acquisition',
+        ref: 'graph/hydradb',
+        source: 'secret-store',
       },
       cypherEngine: 'datafusion',
       mutationAtomicity: 'statement',
@@ -119,7 +120,7 @@ function ec2S3(): InfraEnvironmentSpec {
         securityGroupIds: ['sg-0123456789abcdef0'],
         ssh: {
           keyName: 'fixture',
-          credentials: { source: 'control-plane', name: 'AWS_EC2_SSH' },
+          credentials: { name: 'AWS_EC2_SSH', source: 'control-plane' },
           hostKeyFingerprint: 'SHA256:fixture',
           authorizedCidrs: ['203.0.113.0/24'],
         },
@@ -130,7 +131,7 @@ function ec2S3(): InfraEnvironmentSpec {
       provider: 's3',
       bucket: 'fixture-media',
       region: 'eu-central-1',
-      credentials: { source: 'control-plane', name: 'AWS_S3' },
+      credentials: { name: 'AWS_S3', source: 'control-plane' },
     },
   };
 }
@@ -138,8 +139,8 @@ function ec2S3(): InfraEnvironmentSpec {
 function production(withOptionalServices: boolean): InfraEnvironmentSpec {
   return {
     deployment: {
-      compute: { provider: 'hetzner', location: 'nbg1' },
-      runtime: { provider: 'k3s', topology: { servers: 1, agents: 0 } },
+      compute: { location: 'nbg1', provider: 'hetzner' },
+      runtime: { provider: 'k3s', topology: { agents: 0, servers: 1 } },
     },
     database: { provider: 'supabase' },
     ...(withOptionalServices

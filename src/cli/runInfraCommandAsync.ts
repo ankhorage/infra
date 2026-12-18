@@ -35,7 +35,7 @@ export async function runInfraCommandAsync(
 function parseCommandArguments(
   commandDefinition: InfraCommandDefinition,
   argv: readonly string[],
-): ParsedInfraArguments | null {
+): null | ParsedInfraArguments {
   if (argv.length === 1 && isHelpToken(argv.at(0))) return null;
   let projectId: string | undefined;
   let environment: ParsedInfraArguments['environment'];

@@ -1,5 +1,6 @@
-import type { InfraWorkloadSpec } from '@ankhorage/contracts/infra';
 import { describe, expect, it } from 'bun:test';
+
+import type { InfraWorkloadSpec } from '@ankhorage/contracts/infra';
 
 import { validateInfraWorkloadGraph } from './features/environment-lifecycle/domain/validateInfraWorkloadGraph.js';
 

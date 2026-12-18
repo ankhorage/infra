@@ -8,6 +8,7 @@ import type {
 } from '../../../../types/starterInfrastructure.js';
 import { resolveProjectFile } from '../../../environment-lifecycle/utils/resolveProjectFile.js';
 import { planStarterInfrastructure } from '../../domain/planStarterInfrastructure.js';
+
 import { resolveBunPackageVersionAsync } from './resolveBunPackageVersionAsync.js';
 
 const standaloneManifestFile = 'ankh.infra.json';

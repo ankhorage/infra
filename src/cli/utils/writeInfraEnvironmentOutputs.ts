@@ -19,6 +19,6 @@ export function writeInfraEnvironmentOutputs(
 }
 
 /*** Quote one scalar value for portable shell environment consumption. */
-function quoteEnvironmentValue(value: string | number | boolean): string {
+function quoteEnvironmentValue(value: boolean | number | string): string {
   return `'${String(value).replaceAll("'", "'\\''")}'`;
 }

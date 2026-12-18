@@ -1,5 +1,6 @@
-import { isCapability } from '@ankhorage/capability';
 import { describe, expect, test } from 'bun:test';
+
+import { isCapability } from '@ankhorage/capability';
 
 import { CAPABILITIES } from './index.js';
 

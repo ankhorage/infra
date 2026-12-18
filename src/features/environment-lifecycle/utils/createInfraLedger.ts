@@ -8,11 +8,11 @@ import type {
 
 /*** Create deterministic serializable lifecycle state without resolved credential or secret values. */
 export function createInfraLedger(input: {
-  readonly projectId: string;
   readonly environment: InfraLedger['environment'];
-  readonly targets: readonly InfraComputeTarget[];
-  readonly resources: readonly InfraOwnedResource[];
   readonly outputs: readonly InfraOutput[];
+  readonly projectId: string;
+  readonly resources: readonly InfraOwnedResource[];
+  readonly targets: readonly InfraComputeTarget[];
   readonly artifacts?: readonly InfraGeneratedArtifact[];
   readonly previous?: InfraLedger;
 }): InfraLedger {
