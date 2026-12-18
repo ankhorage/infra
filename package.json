@@ -1,6 +1,6 @@
 {
   "name": "@ankhorage/infra",
-  "version": "7.8.2",
+  "version": "7.9.0",
   "description": "Project-aware infrastructure generation library and executable Ankh provider for Ankhorage.",
   "keywords": [
     "ankhorage",
