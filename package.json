@@ -225,14 +225,14 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.23",
+    "@ankhorage/ankh": "^0.13.30",
     "@ankhorage/capability": "^0.2.3",
     "@ankhorage/contracts": "^29.11.0",
     "@ankhorage/db-postgres": "^0.3.0",
     "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.18.8",
+    "@ankhorage/devtools": "^3.4.6",
     "@ankhorage/infra-cerbos": "^1.0.1",
     "@ankhorage/infra-docker-compose": "^0.5.7",
     "@ankhorage/infra-ec2": "^0.3.1",
