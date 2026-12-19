@@ -31,11 +31,11 @@
     "url": "https://github.com/ankhorage/infra/issues"
   },
   "type": "module",
-  "packageManager": "bun@1.4.5",
   "publishConfig": {
     "access": "public"
   },
   "sideEffects": false,
+  "packageManager": "bun@1.4.5",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -205,24 +205,25 @@
   },
   "scripts": {
     "build": "rm -rf dist tsconfig.tsbuildinfo && bun x tsc -p tsconfig.json",
-    "changeset": "ankhorage-changeset",
-    "changeset:status": "ankhorage-changeset status --since=origin/main",
     "check-types": "bun run typecheck",
+    "devtools:changeset:create": "ankh devtools changeset create",
+    "devtools:changeset:status": "ankh devtools changeset status",
+    "devtools:changeset:version": "ankh devtools changeset version",
+    "devtools:fallow:check": "ankh devtools fallow check",
+    "devtools:format:apply": "ankh devtools format apply",
+    "devtools:format:check": "ankh devtools format check",
+    "devtools:knip:check": "ankh devtools knip check",
+    "devtools:lint:apply": "ankh devtools lint apply",
+    "devtools:lint:check": "ankh devtools lint check",
     "docs": "paradox",
-    "format": "ankhorage-prettier --write .",
-    "format:check": "ankhorage-prettier --check .",
-    "knip:check": "ankhorage-knip",
     "knip:test": "bun run knip:check",
-    "lint": "ankhorage-eslint . --max-warnings=0",
-    "lint:fix": "ankhorage-eslint . --fix --max-warnings=0",
     "prepack": "bun run build",
     "test": "bun test src",
     "test:e2e": "ANKH_INFRA_COMPOSITION_E2E=1 bun test src/infraComposition.integration.test.ts",
     "test:e2e:docker-compose-providers": "ANKH_INFRA_DOCKER_COMPOSE_PROVIDERS_E2E=1 bun test src/localDockerComposeProviders.integration.test.ts",
     "test:e2e:minikube-supabase": "ANKH_INFRA_MINIKUBE_SUPABASE_E2E=1 bun test src/localMinikubeSupabase.integration.test.ts",
     "test:e2e:minikube-supabase-recovery": "ANKH_INFRA_MINIKUBE_SUPABASE_RECOVERY_E2E=1 bun test src/localMinikubeSupabaseRecovery.integration.test.ts",
-    "typecheck": "bun x tsc --noEmit -p tsconfig.json",
-    "version-packages": "ankhorage-changeset version"
+    "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@ankhorage/ankh": "^0.13.23",
@@ -246,8 +247,8 @@
     "@ankhorage/infra-supabase": "^0.6.4",
     "@ankhorage/infra-supabase-vault": "^0.2.2",
     "@ankhorage/paradox": "^0.7.7",
-    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
+    "@types/bun": "^1.4.5",
     "typescript": "^6.0.3"
   }
 }
