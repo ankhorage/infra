@@ -232,7 +232,7 @@
     "@ankhorage/utility": "^1.14.0"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^2.18.8",
+    "@ankhorage/devtools": "^3.4.65",
     "@ankhorage/infra-cerbos": "^1.0.1",
     "@ankhorage/infra-docker-compose": "^0.5.7",
     "@ankhorage/infra-ec2": "^0.3.1",
