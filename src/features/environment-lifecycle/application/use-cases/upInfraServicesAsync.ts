@@ -34,8 +34,8 @@ import { resolveInfraServerlessAdaptersAsync } from './resolveInfraServerlessAda
 
 /***
  * Provision only the selected services of one environment. Compute, runtime and hosting are never
- * validated, created or deployed, and their recorded ownership stays untouched. A serverless
- * environment also verifies its declared collections. Services that need runtime workloads are
+ * validated, created or deployed, and their recorded ownership stays untouched. Declared
+ * collections are verified after their database service. Services that need runtime workloads are
  * refused before any mutation.
  */
 export async function upInfraServicesAsync(
@@ -44,7 +44,7 @@ export async function upInfraServicesAsync(
 ): Promise<InfraUpOperationResult> {
   const selected = await selectServicesAsync(request, dependencies);
   if (!selected.ok) return selected;
-  const { environment, serverless, services } = selected.value;
+  const { environment, services } = selected.value;
   const context = createInfraExecutionContext(request, environment, dependencies);
   const diagnostics: InfraDiagnostic[] = [...selected.diagnostics];
   for (const service of services) {
@@ -88,15 +88,13 @@ export async function upInfraServicesAsync(
     outputs.push(...result.value.outputs);
     diagnostics.push(...result.diagnostics);
   }
-  if (serverless) {
-    const collections = await provisionInfraCollectionsAsync(
-      request.dataSources,
-      context,
-      dependencies.adapterResolver,
-    );
-    if (!collections.ok) return fail(collections);
-    diagnostics.push(...collections.diagnostics);
-  }
+  const collections = await provisionInfraCollectionsAsync(
+    request.dataSources,
+    context,
+    dependencies.adapterResolver,
+  );
+  if (!collections.ok) return fail(collections);
+  diagnostics.push(...collections.diagnostics);
   return {
     ok: true,
     value: createResult(request, environment.id, reconciled, resources, outputs),
@@ -106,7 +104,6 @@ export async function upInfraServicesAsync(
 
 interface SelectedServices {
   readonly environment: ResolvedInfraEnvironment;
-  readonly serverless: boolean;
   readonly services: readonly InfraServiceAdapter[];
 }
 
@@ -143,7 +140,7 @@ async function selectServicesAsync(
   return adapters.ok
     ? {
         ok: true,
-        value: { environment: environment.value, serverless, services: adapters.value.services },
+        value: { environment: environment.value, services: adapters.value.services },
         diagnostics: [...environment.diagnostics, ...adapters.diagnostics],
       }
     : appendInfraFailure([...environment.diagnostics], adapters);
