@@ -42,6 +42,7 @@ function parseCommandArguments(
   let format: ParsedInfraArguments['format'] = 'human';
   let confirmation: string | undefined;
   const deleteResources: string[] = [];
+  let servicesOnly = false;
   for (let index = 0; index < argv.length; index += 1) {
     const token = argv.at(index);
     if (token === '--environment') {
@@ -52,6 +53,8 @@ function parseCommandArguments(
       confirmation = readOptionValue(argv, ++index, token);
     } else if (token === '--delete-resource') {
       deleteResources.push(readOptionValue(argv, ++index, token));
+    } else if (token === '--services-only') {
+      servicesOnly = true;
     } else if (token?.startsWith('-') === true) {
       throw new Error(`Unknown Infra ${commandDefinition.standaloneName} option: ${token}`);
     } else if (projectId === undefined && token !== undefined) {
@@ -68,7 +71,10 @@ function parseCommandArguments(
   if (commandDefinition.standaloneName === 'destroy' && environment === undefined) {
     throw new Error('Infra destroy requires --environment <local|preview|production>.');
   }
-  return { projectId, environment, format, confirmation, deleteResources };
+  if (servicesOnly && commandDefinition.standaloneName !== 'up') {
+    throw new Error('--services-only is supported only by Infra up.');
+  }
+  return { projectId, environment, format, confirmation, deleteResources, servicesOnly };
 }
 
 /*** Parse one environment identifier against the canonical closed set. */
@@ -93,12 +99,13 @@ function readOptionValue(argv: readonly string[], index: number, option: string)
 
 /*** Render command-specific standalone and provider usage. */
 function renderCommandHelp(commandDefinition: InfraCommandDefinition): string {
+  const flags = commandDefinition.standaloneName === 'up' ? ' [--services-only]' : '';
   return [
     commandDefinition.summary,
     '',
     'Usage:',
-    `  ankhorage-infra ${commandDefinition.standaloneName} [project] [--environment <environment>]`,
-    `  ankh ${INFRA_COMMAND_CATEGORY} ${commandDefinition.path.join(' ')} [project] [--environment <environment>]`,
+    `  ankhorage-infra ${commandDefinition.standaloneName} [project] [--environment <environment>]${flags}`,
+    `  ankh ${INFRA_COMMAND_CATEGORY} ${commandDefinition.path.join(' ')} [project] [--environment <environment>]${flags}`,
     '',
   ].join('\n');
 }

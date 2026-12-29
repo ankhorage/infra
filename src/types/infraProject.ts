@@ -39,6 +39,8 @@ export interface ProjectInfraOperationRequest {
   readonly executionEnvironment?: Readonly<Record<string, string | undefined>>;
   /** Project-relative built Worker entry for serverless environments. */
   readonly serverlessEntry?: string;
+  /** `up` only: provision services without compute, runtime or a Worker deployment. */
+  readonly servicesOnly?: boolean;
   readonly signal?: AbortSignal;
 }
 

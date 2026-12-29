@@ -92,6 +92,8 @@ export interface InfraOperationRequest {
   readonly previousDesired?: InfraEnvironmentSpec;
   /** Project-relative built Worker entry for serverless environments; defaults to the canonical build output. */
   readonly serverlessEntry?: string;
+  /** `up` only: provision services and leave compute, runtime and hosting untouched. */
+  readonly servicesOnly?: boolean;
   readonly signal?: AbortSignal;
 }
 

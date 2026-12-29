@@ -153,6 +153,7 @@ async function prepareProjectOperationAsync(
       environment: request.environment,
       ...(state === null ? {} : { previous: state.ledger, previousDesired: state.desired }),
       ...(request.signal === undefined ? {} : { signal: request.signal }),
+      ...(request.servicesOnly === undefined ? {} : { servicesOnly: request.servicesOnly }),
       ...(request.serverlessEntry === undefined
         ? {}
         : { serverlessEntry: request.serverlessEntry }),
