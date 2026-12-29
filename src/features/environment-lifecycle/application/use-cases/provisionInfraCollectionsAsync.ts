@@ -29,10 +29,12 @@ interface CollectionDataSource {
 /***
  * Provision the declared data source collections through the published database administration
  * adapter and accept only verified `created` or `compatible` outcomes. The connection string comes
- * from the `DATABASE_URL` credential reference the selected Worker environment declares, so
- * provisioning addresses the database the activated Worker uses. Exactly one explicit PostgreSQL
- * data source on a Neon environment is supported; every other configuration, incompatible
- * collection or unverified result fails without any schema change.
+ * from the credential reference the selected environment explicitly declares: a Worker's
+ * `DATABASE_URL` secret, otherwise the Neon database connection. Each environment therefore
+ * provisions only its own database. Exactly one explicit PostgreSQL data source on a Neon
+ * environment is supported; every other configuration, incompatible collection or unverified
+ * result fails without any schema change. Compute-bound environments on another database are not
+ * provisioned by Infra and are left untouched.
  */
 export async function provisionInfraCollectionsAsync(
   dataSources: DataSourceRegistry | undefined,
@@ -40,7 +42,10 @@ export async function provisionInfraCollectionsAsync(
   resolver: InfraAdapterPackageResolver,
 ): Promise<InfraResult<null>> {
   const sources = selectCollectionDataSources(dataSources);
-  if (sources.length === 0) return { ok: true, value: null, diagnostics: [] };
+  const computeBound = context.desired.deployment.compute !== undefined;
+  if (sources.length === 0 || (computeBound && context.desired.database?.provider !== 'neon')) {
+    return { ok: true, value: null, diagnostics: [] };
+  }
   if (context.desired.database?.provider !== 'neon') {
     return createInfraFailure(
       'infra-collection-database-unsupported',
@@ -98,15 +103,16 @@ async function provisionSourceAsync(
   }
 }
 
-/*** Read the `DATABASE_URL` credential reference the Worker environment explicitly declares. */
+/*** Read the connection credential reference the selected environment explicitly declares. */
 function selectDatabaseUrlReference(
   context: InfraExecutionContext,
 ): InfraControlPlaneCredentialRef | undefined {
-  const { runtime } = context.desired.deployment;
-  return runtime.provider === 'workers' ? runtime.secrets?.DATABASE_URL : undefined;
+  const { database, deployment } = context.desired;
+  if (deployment.runtime.provider === 'workers') return deployment.runtime.secrets?.DATABASE_URL;
+  return database?.provider === 'neon' ? database.connection?.credentials : undefined;
 }
 
-/*** Resolve the Worker's `DATABASE_URL` reference through the control-plane credential port. */
+/*** Resolve the declared connection reference through the control-plane credential port. */
 async function resolveConnectionStringAsync(
   source: CollectionDataSource,
   context: InfraExecutionContext,
@@ -115,7 +121,9 @@ async function resolveConnectionStringAsync(
   if (reference === undefined) {
     return createInfraFailure(
       'infra-collection-credential-missing',
-      `Data source ${source.id} declares collections but the Worker environment declares no DATABASE_URL secret.`,
+      context.desired.deployment.compute === undefined
+        ? `Data source ${source.id} declares collections but the Worker environment declares no DATABASE_URL secret.`
+        : `Data source ${source.id} declares collections but the environment declares no database.connection.credentials reference.`,
     );
   }
   const bundle = await context.credentials.resolveAsync(reference);
@@ -125,7 +133,7 @@ async function resolveConnectionStringAsync(
     ? { ok: true, value, diagnostics: [] }
     : createInfraFailure(
         'infra-collection-credential-unavailable',
-        `The DATABASE_URL credential for data source ${source.id} does not contain a connection string.`,
+        `Credential ${reference.name} for data source ${source.id} does not contain a connection string.`,
       );
 }
 

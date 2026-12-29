@@ -25,12 +25,17 @@ import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { prepareInfraServicesAsync } from './prepareInfraServicesAsync.js';
+import { provisionInfraCollectionsAsync } from './provisionInfraCollectionsAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
 import { upInfraServerlessAsync } from './upInfraServerlessAsync.js';
 import { upInfraServicesAsync } from './upInfraServicesAsync.js';
 import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
 
-/*** Validate and reconcile compute, service preparation, workloads, runtime and services in order. */
+/***
+ * Validate and reconcile compute, service preparation, workloads, runtime and services in order,
+ * then verify declared collections. A failed verification still returns the reconciled state so
+ * its ownership can be recorded.
+ */
 export async function upInfraEnvironmentAsync(
   request: InfraUpRequest,
   dependencies: InfraOrchestrationDependencies,
@@ -124,17 +129,26 @@ export async function upInfraEnvironmentAsync(
     outputs,
     previous: request.previous,
   });
-  return {
-    ok: true,
-    value: {
-      environment: environment.value.id,
-      targets: compute.value.targets,
-      resources,
-      outputs,
-      ledger,
-    },
-    diagnostics,
+  const value = {
+    environment: environment.value.id,
+    targets: compute.value.targets,
+    resources,
+    outputs,
+    ledger,
   };
+  const collections = await provisionInfraCollectionsAsync(
+    request.dataSources,
+    context,
+    dependencies.adapterResolver,
+  );
+  if (!collections.ok) {
+    return {
+      ok: false,
+      diagnostics: [...diagnostics, ...collections.diagnostics],
+      partial: value,
+    };
+  }
+  return { ok: true, value, diagnostics: [...diagnostics, ...collections.diagnostics] };
 }
 
 /*** Reconcile service-owned external state after its runtime workloads expose outputs. */
