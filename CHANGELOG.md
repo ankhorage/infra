@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.11.0
+
+### Minor Changes
+
+- 25fb079: Provision declared PostgreSQL collections for compute-bound Neon environments, such as a local Minikube environment, during `up` and `up --services-only`. The environment declares its connection string in `database.connection.credentials`; an environment with collections but without that reference now fails instead of skipping them.
+
 ## 7.10.1
 
 ### Patch Changes
