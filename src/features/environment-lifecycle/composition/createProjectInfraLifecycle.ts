@@ -44,16 +44,17 @@ export function createProjectInfraLifecycle(
     async upAsync(request) {
       const prepared = await prepareProjectOperationAsync(request, services);
       const result = await services.operations.up(prepared.operation, prepared.dependencies);
-      if (!result.ok) return result;
+      const provisioned = result.ok ? result.value : result.partial;
+      if (provisioned === undefined) return result;
       await services.writeState(request.projectPath, {
         schemaVersion: 1,
         desired: prepared.desired,
-        ledger: result.value.ledger,
+        ledger: provisioned.ledger,
       });
       await services.writeEnvironmentOutputs(
         request.projectPath,
         request.environment,
-        result.value.outputs,
+        provisioned.outputs,
       );
       return result;
     },

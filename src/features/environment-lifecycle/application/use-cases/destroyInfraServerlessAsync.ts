@@ -17,6 +17,7 @@ import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
+import { ownsInfraAdapterResources } from '../../utils/ownsInfraAdapterResources.js';
 
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
@@ -60,11 +61,16 @@ export async function destroyInfraServerlessAsync(
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];
   const resources: InfraOwnedResource[] = [];
   const outputs: InfraOutput[] = [];
-  const hosting = await adapters.serverless.destroyAsync(context, desired, destroyRequest);
-  if (!hosting.ok) return appendInfraFailure(diagnostics, hosting);
-  resources.push(...hosting.value.resources);
-  outputs.push(...hosting.value.outputs);
-  diagnostics.push(...hosting.diagnostics);
+  if (
+    request.previous === undefined ||
+    ownsInfraAdapterResources(request.previous, adapters.serverless.descriptor.id)
+  ) {
+    const hosting = await adapters.serverless.destroyAsync(context, desired, destroyRequest);
+    if (!hosting.ok) return appendInfraFailure(diagnostics, hosting);
+    resources.push(...hosting.value.resources);
+    outputs.push(...hosting.value.outputs);
+    diagnostics.push(...hosting.diagnostics);
+  }
   for (const service of [...adapters.services].reverse()) {
     const result = await service.destroyAsync(context, destroyRequest);
     if (!result.ok) return appendInfraFailure(diagnostics, result);
