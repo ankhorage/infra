@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v7.9.1",
+      "value": "v7.10.0",
       "color": "cb3837"
     },
     {
@@ -765,6 +765,7 @@
         "src/features/environment-lifecycle/application/use-cases/prepareInfraServicesAsync.ts",
         "src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts",
         "src/features/environment-lifecycle/application/use-cases/upInfraServerlessAsync.ts",
+        "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
         "src/features/environment-lifecycle/application/use-cases/validateInfraAdaptersAsync.ts",
         "src/features/environment-lifecycle/domain/resolveInfraEnvironmentKind.ts",
         "src/features/environment-lifecycle/domain/resolveInfraWorkloadApiComposition.ts",
@@ -794,6 +795,29 @@
       ],
       "exports": [
         "upInfraServerlessAsync"
+      ]
+    },
+    {
+      "path": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/environment-lifecycle/application/use-cases/collectInfraWorkloadsAsync.ts",
+        "src/features/environment-lifecycle/application/use-cases/prepareInfraServicesAsync.ts",
+        "src/features/environment-lifecycle/application/use-cases/provisionInfraCollectionsAsync.ts",
+        "src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts",
+        "src/features/environment-lifecycle/application/use-cases/resolveInfraServerlessAdaptersAsync.ts",
+        "src/features/environment-lifecycle/domain/resolveInfraEnvironmentKind.ts",
+        "src/features/environment-lifecycle/utils/appendInfraFailure.ts",
+        "src/features/environment-lifecycle/utils/createInfraExecutionContext.ts",
+        "src/features/environment-lifecycle/utils/createInfraFailure.ts",
+        "src/features/environment-lifecycle/utils/createInfraLedger.ts",
+        "src/features/environment-lifecycle/utils/hasSameInfraProviderSelection.ts",
+        "src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts",
+        "src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts",
+        "src/types/infraOrchestration.ts"
+      ],
+      "exports": [
+        "upInfraServicesAsync"
       ]
     },
     {
@@ -1666,7 +1690,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 98,
+        "line": 100,
         "column": 1
       },
       "exportPaths": [
@@ -1739,6 +1763,13 @@
           "description": null
         },
         {
+          "name": "servicesOnly",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "signal",
           "kind": "property",
           "type": "AbortSignal | undefined",
@@ -1759,7 +1790,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 157,
+        "line": 159,
         "column": 1
       },
       "exportPaths": [
@@ -1781,7 +1812,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 152,
+        "line": 154,
         "column": 1
       },
       "exportPaths": [
@@ -1818,7 +1849,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 150,
+        "line": 152,
         "column": 1
       },
       "exportPaths": [
@@ -1840,7 +1871,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 145,
+        "line": 147,
         "column": 1
       },
       "exportPaths": [
@@ -1877,7 +1908,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 134,
+        "line": 136,
         "column": 1
       },
       "exportPaths": [
@@ -1899,7 +1930,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 128,
+        "line": 130,
         "column": 1
       },
       "exportPaths": [
@@ -2002,6 +2033,13 @@
           "description": null
         },
         {
+          "name": "servicesOnly",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
           "name": "signal",
           "kind": "property",
           "type": "AbortSignal | undefined",
@@ -2068,7 +2106,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 143,
+        "line": 145,
         "column": 1
       },
       "exportPaths": [
@@ -2090,7 +2128,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 138,
+        "line": 140,
         "column": 1
       },
       "exportPaths": [
@@ -2127,7 +2165,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 126,
+        "line": 128,
         "column": 1
       },
       "exportPaths": [
@@ -2149,7 +2187,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 136,
+        "line": 138,
         "column": 1
       },
       "exportPaths": [
@@ -2215,7 +2253,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 119,
+        "line": 121,
         "column": 1
       },
       "exportPaths": [
@@ -2237,7 +2275,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 109,
+        "line": 111,
         "column": 1
       },
       "exportPaths": [
@@ -2259,7 +2297,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 111,
+        "line": 113,
         "column": 1
       },
       "exportPaths": [
@@ -2317,7 +2355,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 107,
+        "line": 109,
         "column": 1
       },
       "exportPaths": [
@@ -2339,7 +2377,7 @@
       "modulePath": "src/types/infraOrchestration.ts",
       "sourceLocation": {
         "filePath": "src/types/infraOrchestration.ts",
-        "line": 103,
+        "line": 105,
         "column": 1
       },
       "exportPaths": [
@@ -3375,7 +3413,7 @@
       "modulePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       },
       "exportPaths": [
@@ -3576,7 +3614,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 75,
+        "line": 81,
         "column": 1
       }
     },
@@ -3587,7 +3625,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 82,
+        "line": 88,
         "column": 1
       }
     },
@@ -3598,7 +3636,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 88,
+        "line": 94,
         "column": 1
       }
     },
@@ -3609,7 +3647,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 95,
+        "line": 101,
         "column": 1
       }
     },
@@ -3620,7 +3658,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 107,
+        "line": 114,
         "column": 1
       }
     },
@@ -3631,7 +3669,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/runInfraCommandAsync.ts",
-        "line": 112,
+        "line": 119,
         "column": 1
       }
     },
@@ -3653,7 +3691,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/utils/prepareInfraCommandOperationAsync.ts",
-        "line": 51,
+        "line": 52,
         "column": 1
       }
     },
@@ -3664,7 +3702,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/cli/utils/prepareInfraCommandOperationAsync.ts",
-        "line": 61,
+        "line": 62,
         "column": 1
       }
     },
@@ -4753,7 +4791,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -4764,7 +4802,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
-        "line": 139,
+        "line": 141,
         "column": 1
       }
     },
@@ -4809,6 +4847,50 @@
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraServerlessAsync.ts",
         "line": 106,
+        "column": 1
+      }
+    },
+    {
+      "name": "upInfraServicesAsync",
+      "description": "Provision only the selected services of one environment. Compute, runtime and hosting are never\nvalidated, created or deployed, and their recorded ownership stays untouched. A serverless\nenvironment also verifies its declared collections. Services that need runtime workloads are\nrefused before any mutation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "fail",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "line": 76,
+        "column": 9
+      }
+    },
+    {
+      "name": "selectServicesAsync",
+      "description": "Resolve the environment and its service adapters, refusing a changed provider selection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "createResult",
+      "description": "Combine reconciled service state with untouched prior ownership, targets and outputs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "line": 153,
         "column": 1
       }
     },
@@ -4874,7 +4956,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/composition/createProjectInfraLifecycle.ts",
-        "line": 169,
+        "line": 170,
         "column": 1
       }
     },
@@ -4885,7 +4967,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/composition/createProjectInfraLifecycle.ts",
-        "line": 190,
+        "line": 191,
         "column": 1
       }
     },
@@ -4896,7 +4978,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/environment-lifecycle/composition/createProjectInfraLifecycle.ts",
-        "line": 200,
+        "line": 201,
         "column": 1
       }
     },
@@ -7169,6 +7251,11 @@
       },
       {
         "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts",
         "toPath": "src/features/environment-lifecycle/application/use-cases/validateInfraAdaptersAsync.ts",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts"
       },
@@ -7211,6 +7298,76 @@
         "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServerlessAsync.ts",
         "toPath": "src/features/environment-lifecycle/application/use-cases/provisionInfraCollectionsAsync.ts",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServerlessAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/types/infraOrchestration.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/domain/resolveInfraEnvironmentKind.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/appendInfraFailure.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/createInfraExecutionContext.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/createInfraFailure.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/createInfraLedger.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/hasSameInfraProviderSelection.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/retainUnchangedAdapterOutputs.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/utils/retainUnchangedAdapterResources.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/collectInfraWorkloadsAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/prepareInfraServicesAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/provisionInfraCollectionsAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromPath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts",
+        "toPath": "src/features/environment-lifecycle/application/use-cases/resolveInfraServerlessAdaptersAsync.ts",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
       },
       {
         "fromPath": "src/features/environment-lifecycle/application/use-cases/validateInfraAdaptersAsync.ts",
@@ -9576,6 +9733,12 @@
       },
       {
         "fromSymbol": "upInfraEnvironmentAsync",
+        "toSymbol": "upInfraServicesAsync",
+        "callExpression": "upInfraServicesAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraEnvironmentAsync",
         "toSymbol": "selectsServerlessInfraEnvironment",
         "callExpression": "selectsServerlessInfraEnvironment",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts"
@@ -9735,6 +9898,126 @@
         "toSymbol": "createInfraLedger",
         "callExpression": "createInfraLedger",
         "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServerlessAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "selectServicesAsync",
+        "callExpression": "selectServicesAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "createInfraExecutionContext",
+        "callExpression": "createInfraExecutionContext",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "appendInfraFailure",
+        "callExpression": "appendInfraFailure",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "collectInfraWorkloadsAsync",
+        "callExpression": "collectInfraWorkloadsAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "prepareInfraServicesAsync",
+        "callExpression": "prepareInfraServicesAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "fail",
+        "toSymbol": "createResult",
+        "callExpression": "createResult",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "fail",
+        "callExpression": "fail",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "provisionInfraCollectionsAsync",
+        "callExpression": "provisionInfraCollectionsAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "upInfraServicesAsync",
+        "toSymbol": "createResult",
+        "callExpression": "createResult",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "selectsServerlessInfraEnvironment",
+        "callExpression": "selectsServerlessInfraEnvironment",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "resolveInfraServerlessEnvironment",
+        "callExpression": "resolveInfraServerlessEnvironment",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "resolveInfraComputeEnvironment",
+        "callExpression": "resolveInfraComputeEnvironment",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "hasSameInfraProviderSelection",
+        "callExpression": "hasSameInfraProviderSelection",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "createInfraFailure",
+        "callExpression": "createInfraFailure",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "resolveInfraServerlessAdaptersAsync",
+        "callExpression": "resolveInfraServerlessAdaptersAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "resolveInfraAdaptersAsync",
+        "callExpression": "resolveInfraAdaptersAsync",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "selectServicesAsync",
+        "toSymbol": "appendInfraFailure",
+        "callExpression": "appendInfraFailure",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "createResult",
+        "toSymbol": "retainUnchangedAdapterResources",
+        "callExpression": "retainUnchangedAdapterResources",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "createResult",
+        "toSymbol": "retainUnchangedAdapterOutputs",
+        "callExpression": "retainUnchangedAdapterOutputs",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
+      },
+      {
+        "fromSymbol": "createResult",
+        "toSymbol": "createInfraLedger",
+        "callExpression": "createInfraLedger",
+        "sourcePath": "src/features/environment-lifecycle/application/use-cases/upInfraServicesAsync.ts"
       },
       {
         "fromSymbol": "validateInfraAdaptersAsync",

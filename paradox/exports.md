@@ -129,7 +129,7 @@ Source: `src/features/environment-lifecycle/application/ports/outbound/infraAdap
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:98:1`
+Source: `src/types/infraOrchestration.ts:100:1`
 
 ### Members
 
@@ -144,19 +144,20 @@ Source: `src/types/infraOrchestration.ts:98:1`
 | previousDesired | property | `InfraEnvironmentSpec \| undefined` | no |  |
 | projectId | property | `string` | yes |  |
 | serverlessEntry | property | `string \| undefined` | no |  |
+| servicesOnly | property | `boolean \| undefined` | no |  |
 | signal | property | `AbortSignal \| undefined` | no |  |
 
 ## InfraDestroyOperationResult
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:157:1`
+Source: `src/types/infraOrchestration.ts:159:1`
 
 ## InfraDestroyResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:152:1`
+Source: `src/types/infraOrchestration.ts:154:1`
 
 ### Members
 
@@ -169,13 +170,13 @@ Source: `src/types/infraOrchestration.ts:152:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:150:1`
+Source: `src/types/infraOrchestration.ts:152:1`
 
 ## InfraDownResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:145:1`
+Source: `src/types/infraOrchestration.ts:147:1`
 
 ### Members
 
@@ -188,13 +189,13 @@ Source: `src/types/infraOrchestration.ts:145:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:134:1`
+Source: `src/types/infraOrchestration.ts:136:1`
 
 ## InfraGenerateResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:128:1`
+Source: `src/types/infraOrchestration.ts:130:1`
 
 ### Members
 
@@ -221,6 +222,7 @@ Source: `src/types/infraOrchestration.ts:85:1`
 | previousDesired | property | `InfraEnvironmentSpec \| undefined` | no |  |
 | projectId | property | `string` | yes |  |
 | serverlessEntry | property | `string \| undefined` | no |  |
+| servicesOnly | property | `boolean \| undefined` | no |  |
 | signal | property | `AbortSignal \| undefined` | no |  |
 
 ## InfraOrchestrationDependencies
@@ -241,13 +243,13 @@ Source: `src/types/infraOrchestration.ts:79:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:143:1`
+Source: `src/types/infraOrchestration.ts:145:1`
 
 ## InfraOutputsResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:138:1`
+Source: `src/types/infraOrchestration.ts:140:1`
 
 ### Members
 
@@ -260,13 +262,13 @@ Source: `src/types/infraOrchestration.ts:138:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:126:1`
+Source: `src/types/infraOrchestration.ts:128:1`
 
 ## InfraStatusOperationResult
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:136:1`
+Source: `src/types/infraOrchestration.ts:138:1`
 
 ## InfraStoredState
 
@@ -286,19 +288,19 @@ Source: `src/types/infraOrchestration.ts:65:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:119:1`
+Source: `src/types/infraOrchestration.ts:121:1`
 
 ## InfraUpRequest
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:109:1`
+Source: `src/types/infraOrchestration.ts:111:1`
 
 ## InfraUpResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:111:1`
+Source: `src/types/infraOrchestration.ts:113:1`
 
 ### Members
 
@@ -314,13 +316,13 @@ Source: `src/types/infraOrchestration.ts:111:1`
 
 Kind: `unknown`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:107:1`
+Source: `src/types/infraOrchestration.ts:109:1`
 
 ## InfraValidateResult
 
 Kind: `type`
 Module: `src/types/infraOrchestration.ts`
-Source: `src/types/infraOrchestration.ts:103:1`
+Source: `src/types/infraOrchestration.ts:105:1`
 
 ### Members
 
@@ -648,7 +650,7 @@ Aggregate provider-neutral compute, runtime and service status.
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:33:1`
+Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:34:1`
 
 Validate and reconcile compute, service preparation, workloads, runtime and services in order.
 

@@ -1,5 +1,13 @@
 # @ankhorage/infra
 
+## 7.10.0
+
+### Minor Changes
+
+- b47a286: Add `up --services-only` (and `servicesOnly` on the lifecycle API): provision the selected services
+  of an environment without compute, runtime or Worker deployment. Serverless environments also verify
+  their declared collections; recorded hosting ownership is kept.
+
 ## 7.9.1
 
 ### Patch Changes
