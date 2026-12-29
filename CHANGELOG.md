@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.10.1
+
+### Patch Changes
+
+- c8e10f9: Update dependencies: `@ankhorage/capability`, `@ankhorage/db-postgres`, `@ankhorage/paradox`, `@ankhorage/utility`.
+
 ## 7.10.0
 
 ### Minor Changes
