@@ -44,6 +44,7 @@ export interface ParsedInfraArguments {
   readonly confirmation?: string;
   readonly environment?: AppEnvironmentId;
   readonly projectId?: string;
+  readonly servicesOnly?: boolean;
 }
 
 export interface InfraCommandRunRequest {

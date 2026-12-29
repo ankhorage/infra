@@ -27,6 +27,7 @@ import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { prepareInfraServicesAsync } from './prepareInfraServicesAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
 import { upInfraServerlessAsync } from './upInfraServerlessAsync.js';
+import { upInfraServicesAsync } from './upInfraServicesAsync.js';
 import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
 
 /*** Validate and reconcile compute, service preparation, workloads, runtime and services in order. */
@@ -34,6 +35,7 @@ export async function upInfraEnvironmentAsync(
   request: InfraUpRequest,
   dependencies: InfraOrchestrationDependencies,
 ): Promise<InfraUpOperationResult> {
+  if (request.servicesOnly === true) return upInfraServicesAsync(request, dependencies);
   if (
     selectsServerlessInfraEnvironment({
       manifest: request.manifest,
