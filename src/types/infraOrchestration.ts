@@ -116,7 +116,12 @@ export interface InfraUpResult {
   readonly targets: readonly InfraComputeTarget[];
 }
 
-export type InfraUpOperationResult = InfraResult<InfraUpResult>;
+export type InfraUpOperationResult =
+  | (Extract<InfraResult<InfraUpResult>, { readonly ok: false }> & {
+      /** Service state provisioned before the failure; callers must persist its ownership. */
+      readonly partial?: InfraUpResult;
+    })
+  | Extract<InfraResult<InfraUpResult>, { readonly ok: true }>;
 
 export type InfraPlanOperationResult = InfraResult<InfraPlan>;
 
@@ -156,4 +161,6 @@ export interface PreparedServerlessInfraOperation {
   readonly context: InfraExecutionContext;
   readonly desired: InfraServerlessDesiredState;
   readonly environment: ResolvedInfraEnvironment<ServerlessInfraEnvironmentSpec>;
+  /** First provisioning: hosting can only be validated after services produced their outputs. */
+  readonly hostingValidationDeferred: boolean;
 }

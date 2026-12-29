@@ -9,11 +9,17 @@ import { resolveInfraServerlessEnvironment } from '../../domain/resolveInfraEnvi
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
 import { hasSameInfraProviderSelection } from '../../utils/hasSameInfraProviderSelection.js';
+import { ownsInfraAdapterResources } from '../../utils/ownsInfraAdapterResources.js';
 import { resolveInfraServerlessArtifact } from '../../utils/resolveInfraServerlessArtifact.js';
 
 import { resolveInfraServerlessAdaptersAsync } from './resolveInfraServerlessAdaptersAsync.js';
 
-/*** Resolve and validate one serverless operation without creating, updating or deleting anything. */
+/***
+ * Resolve and validate one serverless operation without creating, updating or deleting anything.
+ * During first provisioning, while a selected service owns nothing and hosting was never deployed,
+ * the hosting build and secrets cannot exist yet: `up` validates hosting after services, and other
+ * operations report the findings as warnings.
+ */
 export async function prepareInfraServerlessOperationAsync(
   request: InfraOperationRequest,
   operation: 'destroy' | 'down' | 'generate' | 'plan' | 'status' | 'up' | 'validate',
@@ -59,12 +65,46 @@ export async function prepareInfraServerlessOperationAsync(
     if (!validation.ok) return appendInfraFailure(diagnostics, validation);
     diagnostics.push(...validation.diagnostics);
   }
-  const serverless = await adapters.value.serverless.validateAsync(context, desired);
-  if (!serverless.ok) return appendInfraFailure(diagnostics, serverless);
-  diagnostics.push(...serverless.diagnostics);
-  return {
-    ok: true,
-    value: { environment: environment.value, context, adapters: adapters.value, desired },
-    diagnostics,
+  const hostingOwned = ownsInfraAdapterResources(
+    request.previous,
+    adapters.value.serverless.descriptor.id,
+  );
+  const hostingValidationDeferred =
+    !hostingOwned &&
+    adapters.value.services.some(
+      ({ descriptor }) => !ownsInfraAdapterResources(request.previous, descriptor.id),
+    );
+  const value = {
+    environment: environment.value,
+    context,
+    adapters: adapters.value,
+    desired,
+    hostingValidationDeferred,
   };
+  // Nothing of a never-deployed hosting provider can be destroyed, so no build is required.
+  const hostingAbsent = request.previous !== undefined && !hostingOwned;
+  if (
+    (operation === 'up' && hostingValidationDeferred) ||
+    (operation === 'destroy' && hostingAbsent)
+  )
+    return { ok: true, value, diagnostics };
+  const serverless = await adapters.value.serverless.validateAsync(context, desired);
+  if (serverless.ok) {
+    diagnostics.push(...serverless.diagnostics);
+    return { ok: true, value, diagnostics };
+  }
+  if (!hostingValidationDeferred) return appendInfraFailure(diagnostics, serverless);
+  diagnostics.push(
+    ...serverless.diagnostics.map((diagnostic) => ({
+      ...diagnostic,
+      severity: 'warning' as const,
+    })),
+    {
+      severity: 'info',
+      code: 'infra-serverless-validation-deferred',
+      message:
+        'Hosting validation is enforced by up after services are provisioned and their outputs exist.',
+    },
+  );
+  return { ok: true, value, diagnostics };
 }
