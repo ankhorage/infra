@@ -5,7 +5,7 @@
     "": {
       "name": "@ankhorage/infra",
       "dependencies": {
-        "@ankhorage/ankh": "^0.13.63",
+        "@ankhorage/ankh": "^0.13.64",
         "@ankhorage/capability": "^0.2.4",
         "@ankhorage/contracts": "^31.14.0",
         "@ankhorage/db-postgres": "^0.4.0",
@@ -35,7 +35,7 @@
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
 
-    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.63", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/contracts": "^31.12.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-enYgFrMc+BEBUCzWz5rlBYvVfXP9GL2HuYIykBG/y2BGi2CDuvtg+la+tnElDmFqoppTbsq+cj5uHoB9S3U1KA=="],
+    "@ankhorage/ankh": ["@ankhorage/ankh@0.13.64", "", { "dependencies": { "@ankhorage/capability": "^0.2.4", "@ankhorage/contracts": "^31.13.0", "yaml": "^2.9.1" }, "bin": { "ankh": "dist/bin.js" } }, "sha512-Tvs8MCTTxN3XEzSFLedVaY1OKKGNkJ60JKLJqwVHVP0ah3Mi0ym1/M+ulMkQjTq6ffKSrhLc3+z0tuwYwkaZbA=="],
 
     "@ankhorage/api": ["@ankhorage/api@0.8.0", "", { "dependencies": { "@ankhorage/capability": "^0.2.1", "@ankhorage/contracts": "^26.10.0" } }, "sha512-Z6csqloVFBHcUJr4HwsS7VBVyPWJqsQc8vV+wVI8/arAr1yhzIAMfLA6sKH3yt3l2lOU01cKn7xBCZwu7i7lCg=="],
 
