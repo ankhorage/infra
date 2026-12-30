@@ -1,9 +1,8 @@
+import { expect, it } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-
-import { expect, it } from 'bun:test';
 
 import type { InfraControlPlaneCredentialRef } from '@ankhorage/contracts/infra';
 

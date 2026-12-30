@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { promises as fs } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import type { InfraEnvironmentSpec, InfraLedger, InfraResult } from '@ankhorage/contracts/infra';
 

@@ -14,14 +14,21 @@ export async function resolveInfraProjectAsync(options: {
   if (workspaceRoot === null) {
     const projectPath = await findStandaloneProjectRoot(options.cwd);
     if (projectPath === null) {
-      throw new Error(`Could not find an Ankh workspace root or app manifest from cwd: ${options.cwd}`);
+      throw new Error(
+        `Could not find an Ankh workspace root or app manifest from cwd: ${options.cwd}`,
+      );
     }
 
     const manifestPath = path.join(projectPath, 'ankh.config.json');
     const manifest = await readProjectManifest(manifestPath);
     const projectId = validateExplicitProjectId(manifest.metadata.slug);
-    if (options.projectId !== undefined && validateExplicitProjectId(options.projectId) !== projectId) {
-      throw new Error(`Project '${options.projectId}' does not match app manifest identity '${projectId}'.`);
+    if (
+      options.projectId !== undefined &&
+      validateExplicitProjectId(options.projectId) !== projectId
+    ) {
+      throw new Error(
+        `Project '${options.projectId}' does not match app manifest identity '${projectId}'.`,
+      );
     }
 
     return {
