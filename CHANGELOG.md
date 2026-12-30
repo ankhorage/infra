@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.11.2
+
+### Patch Changes
+
+- eaaa247: Update dependencies: `@ankhorage/utility`.
+
 ## 7.11.1
 
 ### Patch Changes
