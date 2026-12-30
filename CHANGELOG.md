@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.11.1
+
+### Patch Changes
+
+- c443319: Update dependencies: `@ankhorage/db-postgres`.
+
 ## 7.11.0
 
 ### Minor Changes
