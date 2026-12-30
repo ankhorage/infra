@@ -5,7 +5,7 @@ import path from 'path';
 import { afterEach, describe, expect, test } from 'bun:test';
 
 import { resolveInfraProjectAsync } from './features/environment-lifecycle/adapters/outbound/resolveInfraProjectAsync.js';
-import { createWorkspaceFixture } from './testSupport.js';
+import { createAppManifest, createWorkspaceFixture } from './testSupport.js';
 
 const temporaryPaths = new Set<string>();
 
@@ -17,6 +17,25 @@ afterEach(async () => {
 });
 
 describe('project resolution', () => {
+  test('resolves a standalone app from its manifest identity', async () => {
+    const rootPath = await fs.mkdtemp(path.join(os.tmpdir(), 'infra-standalone-'));
+    const nestedPath = path.join(rootPath, 'src');
+    temporaryPaths.add(rootPath);
+    await fs.mkdir(nestedPath);
+    await fs.writeFile(
+      path.join(rootPath, 'ankh.config.json'),
+      JSON.stringify(createAppManifest('canonical-app')),
+    );
+
+    const resolved = await resolveInfraProjectAsync({ cwd: nestedPath });
+    expect(resolved.projectId).toBe('canonical-app');
+    expect(resolved.projectPath).toBe(rootPath);
+    expect(resolved.manifestPath).toBe(path.join(rootPath, 'ankh.config.json'));
+    expect(
+      await captureError(resolveInfraProjectAsync({ cwd: rootPath, projectId: 'other-app' })),
+    ).toContain('does not match app manifest identity');
+  });
+
   test('resolves explicit and cwd-inferred projects with canonical manifests', async () => {
     const fixture = await createWorkspaceFixture();
     temporaryPaths.add(fixture.rootPath);

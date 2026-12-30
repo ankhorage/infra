@@ -5,14 +5,33 @@ import { type AppManifest, isAppManifest } from '@ankhorage/contracts';
 
 import type { ResolvedInfraProject } from '../../../../types/infraProject.js';
 
-/*** Resolve one manifest-backed Infra project from the workspace and optional project selector. */
+/*** Resolve a manifest-backed Infra project from a workspace or standalone app. */
 export async function resolveInfraProjectAsync(options: {
   readonly cwd: string;
   readonly projectId?: string;
 }): Promise<ResolvedInfraProject> {
   const workspaceRoot = await findWorkspaceRoot(options.cwd);
   if (workspaceRoot === null) {
-    throw new Error(`Could not find an Ankh workspace root from cwd: ${options.cwd}`);
+    const projectPath = await findStandaloneProjectRoot(options.cwd);
+    if (projectPath === null) {
+      throw new Error(`Could not find an Ankh workspace root or app manifest from cwd: ${options.cwd}`);
+    }
+
+    const manifestPath = path.join(projectPath, 'ankh.config.json');
+    const manifest = await readProjectManifest(manifestPath);
+    const projectId = validateExplicitProjectId(manifest.metadata.slug);
+    if (options.projectId !== undefined && validateExplicitProjectId(options.projectId) !== projectId) {
+      throw new Error(`Project '${options.projectId}' does not match app manifest identity '${projectId}'.`);
+    }
+
+    return {
+      appsRoot: projectPath,
+      manifest,
+      manifestPath,
+      projectId,
+      projectPath,
+      workspaceRoot: projectPath,
+    };
   }
 
   const appsRoot = path.join(workspaceRoot, 'apps');
@@ -42,6 +61,19 @@ export async function resolveInfraProjectAsync(options: {
     projectPath,
     workspaceRoot,
   };
+}
+
+/*** Find the nearest standalone application manifest above the current directory. */
+async function findStandaloneProjectRoot(startPath: string): Promise<null | string> {
+  let currentPath = path.resolve(startPath);
+
+  for (;;) {
+    if (await pathExists(path.join(currentPath, 'ankh.config.json'))) return currentPath;
+
+    const parentPath = path.dirname(currentPath);
+    if (parentPath === currentPath) return null;
+    currentPath = parentPath;
+  }
 }
 
 function resolveProjectPath(appsRoot: string, projectId: string): string {
