@@ -45,7 +45,7 @@ Load only a catalog-selected package through the host module resolver.
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts:24:1`
+Source: `src/features/environment-lifecycle/application/use-cases/destroyInfraEnvironmentAsync.ts:18:1`
 
 Destroy exact owned resources in reverse dependency order behind explicit scope confirmation.
 
@@ -463,7 +463,7 @@ Source: `src/types/infraOrchestration.ts:39:1`
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts:27:1`
+Source: `src/features/environment-lifecycle/application/use-cases/resolveInfraAdaptersAsync.ts:24:1`
 
 Resolve exactly the selected provider packages and validate their public adapter boundaries.
 
@@ -635,7 +635,7 @@ Source: `src/types/starterInfrastructure.ts:38:1`
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts:15:1`
+Source: `src/features/environment-lifecycle/application/use-cases/statusInfraEnvironmentAsync.ts:16:1`
 
 Aggregate provider-neutral compute, runtime and service status.
 
@@ -650,7 +650,7 @@ Aggregate provider-neutral compute, runtime and service status.
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts`
-Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:39:1`
+Source: `src/features/environment-lifecycle/application/use-cases/upInfraEnvironmentAsync.ts:35:1`
 
 Validate and reconcile compute, service preparation, workloads, runtime and services in order,
 then verify declared collections. A failed verification still returns the reconciled state so

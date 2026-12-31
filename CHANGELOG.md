@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.11.3
+
+### Patch Changes
+
+- 86b1670: Resolve standalone app infrastructure projects from their root manifest identity and update Ankhorage dependencies.
+
 ## 7.11.2
 
 ### Patch Changes
