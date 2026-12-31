@@ -1,9 +1,7 @@
 import type { Capability } from '@ankhorage/contracts/capability';
 
 import type { InfraCommandDefinition } from '../../types/infraCli.js';
-import { prepareInfraCommandOperationAsync } from '../utils/prepareInfraCommandOperationAsync.js';
-import { requireInfraSuccess } from '../utils/requireInfraSuccess.js';
-import { writeInfraStructured } from '../utils/writeInfraStructured.js';
+import { runInfraReadCommandAsync } from '../utils/runInfraReadCommandAsync.js';
 
 /*** Define provider-neutral environment status aggregation. */
 export const status = {
@@ -12,10 +10,6 @@ export const status = {
   capability: 'infra.status' satisfies Capability['id'],
   summary: 'Aggregate provider-neutral environment status.',
   async run(request, services) {
-    const operation = await prepareInfraCommandOperationAsync(request, services);
-    const result = await services.operations.status(operation.operation, operation.dependencies);
-    requireInfraSuccess(result, request.context);
-    writeInfraStructured(request.context, request.arguments.format, result.value);
-    return { exitCode: 0 };
+    return runInfraReadCommandAsync(request, services, 'status');
   },
 } as const satisfies InfraCommandDefinition;

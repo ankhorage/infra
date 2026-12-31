@@ -1,9 +1,8 @@
+import { expect, test } from 'bun:test';
 import { createHmac } from 'node:crypto';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { expect, test } from 'bun:test';
 
 import type {
   InfraControlPlaneCredentialRef,

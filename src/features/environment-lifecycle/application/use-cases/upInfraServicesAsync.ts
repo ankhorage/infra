@@ -28,7 +28,7 @@ import { retainUnchangedAdapterResources } from '../../utils/retainUnchangedAdap
 
 import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
 import { prepareInfraServicesAsync } from './prepareInfraServicesAsync.js';
-import { provisionInfraCollectionsAsync } from './provisionInfraCollectionsAsync.js';
+import { reconcileInfraServicesAsync } from './reconcileInfraServicesAsync.js';
 import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
 import { resolveInfraServerlessAdaptersAsync } from './resolveInfraServerlessAdaptersAsync.js';
 
@@ -70,31 +70,17 @@ export async function upInfraServicesAsync(
   const preparation = await prepareInfraServicesAsync(context, services);
   if (!preparation.ok) return appendInfraFailure(diagnostics, preparation);
   diagnostics.push(...preparation.diagnostics);
-  const resources: InfraOwnedResource[] = [];
-  const outputs: InfraOutput[] = [];
-  const reconciled = new Set<string>();
-  const fail = (failure: Parameters<typeof appendInfraFailure>[1]): InfraUpOperationResult => ({
-    ok: false,
-    diagnostics: [...diagnostics, ...failure.diagnostics],
-    ...(reconciled.size === 0
-      ? {}
-      : { partial: createResult(request, environment.id, reconciled, resources, outputs) }),
-  });
-  for (const service of services) {
-    const result = await service.reconcileAsync(context, outputs);
-    if (!result.ok) return fail(result);
-    reconciled.add(service.descriptor.id);
-    resources.push(...result.value.resources);
-    outputs.push(...result.value.outputs);
-    diagnostics.push(...result.diagnostics);
-  }
-  const collections = await provisionInfraCollectionsAsync(
-    request.dataSources,
+  const reconciledServices = await reconcileInfraServicesAsync(
+    request,
+    dependencies,
     context,
-    dependencies.adapterResolver,
+    services,
+    diagnostics,
+    (state) =>
+      createResult(request, environment.id, state.reconciled, state.resources, state.outputs),
   );
-  if (!collections.ok) return fail(collections);
-  diagnostics.push(...collections.diagnostics);
+  if (!reconciledServices.ok) return reconciledServices.failure;
+  const { resources, outputs, reconciled } = reconciledServices.value;
   return {
     ok: true,
     value: createResult(request, environment.id, reconciled, resources, outputs),

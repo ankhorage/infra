@@ -11,3 +11,5 @@ android
 ios
 
 examples/*/*/bun.lock
+.eslintcache
+node_modules/.cache/prettier/.prettier-cache

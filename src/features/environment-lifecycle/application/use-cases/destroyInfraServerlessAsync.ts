@@ -1,23 +1,17 @@
 import type {
-  InfraDestroyRequest,
-  InfraDiagnostic,
-  InfraOutput,
-  InfraOwnedResource,
-} from '@ankhorage/contracts/infra';
-
-import type {
   InfraDestroyOperationRequest,
   InfraDestroyOperationResult,
   InfraDownOperationResult,
   InfraOperationRequest,
   InfraOrchestrationDependencies,
 } from '../../../../types/infraOrchestration.js';
-import { validateInfraDestroyRequest } from '../../domain/validateInfraDestroyRequest.js';
+import { appendInfraAdapterResult } from '../../utils/appendInfraAdapterResult.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
 import { ownsInfraAdapterResources } from '../../utils/ownsInfraAdapterResources.js';
+import { prepareInfraDestroyRequest } from '../../utils/prepareInfraDestroyRequest.js';
 
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
@@ -50,17 +44,9 @@ export async function destroyInfraServerlessAsync(
   const prepared = await prepareInfraServerlessOperationAsync(request, 'destroy', dependencies);
   if (!prepared.ok) return prepared;
   const { adapters, context, desired, environment } = prepared.value;
-  const destroyRequest: InfraDestroyRequest = {
-    projectId: request.projectId,
-    environment: environment.id,
-    confirmation: request.confirmation,
-    persistence: request.persistence,
-  };
-  const safety = validateInfraDestroyRequest(destroyRequest, request.previous?.resources ?? []);
-  if (!safety.ok) return safety;
-  const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];
-  const resources: InfraOwnedResource[] = [];
-  const outputs: InfraOutput[] = [];
+  const destruction = prepareInfraDestroyRequest(request, environment.id, prepared.diagnostics);
+  if (!destruction.ok) return destruction;
+  const { destroyRequest, diagnostics, resources, outputs } = destruction.value;
   if (
     request.previous === undefined ||
     ownsInfraAdapterResources(request.previous, adapters.serverless.descriptor.id)
@@ -74,9 +60,7 @@ export async function destroyInfraServerlessAsync(
   for (const service of [...adapters.services].reverse()) {
     const result = await service.destroyAsync(context, destroyRequest);
     if (!result.ok) return appendInfraFailure(diagnostics, result);
-    resources.push(...result.value.resources);
-    outputs.push(...result.value.outputs);
-    diagnostics.push(...result.diagnostics);
+    appendInfraAdapterResult(result, resources, outputs, diagnostics);
   }
   const remainingResources = mergeInfraResources(resources);
   const remainingOutputs = mergeInfraOutputs(outputs);

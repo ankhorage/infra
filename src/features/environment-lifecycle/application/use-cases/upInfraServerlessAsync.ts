@@ -14,7 +14,7 @@ import { retainUnchangedAdapterOutputs } from '../../utils/retainUnchangedAdapte
 import { retainUnchangedAdapterResources } from '../../utils/retainUnchangedAdapterResources.js';
 
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
-import { provisionInfraCollectionsAsync } from './provisionInfraCollectionsAsync.js';
+import { reconcileInfraServicesAsync } from './reconcileInfraServicesAsync.js';
 
 /***
  * Reconcile services, verify declared collections, then deploy the serverless Worker. A failure
@@ -33,33 +33,30 @@ export async function upInfraServerlessAsync(
     if (!credential.ok) return appendInfraFailure(prepared.diagnostics, credential);
   }
   const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];
-  const resources: InfraOwnedResource[] = [];
-  const outputs: InfraOutput[] = [];
-  const reconciled = new Set<string>();
+  const reconciledServices = await reconcileInfraServicesAsync(
+    request,
+    dependencies,
+    context,
+    adapters.services,
+    diagnostics,
+    (state) =>
+      createPartialResult(
+        request,
+        environment.id,
+        state.reconciled,
+        state.resources,
+        state.outputs,
+      ),
+  );
+  if (!reconciledServices.ok) return reconciledServices.failure;
+  const { resources, outputs, reconciled } = reconciledServices.value;
   const fail = (failure: Parameters<typeof appendInfraFailure>[1]): InfraUpOperationResult => ({
     ok: false,
     diagnostics: [...diagnostics, ...failure.diagnostics],
     ...(reconciled.size === 0
       ? {}
-      : {
-          partial: createPartialResult(request, environment.id, reconciled, resources, outputs),
-        }),
+      : { partial: createPartialResult(request, environment.id, reconciled, resources, outputs) }),
   });
-  for (const service of adapters.services) {
-    const result = await service.reconcileAsync(context, outputs);
-    if (!result.ok) return fail(result);
-    reconciled.add(service.descriptor.id);
-    resources.push(...result.value.resources);
-    outputs.push(...result.value.outputs);
-    diagnostics.push(...result.diagnostics);
-  }
-  const collections = await provisionInfraCollectionsAsync(
-    request.dataSources,
-    context,
-    dependencies.adapterResolver,
-  );
-  if (!collections.ok) return fail(collections);
-  diagnostics.push(...collections.diagnostics);
   const hosting = await deployHostingAsync(prepared.value, outputs);
   if (!hosting.ok) return fail(hosting);
   diagnostics.push(...hosting.diagnostics);

@@ -3,6 +3,7 @@ import type { Capability } from '@ankhorage/contracts/capability';
 import type { InfraCommandDefinition } from '../../types/infraCli.js';
 import { prepareInfraCommandOperationAsync } from '../utils/prepareInfraCommandOperationAsync.js';
 import { requireInfraSuccess } from '../utils/requireInfraSuccess.js';
+import { writeInfraCommandStateAsync } from '../utils/writeInfraCommandStateAsync.js';
 import { writeInfraStructured } from '../utils/writeInfraStructured.js';
 
 /*** Define deterministic review-artifact generation without remote side effects. */
@@ -20,11 +21,7 @@ export const generate = {
       result.value.artifacts,
       operation.state?.ledger,
     );
-    await services.writeState(operation.project.projectPath, {
-      schemaVersion: 1,
-      desired: operation.desired,
-      ledger: result.value.ledger,
-    });
+    await writeInfraCommandStateAsync(services, operation, result.value.ledger);
     writeInfraStructured(request.context, request.arguments.format, {
       environment: result.value.environment,
       ...written,
