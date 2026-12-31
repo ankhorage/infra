@@ -1,21 +1,15 @@
 import type {
-  InfraDestroyRequest,
-  InfraDiagnostic,
-  InfraOutput,
-  InfraOwnedResource,
-} from '@ankhorage/contracts/infra';
-
-import type {
   InfraDestroyOperationRequest,
   InfraDestroyOperationResult,
   InfraOrchestrationDependencies,
 } from '../../../../types/infraOrchestration.js';
 import { selectsServerlessInfraEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
-import { validateInfraDestroyRequest } from '../../domain/validateInfraDestroyRequest.js';
+import { appendInfraAdapterResult } from '../../utils/appendInfraAdapterResult.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 import { mergeInfraOutputs } from '../../utils/mergeInfraOutputs.js';
 import { mergeInfraResources } from '../../utils/mergeInfraResources.js';
+import { prepareInfraDestroyRequest } from '../../utils/prepareInfraDestroyRequest.js';
 
 import { destroyInfraServerlessAsync } from './destroyInfraServerlessAsync.js';
 import { prepareInfraOperationAsync } from './prepareInfraOperationAsync.js';
@@ -35,23 +29,17 @@ export async function destroyInfraEnvironmentAsync(
     return destroyInfraServerlessAsync(request, dependencies);
   const prepared = await prepareInfraOperationAsync(request, 'destroy', dependencies);
   if (!prepared.ok) return prepared;
-  const destroyRequest: InfraDestroyRequest = {
-    projectId: request.projectId,
-    environment: prepared.value.environment.id,
-    confirmation: request.confirmation,
-    persistence: request.persistence,
-  };
-  const safety = validateInfraDestroyRequest(destroyRequest, request.previous?.resources ?? []);
-  if (!safety.ok) return safety;
-  const diagnostics: InfraDiagnostic[] = [...prepared.diagnostics];
-  const resources: InfraOwnedResource[] = [];
-  const outputs: InfraOutput[] = [];
+  const destruction = prepareInfraDestroyRequest(
+    request,
+    prepared.value.environment.id,
+    prepared.diagnostics,
+  );
+  if (!destruction.ok) return destruction;
+  const { destroyRequest, diagnostics, resources, outputs } = destruction.value;
   for (const service of [...prepared.value.adapters.services].reverse()) {
     const result = await service.destroyAsync(prepared.value.context, destroyRequest);
     if (!result.ok) return appendInfraFailure(diagnostics, result);
-    resources.push(...result.value.resources);
-    outputs.push(...result.value.outputs);
-    diagnostics.push(...result.diagnostics);
+    appendInfraAdapterResult(result, resources, outputs, diagnostics);
   }
   let runtimeRetained = false;
   if (prepared.value.runtimeDesired.targets.length > 0) {

@@ -6,15 +6,10 @@ import type {
   PreparedInfraOperation,
 } from '../../../../types/infraOrchestration.js';
 import { resolveInfraComputeEnvironment } from '../../domain/resolveInfraEnvironmentKind.js';
-import { resolveInfraWorkloadApiComposition } from '../../domain/resolveInfraWorkloadApiComposition.js';
-import { validateInfraWorkloadGraph } from '../../domain/validateInfraWorkloadGraph.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
-import { createInfraExecutionContext } from '../../utils/createInfraExecutionContext.js';
 import { hasSameInfraProviderSelection } from '../../utils/hasSameInfraProviderSelection.js';
 
-import { collectInfraWorkloadsAsync } from './collectInfraWorkloadsAsync.js';
-import { resolveInfraAdaptersAsync } from './resolveInfraAdaptersAsync.js';
-import { validateInfraAdaptersAsync } from './validateInfraAdaptersAsync.js';
+import { prepareInfraComputeAsync } from './prepareInfraComputeAsync.js';
 
 /*** Resolve and validate one operation without creating, updating or deleting infrastructure. */
 export async function prepareInfraOperationAsync(
@@ -48,35 +43,11 @@ export async function prepareInfraOperationAsync(
       ],
     };
   }
-  const adapters = await resolveInfraAdaptersAsync(
-    environment.value.desired,
-    dependencies.adapterResolver,
-  );
-  if (!adapters.ok) return appendInfraFailure(diagnostics, adapters);
-  diagnostics.push(...adapters.diagnostics);
-  const context = createInfraExecutionContext(request, environment.value, dependencies);
-  const validation = await validateInfraAdaptersAsync(
-    context,
-    adapters.value,
-    environment.value.desired.deployment.compute,
-  );
-  if (!validation.ok) return appendInfraFailure(diagnostics, validation);
-  diagnostics.push(...validation.diagnostics);
-  const workloads = await collectInfraWorkloadsAsync(context, adapters.value.services);
-  if (!workloads.ok) return appendInfraFailure(diagnostics, workloads);
-  diagnostics.push(...workloads.diagnostics);
-  const allWorkloads = [
-    ...Object.values(environment.value.desired.workloads ?? {}),
-    ...workloads.value,
-  ];
-  const workloadGraph = validateInfraWorkloadGraph(allWorkloads);
-  if (!workloadGraph.ok) return appendInfraFailure(diagnostics, workloadGraph);
-  const apiComposition = resolveInfraWorkloadApiComposition(
-    environment.value.manifest,
-    allWorkloads,
-  );
-  if (!apiComposition.ok) return appendInfraFailure(diagnostics, apiComposition);
-  const compute = await adapters.value.compute.inspectAsync(
+  const prepared = await prepareInfraComputeAsync(request, environment, dependencies);
+  if (!prepared.ok) return prepared;
+  diagnostics.push(...prepared.diagnostics.slice(environment.diagnostics.length));
+  const { adapters, context, allWorkloads } = prepared.value;
+  const compute = await adapters.compute.inspectAsync(
     context,
     environment.value.desired.deployment.compute,
   );
@@ -98,7 +69,7 @@ export async function prepareInfraOperationAsync(
       message: 'Runtime validation is deferred until compute exposes a portable target.',
     });
   } else {
-    const runtime = await adapters.value.runtime.validateAsync(context, runtimeDesired);
+    const runtime = await adapters.runtime.validateAsync(context, runtimeDesired);
     if (!runtime.ok) return appendInfraFailure(diagnostics, runtime);
     diagnostics.push(...runtime.diagnostics);
   }
@@ -107,7 +78,7 @@ export async function prepareInfraOperationAsync(
     value: {
       environment: environment.value,
       context,
-      adapters: adapters.value,
+      adapters: adapters,
       compute: compute.value,
       runtimeDesired,
     },

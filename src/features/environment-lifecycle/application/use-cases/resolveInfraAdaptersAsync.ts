@@ -6,47 +6,32 @@ import {
   type InfraResult,
   type InfraRuntimeAdapter,
   type InfraServiceAdapter,
-  validateInfraAdapterSelection,
 } from '@ankhorage/contracts/infra';
 
 import type { ResolvedInfraAdapters } from '../../../../types/infraOrchestration.js';
 import type { InfraAdapterPackageResolver } from '../ports/outbound/infraAdapterPackage.js';
 
 import {
-  getSelectedCatalogEntries,
   instanceDiagnostic,
-  instantiateModules,
   isComputeAdapter,
   isRuntimeAdapter,
   isServiceAdapter,
-  loadModuleAsync,
   orderServiceAdapters,
 } from './infraAdapterModules.js';
+import { loadSelectedInfraAdaptersAsync } from './loadSelectedInfraAdaptersAsync.js';
 
 /*** Resolve exactly the selected provider packages and validate their public adapter boundaries. */
 export async function resolveInfraAdaptersAsync(
   environment: InfraEnvironmentSpec,
   resolver: InfraAdapterPackageResolver,
 ): Promise<InfraResult<ResolvedInfraAdapters>> {
-  const entries = getSelectedCatalogEntries(environment);
-  const modules = await Promise.all(
-    entries.map(async (entry) => loadModuleAsync(entry.package, resolver)),
-  );
-  const loadingDiagnostics = modules.flatMap((result) => result.diagnostics);
-  if (loadingDiagnostics.length > 0) return { ok: false, diagnostics: loadingDiagnostics };
-  const loaded = modules.flatMap((result) => (result.ok ? [result.value] : []));
-  const selection = validateInfraAdapterSelection(
-    environment,
-    loaded.map(({ infraAdapterDescriptor }) => infraAdapterDescriptor),
-  );
-  if (!selection.ok) return selection;
-  const instantiated = instantiateModules(loaded);
-  if (!instantiated.ok) return instantiated;
-  const instances = instantiated.value;
+  const loaded = await loadSelectedInfraAdaptersAsync(environment, resolver);
+  if (!loaded.ok) return loaded;
+  const { instances } = loaded.value;
   const compute = instances.find(isComputeAdapter);
   const runtime = instances.find(isRuntimeAdapter);
   const services = instances.filter(isServiceAdapter);
-  const diagnostics = validateInstances(compute, runtime, services, selection.value);
+  const diagnostics = validateInstances(compute, runtime, services, loaded.value.descriptors);
   return diagnostics.length > 0 || compute === undefined || runtime === undefined
     ? { ok: false, diagnostics }
     : {

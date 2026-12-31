@@ -16,6 +16,7 @@ import { orderInfraPlanActions } from '../../domain/orderInfraPlanActions.js';
 import { appendInfraFailure } from '../../utils/appendInfraFailure.js';
 import { createInfraLedger } from '../../utils/createInfraLedger.js';
 
+import { aggregateInfraStatus } from './aggregateInfraStatus.js';
 import { prepareInfraServerlessOperationAsync } from './prepareInfraServerlessOperationAsync.js';
 
 /*** Validate a serverless environment and every selected adapter without mutation. */
@@ -87,7 +88,7 @@ export async function statusInfraServerlessAsync(
     value: {
       projectId: request.projectId,
       environment: environment.id,
-      state: aggregateStatus(resources),
+      state: aggregateInfraStatus(resources),
       resources,
     },
     diagnostics: [...diagnostics],
@@ -123,22 +124,4 @@ export async function generateInfraServerlessAsync(
     },
     diagnostics: [...prepared.diagnostics, ...artifacts.diagnostics],
   };
-}
-
-/*** Select the most actionable canonical status, treating an empty environment as absent. */
-function aggregateStatus(resources: readonly InfraResourceStatus[]): InfraResourceStatus['state'] {
-  if (resources.length === 0) return 'absent';
-  const severity: readonly InfraResourceStatus['state'][] = [
-    'failed',
-    'degraded',
-    'pending',
-    'unknown',
-    'stopped',
-    'retained',
-    'absent',
-    'ready',
-  ];
-  return (
-    severity.find((state) => resources.some((resource) => resource.state === state)) ?? 'unknown'
-  );
 }
