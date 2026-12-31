@@ -225,7 +225,7 @@
     "version-packages": "ankhorage-changeset version"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.68",
+    "@ankhorage/ankh": "^0.13.69",
     "@ankhorage/capability": "^0.2.4",
     "@ankhorage/contracts": "^31.17.0",
     "@ankhorage/db-postgres": "^0.4.0",
