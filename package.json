@@ -226,14 +226,14 @@
     "typecheck": "bun x tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
-    "@ankhorage/ankh": "^0.13.69",
+    "@ankhorage/ankh": "^0.13.70",
     "@ankhorage/capability": "^0.2.4",
-    "@ankhorage/contracts": "^31.17.0",
+    "@ankhorage/contracts": "^31.17.1",
     "@ankhorage/db-postgres": "^0.4.0",
-    "@ankhorage/utility": "^1.15.2"
+    "@ankhorage/utility": "^1.15.3"
   },
   "devDependencies": {
-    "@ankhorage/devtools": "^4.0.72",
+    "@ankhorage/devtools": "^4.0.79",
     "@ankhorage/infra-cerbos": "^1.0.1",
     "@ankhorage/infra-docker-compose": "^0.5.7",
     "@ankhorage/infra-ec2": "^0.3.1",
@@ -247,7 +247,7 @@
     "@ankhorage/infra-supabase": "^0.7.1",
     "@ankhorage/infra-supabase-vault": "^0.2.2",
     "@ankhorage/paradox": "^0.7.8",
-    "@types/bun": "^1.5.0",
+    "@types/bun": "^1.4.5",
     "@types/node": "^26.6.12",
     "typescript": "^6.0.3"
   }
