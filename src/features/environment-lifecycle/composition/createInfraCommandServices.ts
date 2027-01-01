@@ -44,7 +44,7 @@ export function createInfraCommandServices(
     createDependencies:
       overrides.createDependencies ??
       ((context, scope) => ({
-        adapterResolver: createNodeInfraAdapterPackageResolver(),
+        adapterResolver: createNodeInfraAdapterPackageResolver(scope.projectPath),
         credentials: createProjectInfraCredentialPort({
           projectPath: scope.projectPath,
           environment: scope.environment,
