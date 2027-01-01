@@ -74,7 +74,7 @@
   {
     "name": "createNodeInfraAdapterPackageResolver",
     "title": null,
-    "description": "Load only a catalog-selected package through the host module resolver.",
+    "description": "Load catalog-selected adapters from the consumer project's installed packages.",
     "isReadme": false,
     "see": [],
     "security": [],
@@ -82,7 +82,7 @@
     "modulePath": "src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts",
     "sourceLocation": {
       "filePath": "src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts",
-      "line": 4,
+      "line": 8,
       "column": 1
     },
     "exportPaths": [
@@ -93,8 +93,15 @@
     ],
     "signatures": [
       {
-        "label": "() => InfraAdapterPackageResolver",
-        "parameters": [],
+        "label": "(projectPath?: string) => InfraAdapterPackageResolver",
+        "parameters": [
+          {
+            "name": "projectPath",
+            "type": "string",
+            "required": false,
+            "description": null
+          }
+        ],
         "returnType": "InfraAdapterPackageResolver",
         "returnDescription": null
       }

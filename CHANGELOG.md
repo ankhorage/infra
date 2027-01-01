@@ -1,5 +1,11 @@
 # @ankhorage/infra
 
+## 7.11.4
+
+### Patch Changes
+
+- c5ab863: Resolve installed infrastructure adapters from the consumer project
+
 ## 7.11.3
 
 ### Patch Changes

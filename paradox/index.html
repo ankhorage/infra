@@ -1163,18 +1163,28 @@ an environment explicitly before destructive operations.</p>
             </section>
             <section>
               <h3>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts</h3>
-              <article class="item" id="symbol-createnodeinfraadapterpackageresolver" data-search="createNodeInfraAdapterPackageResolver  function src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts Load only a catalog-selected package through the host module resolver. InfraAdapterPackageResolver () =&gt; InfraAdapterPackageResolver">
+              <article class="item" id="symbol-createnodeinfraadapterpackageresolver" data-search="createNodeInfraAdapterPackageResolver  function src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts Load catalog-selected adapters from the consumer project&#39;s installed packages. InfraAdapterPackageResolver (projectPath?: string) =&gt; InfraAdapterPackageResolver">
     <h4>createNodeInfraAdapterPackageResolver</h4>
     
-    <p class="muted">function • <code>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:4:1</code></p>
-    <p>Load only a catalog-selected package through the host module resolver.</p>
+    <p class="muted">function • <code>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:8:1</code></p>
+    <p>Load catalog-selected adapters from the consumer project&#39;s installed packages.</p>
     
     <p><strong>Export paths:</strong> <code>src/index.ts</code></p>
     <div><strong>Related symbols:</strong> <ul class="chips"><li class="chip">InfraAdapterPackageResolver</li></ul></div>
     <div>
         <h5>Signature</h5>
-        <pre>() =&gt; InfraAdapterPackageResolver</pre>
-        
+        <pre>(projectPath?: string) =&gt; InfraAdapterPackageResolver</pre>
+        <table>
+                <thead><tr><th>Parameter</th><th>Type</th><th>Required</th><th>Description</th></tr></thead>
+                <tbody>
+                  <tr>
+                        <td><code>projectPath</code></td>
+                        <td><code>string</code></td>
+                        <td>no</td>
+                        <td></td>
+                      </tr>
+                </tbody>
+              </table>
         <p><strong>Returns:</strong> <code>InfraAdapterPackageResolver</code></p>
       </div>
     
@@ -4933,6 +4943,24 @@ its ownership can be recorded.</p>
   export_validateInfraEnvironmentAsync -.-&gt; export_InfraValidateOperationResult
 </pre>
     </details>
+  </article><article class="item" data-search="createNodeInfraAdapterPackageResolver sequence diagrams/sequences/create-node-infra-adapter-package-resolver.mmd">
+    <h3>createNodeInfraAdapterPackageResolver sequence</h3>
+    <p class="muted"><code>diagrams/sequences/create-node-infra-adapter-package-resolver.mmd</code></p>
+    <div class="mermaid">sequenceDiagram
+  participant participant_createNodeInfraAdapterPackageResolver as createNodeInfraAdapterPackageResolver
+  participant participant_createRequire as createRequire
+  participant_createNodeInfraAdapterPackageResolver-&gt;&gt;participant_createRequire: createRequire()
+  participant_createRequire--&gt;&gt;participant_createNodeInfraAdapterPackageResolver: return
+</div>
+    <details>
+      <summary>View Mermaid source</summary>
+      <pre>sequenceDiagram
+  participant participant_createNodeInfraAdapterPackageResolver as createNodeInfraAdapterPackageResolver
+  participant participant_createRequire as createRequire
+  participant_createNodeInfraAdapterPackageResolver-&gt;&gt;participant_createRequire: createRequire()
+  participant_createRequire--&gt;&gt;participant_createNodeInfraAdapterPackageResolver: return
+</pre>
+    </details>
   </article><article class="item" data-search="getInfraEnvironmentOutputs sequence diagrams/sequences/get-infra-environment-outputs.mmd">
     <h3>getInfraEnvironmentOutputs sequence</h3>
     <p class="muted"><code>diagrams/sequences/get-infra-environment-outputs.mmd</code></p>
@@ -5295,10 +5323,10 @@ its ownership can be recorded.</p>
   </section><section id="view-src-features-environment-lifecycle-adapters-outbound-createnodeinfraadapterpackageresolver-ts" class="view" data-view="src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts" hidden>
     <section class="panel">
       <h2>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts</h2>
-      <article class="item" data-search="createNodeInfraAdapterPackageResolver src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts Load only a catalog-selected package through the host module resolver.">
+      <article class="item" data-search="createNodeInfraAdapterPackageResolver src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts Load catalog-selected adapters from the consumer project&#39;s installed packages.">
     <h3>createNodeInfraAdapterPackageResolver</h3>
-    <p class="muted"><code>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:4:1</code></p>
-    <p>Load only a catalog-selected package through the host module resolver.</p>
+    <p class="muted"><code>src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:8:1</code></p>
+    <p>Load catalog-selected adapters from the consumer project&#39;s installed packages.</p>
 </article>
     </section>
   </section><section id="view-src-features-environment-lifecycle-adapters-outbound-createprojectinfracredentialport-ts" class="view" data-view="src/features/environment-lifecycle/adapters/outbound/createProjectInfraCredentialPort.ts" hidden>

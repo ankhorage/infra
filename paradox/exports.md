@@ -32,13 +32,14 @@ Resolve explicitly addressed secret values from environment data without seriali
 
 Kind: `function`
 Module: `src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts`
-Source: `src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:4:1`
+Source: `src/features/environment-lifecycle/adapters/outbound/createNodeInfraAdapterPackageResolver.ts:8:1`
 
-Load only a catalog-selected package through the host module resolver.
+Load catalog-selected adapters from the consumer project's installed packages.
 
 ### Signatures
 
-- `() => InfraAdapterPackageResolver`
+- `(projectPath?: string) => InfraAdapterPackageResolver`
+  - projectPath: `string` (optional)
   - returns: `InfraAdapterPackageResolver`
 
 ## destroyInfraEnvironmentAsync

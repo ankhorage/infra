@@ -1,0 +1,5 @@
+sequenceDiagram
+  participant participant_createNodeInfraAdapterPackageResolver as createNodeInfraAdapterPackageResolver
+  participant participant_createRequire as createRequire
+  participant_createNodeInfraAdapterPackageResolver->>participant_createRequire: createRequire()
+  participant_createRequire-->>participant_createNodeInfraAdapterPackageResolver: return
