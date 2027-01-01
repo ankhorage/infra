@@ -21,6 +21,7 @@ import { validateInfraEnvironmentAsync } from '../application/use-cases/validate
 /*** Compose command use cases with filesystem, environment-value and package-resolver adapters. */
 export function createInfraCommandServices(
   overrides: Partial<InfraCommandServices> = {},
+  adapterPackageRoot: string = process.cwd(),
 ): InfraCommandServices {
   return {
     resolveProject: overrides.resolveProject ?? resolveInfraProjectAsync,
@@ -44,7 +45,7 @@ export function createInfraCommandServices(
     createDependencies:
       overrides.createDependencies ??
       ((context, scope) => ({
-        adapterResolver: createNodeInfraAdapterPackageResolver(scope.projectPath),
+        adapterResolver: createNodeInfraAdapterPackageResolver(adapterPackageRoot),
         credentials: createProjectInfraCredentialPort({
           projectPath: scope.projectPath,
           environment: scope.environment,

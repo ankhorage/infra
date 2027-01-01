@@ -15,7 +15,7 @@ export async function runInfraCommandAsync(
   request: InfraCommandInvocation,
   options: RunInfraCommandOptions = {},
 ): Promise<InfraCommandRunResult> {
-  const services = createInfraCommandServices(options.services);
+  const services = createInfraCommandServices(options.services, request.context.cwd);
   try {
     const parsed = parseCommandArguments(request.command, request.argv);
     if (parsed === null) {
